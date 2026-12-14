@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.150 --> 00:00:04.362
+Vamos a repetir la práctica del diodo en lenguaje ce. El compilador debe
+
+00:00:04.362 --> 00:00:08.400
+conocer qué bit físico representa la variable que escribimos. Por eso
+
+00:00:08.400 --> 00:00:11.977
+incluimos la cabecera del dispositivo. Una variable ordinaria
+
+00:00:11.977 --> 00:00:13.939
+en memoria no cambiaría el puerto.
+
+00:00:14.439 --> 00:00:18.566
+En este compilador podemos distinguir datos internos, datos externos y
+
+00:00:18.566 --> 00:00:22.460
+constantes de programa. Una tabla fija de segmentos puede vivir en
+
+00:00:22.460 --> 00:00:26.121
+memoria de código. Si una interrupción cambia una variable que
+
+00:00:26.121 --> 00:00:29.957
+consulta el programa principal, declara esa variable como volátil.
+
+00:00:30.457 --> 00:00:34.033
+Volátil obliga a respetar los accesos, pero no evita que una
+
+00:00:34.033 --> 00:00:37.962
+interrupción llegue entre dos lecturas de un contador de dieciséis
+
+00:00:37.962 --> 00:00:42.007
+bits. Protege la copia compartida cuando sea necesario y restaura el
+
+00:00:42.007 --> 00:00:44.118
+estado previo de las interrupciones.
+
+00:00:44.618 --> 00:00:48.692
+Guarda este archivo como led punto ce. Dentro de la función principal
+
+00:00:48.692 --> 00:00:52.883
+asignamos cero y después uno al mismo bit del puerto. El bucle infinito
+
+00:00:52.883 --> 00:00:57.307
+mantiene la última salida. Observa el guion bajo en el nombre que define la
+
+00:00:57.307 --> 00:00:57.831
+cabecera.
+
+00:00:58.331 --> 00:01:02.572
+En una terminal, dentro de la carpeta del archivo, ejecuta el comando de
+
+00:01:02.572 --> 00:01:06.116
+pantalla. Abre el archivo de ensamblador generado y busca la
+
+00:01:06.116 --> 00:01:10.357
+función principal. Encontramos las instrucciones que borran y activan el
+
+00:01:10.357 --> 00:01:12.739
+bit, seguidas de un salto sobre sí mismo.
+
+00:01:13.239 --> 00:01:17.223
+La práctica web contiene el cuerpo equivalente en ensamblador, sin el
+
+00:01:17.223 --> 00:01:21.321
+arranque del compilador. Avanza dos pasos y observa el puerto uno. Para
+
+00:01:21.321 --> 00:01:25.306
+ver el destello a simple vista, intercala una espera con temporizador
+
+00:01:25.306 --> 00:01:29.119
+entre las dos escrituras. Ya puedes combinar los módulos del curso.

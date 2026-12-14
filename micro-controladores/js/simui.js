@@ -398,11 +398,26 @@ FullStep: db 03h,06h,0Ch,09h  ; dos fases excitadas a la vez
 
   // ----------------------------------------------------------------- Eventos
   const sel = $("ex");
+  const firstLab = EX.length;
+  microLabs.forEach(([name, , src], i) => EX.push({ name: "AprendeMicro " + (i + 1) + " · " + name, src, seg: i === 5 ? "2" : "-1" }));
   EX.forEach(function (e, k) { const o = document.createElement("option"); o.value = k; o.textContent = e.name; sel.appendChild(o); });
   const fp = $("fpin");
   for (let n = 0; n < 4; n++) for (let b = 0; b < 8; b++) { const o = document.createElement("option"); o.value = n * 8 + b; o.textContent = "P" + n + "." + b; fp.appendChild(o); }
   fp.value = "8"; fm.k = 8;
   function loadExample(k) {
+    const guia = $("guia-lab");
+    const indice = k - firstLab;
+    guia.hidden = indice < 0;
+    if (indice >= 0) {
+      const link = guia.querySelector("a");
+      link.href = "aprendemicro/#clase-" + (indice + 1);
+      link.textContent = "← Clase " + (indice + 1) + " · " + microLabs[indice][0];
+      guia.querySelector("ol").replaceChildren(...instruccionesLab[indice].map(texto => {
+        const paso = document.createElement("li");
+        paso.textContent = texto;
+        return paso;
+      }));
+    }
     const e = EX[k]; $("src").value = e.src; $("segport").value = e.seg; if (e.fpin) { fp.value = e.fpin; fm.k = +e.fpin; }
     $("term").textContent = ""; bps.clear(); doAssemble();
   }
@@ -437,5 +452,7 @@ FullStep: db 03h,06h,0Ch,09h  ; dos fases excitadas a la vez
 
   // carga inicial (permite ?ej=N)
   const q = new URLSearchParams(location.search), k0 = Math.min(EX.length - 1, Math.max(0, parseInt(q.get("ej") || "0", 10) || 0));
-  sel.value = k0; loadExample(k0);
+  const lab = Number(q.get("lab"));
+  const initial = Number.isInteger(lab) && microLabs[lab - 1] ? firstLab + lab - 1 : k0;
+  sel.value = initial; loadExample(initial);
 })();

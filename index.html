@@ -9,18 +9,39 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/portal.css">
   <script src="assets/js/theme.js"></script>
 </head>
 <body>
   <button class="theme-toggle" type="button" aria-label="Cambiar tema claro/oscuro">◐ Tema</button>
   <div class="wrap">
     <header class="site">
-      <h1>Telecomunicaciones · 4to año, 1er semestre</h1>
-      <p>Teoría explicada, animaciones, ejemplos resueltos, guías de clases prácticas y laboratorios,
-        bibliografía con capítulo y página, software complementario y preguntas frecuentes.</p>
+      <div class="marca">
+        <svg width="42" height="25" viewBox="0 0 42 25" aria-hidden="true"><path d="M0 13H8L12 5L18 21L24 2L30 18L34 13H42" stroke="currentColor" stroke-width="3" fill="none"/></svg>
+        Aula Telecom
+      </div>
+      <div class="cabecera">
+        <div>
+          <small>4.º año · Primer semestre</small>
+          <h1>Telecomunicaciones</h1>
+          <p>Explora señales, diseña circuitos y pon a prueba tus cálculos con los simuladores de cada asignatura.</p>
+        </div>
+        <svg viewBox="0 0 260 220" fill="none" stroke="#bfaaff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M130 66L78 204H182ZM104 135H156L88 179H172L104 135"/>
+          <path stroke="#c2ff70" d="M96 42Q72 66 96 90M164 42Q188 66 164 90M76 22Q32 66 76 110M184 22Q228 66 184 110M56 4Q-6 66 56 128M204 4Q266 66 204 128"/>
+          <circle cx="130" cy="66" r="15" fill="#ff8658" stroke="#141935" stroke-width="4"/>
+          <path d="M53 204H207"/>
+        </svg>
+      </div>
     </header>
 
     <main>
+      <a class="destacado" href="micro-controladores/aprendemicro/">
+        <img src="micro-controladores/aprendemicro/bit.svg" alt="">
+        <span><b>AprendeMicro</b>Programa el 8051 con Bit en 12 videoclases y tres exámenes.</span>
+        <strong>Empezar →</strong>
+      </a>
+      <h2>Asignaturas y repaso</h2>
       <div class="grid">
         <a class="card" style="--card-accent: var(--c-fc1)" href="fundamentos-comunicaciones-1/">
           <h2>Fundamentos de las Comunicaciones I</h2>

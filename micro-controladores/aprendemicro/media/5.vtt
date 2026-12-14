@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.150 --> 00:00:04.189
+Un conversor de ocho bits entrega uno de doscientos cincuenta y seis
+
+00:00:04.189 --> 00:00:08.462
+códigos. Si el rango ideal va de cero a cinco voltios, cada escalón mide
+
+00:00:08.462 --> 00:00:12.501
+unos diecinueve milivoltios y medio. Vamos a presentar la lectura en
+
+00:00:12.501 --> 00:00:13.555
+décimas de voltio.
+
+00:00:14.055 --> 00:00:17.738
+Con el conversor seleccionado, un pulso de escritura inicia la
+
+00:00:17.738 --> 00:00:21.771
+conversión. Espera a que la señal de fin baje y habilita la lectura.
+
+00:00:21.771 --> 00:00:25.980
+Conecta las ocho salidas al puerto cero y libera sus líneas escribiendo
+
+00:00:25.980 --> 00:00:28.143
+unos antes de leer. Comparte la masa.
+
+00:00:28.643 --> 00:00:33.034
+Cinco voltios son cincuenta décimas. Multiplica el código por cincuenta y
+
+00:00:33.034 --> 00:00:37.129
+divide entre doscientos cincuenta y seis. Como el producto ocupa dos
+
+00:00:37.129 --> 00:00:41.520
+bytes, basta con tomar el superior. Descartamos el resto, así que estamos
+
+00:00:41.520 --> 00:00:42.113
+truncando.
+
+00:00:42.613 --> 00:00:47.045
+El simulador nos permite inyectar el dato ya convertido. En Byte externo
+
+00:00:47.045 --> 00:00:51.537
+en puerto cero, escribe ocho cero y sal del campo. Es hexadecimal. Avanza
+
+00:00:51.537 --> 00:00:55.969
+dos pasos para liberar el puerto y leerlo. El acumulador contiene ciento
+
+00:00:55.969 --> 00:00:56.637
+veintiocho.
+
+00:00:57.137 --> 00:01:00.863
+Avanza otros dos pasos. La multiplicación deja el byte bajo en
+
+00:01:00.863 --> 00:01:04.825
+el acumulador y el alto en el registro be. El producto es seis mil
+
+00:01:04.825 --> 00:01:08.787
+cuatrocientos. En hexadecimal, diecinueve, cero cero. El byte alto
+
+00:01:08.787 --> 00:01:10.798
+equivale a veinticinco en decimal.
+
+00:01:11.298 --> 00:01:14.716
+Con un paso más recuperas el resultado en el acumulador.
+
+00:01:14.716 --> 00:01:19.154
+Veinticinco décimas representan dos voltios y medio. Repite con el código
+
+00:01:19.154 --> 00:01:23.532
+máximo. Obtendrás cuarenta y nueve décimas, porque el último código está
+
+00:01:23.532 --> 00:01:26.111
+un escalón por debajo del extremo superior.

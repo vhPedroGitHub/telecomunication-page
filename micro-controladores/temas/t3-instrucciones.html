@@ -18,19 +18,20 @@
   <script defer src="../../assets/js/course.js"></script>
   <script defer src="../js/sim8051.js"></script>
   <script defer src="../js/micro.js"></script>
-  <style>body { --accent: var(--c-micro); }</style>
+  <link rel="stylesheet" href="../css/taller.css">
 </head>
 <body>
 <button class="theme-toggle" type="button" aria-label="Cambiar tema claro/oscuro">◐ Tema</button>
 <header class="course-top"><div class="wrap">
   <a class="home" href="../../">← Portal</a><span class="title">Microcontroladores · 8051</span>
-  <nav class="tabs" aria-label="Secciones de la asignatura"><a href="../">Inicio</a><a href="../#temas" aria-current="page">Temas</a><a href="../simulador.html">Simulador</a><a href="../#software">Software</a></nav>
+  <nav class="tabs" aria-label="Secciones de la asignatura"><a href="../">Inicio</a><a href="../#temas" aria-current="page">Temas</a><a href="../aprendemicro/">AprendeMicro</a><a href="../simulador.html">Simulador</a><a href="../#software">Software</a></nav>
 </div></header>
 <div class="layout">
 <nav class="toc" aria-label="Índice del tema"><h2>En esta página</h2><ol data-auto></ol></nav>
 <main class="content">
 <p class="meta">Tema 3 · Conferencias C4 y C4a · CP2 · LAB0 y LAB1</p>
 <h1>Repertorio de instrucciones, programación en ensamblador y herramientas</h1>
+<a class="guide" href="../aprendemicro/#clase-3"><img src="../aprendemicro/bit.svg" alt="">Ver la videoclase y practicar con Bit →</a>
 <p class="lead">El 8051 es un procesador <strong>CISC</strong>: tiene instrucciones redundantes (varias maneras de hacer lo mismo) codificadas en 1 a 3 bytes, casi todas de 1 o 2 ciclos de máquina. Aprender su repertorio no es memorizar una tabla: es entender <strong>qué operandos admite cada instrucción y por qué</strong>. El simulador de esta web y el <a href="#encoder">codificador</a> de esta página te dicen al instante si una instrucción existe y cuánto ocupa.</p>
 
 <div class="objectives"><strong>Objetivos (C4, C4a)</strong><ul>

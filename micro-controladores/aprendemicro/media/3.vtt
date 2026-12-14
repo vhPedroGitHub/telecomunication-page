@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.150 --> 00:00:04.373
+Tenemos tres muestras consecutivas en memoria. Queremos sumarlas sin
+
+00:00:04.373 --> 00:00:08.781
+escribir una instrucción distinta para cada posición. Necesitamos saber
+
+00:00:08.781 --> 00:00:12.943
+dónde empieza la tabla, cuántas muestras quedan y dónde acumular el
+
+00:00:12.943 --> 00:00:13.555
+resultado.
+
+00:00:14.055 --> 00:00:18.308
+Con almohadilla cargamos un literal. Sin almohadilla leemos el contenido
+
+00:00:18.308 --> 00:00:22.561
+de una dirección directa. Con arroba seguimos un puntero. Si el registro
+
+00:00:22.561 --> 00:00:26.814
+cero contiene treinta hexadecimal, la arroba permite leer la muestra que
+
+00:00:26.814 --> 00:00:27.397
+está allí.
+
+00:00:27.897 --> 00:00:32.136
+En cada vuelta sumamos una muestra, avanzamos el puntero y decrementamos
+
+00:00:32.136 --> 00:00:36.026
+el contador. La última instrucción vuelve a la etiqueta solo si el
+
+00:00:36.026 --> 00:00:40.381
+contador aún no es cero. Un contador de ocho bits que empieza en cero pasa
+
+00:00:40.381 --> 00:00:42.646
+primero a doscientos cincuenta y cinco.
+
+00:00:43.146 --> 00:00:47.283
+En el programa de la práctica pulsa Ensamblar. Avanza seis veces con
+
+00:00:47.283 --> 00:00:51.121
+Paso. Hemos escrito dos, tres y cuatro en memoria, preparado el
+
+00:00:51.121 --> 00:00:55.438
+puntero y el contador, y limpiado el acumulador. La línea marcada es la
+
+00:00:55.438 --> 00:00:56.637
+próxima instrucción.
+
+00:00:57.137 --> 00:01:01.276
+Avanza tres veces. La primera suma toma el dos de memoria. El puntero
+
+00:01:01.276 --> 00:01:05.356
+avanza y el contador baja a dos. El salto nos deja otra vez sobre la
+
+00:01:05.356 --> 00:01:09.258
+suma. Si el puntero no avanzara, sumaríamos tres veces la primera
+
+00:01:09.258 --> 00:01:09.731
+muestra.
+
+00:01:10.231 --> 00:01:14.552
+Haz clic en la línea del salto final en el listado para poner un punto de
+
+00:01:14.552 --> 00:01:17.821
+ruptura. Pulsa Ejecutar. Al detenerse, comprueba que el
+
+00:01:17.821 --> 00:01:21.733
+acumulador vale nueve. Prueba a sustituir el cuatro por un cinco y
+
+00:01:21.733 --> 00:01:23.018
+predice la nueva suma.

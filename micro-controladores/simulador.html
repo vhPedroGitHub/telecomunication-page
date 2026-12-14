@@ -13,8 +13,9 @@
   <link rel="stylesheet" href="css/sim.css">
   <script src="../assets/js/theme.js"></script>
   <script defer src="js/sim8051.js"></script>
+  <script defer src="js/labs.js"></script>
   <script defer src="js/simui.js"></script>
-  <style>body { --accent: var(--c-micro); }</style>
+  <link rel="stylesheet" href="css/taller.css">
 </head>
 <body>
 <button class="theme-toggle" type="button" aria-label="Cambiar tema claro/oscuro">◐ Tema</button>
@@ -24,7 +25,7 @@
     <span class="title">Microcontroladores · 8051</span>
     <nav class="tabs" aria-label="Secciones de la asignatura">
       <a href="./">Inicio</a>
-      <a href="./#temas">Temas</a>
+      <a href="./#temas">Temas</a><a href="aprendemicro/">AprendeMicro</a>
       <a href="simulador.html" aria-current="page">Simulador</a>
       <a href="./#software">Software</a>
     </nav>
@@ -37,6 +38,12 @@
     <p class="meta">Ensamblador compatible con la sintaxis del curso (ASEM-51 / MCU 8051 IDE): <code>ORG</code>, <code>EQU</code>, <code>DB</code>, <code>DW</code>, <code>END</code>, etiquetas, <code>$</code>, <code>HIGH()</code>/<code>LOW()</code>, números <code>0Fh</code>, <code>1010b</code>, <code>'A'</code>. <code>JMP</code>/<code>CALL</code> genéricos se ensamblan como <code>LJMP</code>/<code>LCALL</code>. Modelo: 8051/8052 con 256 bytes de RAM interna, ciclo de máquina configurable. Atajos: <kbd>F7</kbd> paso, <kbd>Alt</kbd>+<kbd>F7</kbd> atrás, <kbd>F5</kbd> ejecutar/pausar.</p>
   </div>
 
+  <div id="guia-lab" hidden>
+    <img src="aprendemicro/bit.svg" alt="Bit">
+    <div><a href="aprendemicro/">AprendeMicro</a>
+      <details open><summary>Pasos de la práctica</summary><ol></ol></details>
+    </div>
+  </div>
   <div class="toolbar">
     <label>Ejemplo <select id="ex"></select></label>
     <button class="btn" id="b-asm" type="button">Ensamblar</button>

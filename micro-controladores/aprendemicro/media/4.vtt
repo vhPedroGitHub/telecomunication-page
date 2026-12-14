@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.150 --> 00:00:04.227
+¿Cómo puede encenderse un diodo al escribir un cero? En este montaje el
+
+00:00:04.227 --> 00:00:08.247
+pin cierra el camino hacia masa. El ánodo mira hacia la alimentación a
+
+00:00:08.247 --> 00:00:12.041
+través de una resistencia. El cátodo va al bit cero del puerto uno.
+
+00:00:12.541 --> 00:00:16.507
+La resistencia absorbe la tensión sobrante. Con cinco voltios y una
+
+00:00:16.507 --> 00:00:20.357
+caída de dos en el diodo, un kiloohmio limita la corriente a unos
+
+00:00:20.357 --> 00:00:24.789
+tres miliamperios, suponiendo un cero ideal. Para hardware físico comprueba
+
+00:00:24.789 --> 00:00:27.589
+los límites por pin y por puerto de tu variante.
+
+00:00:28.089 --> 00:00:32.637
+En Proteus ocho, crea un proyecto con esquema, sin placa. Pulsa la tecla pe
+
+00:00:32.637 --> 00:00:36.706
+y busca un ochenta ce cincuenta y uno con modelo de simulación, una
+
+00:00:36.706 --> 00:00:40.955
+resistencia y un led. Colócalos y añade los terminales de alimentación
+
+00:00:40.955 --> 00:00:41.494
+y tierra.
+
+00:00:41.994 --> 00:00:46.322
+Antes de cablear, abre el ejemplo en el simulador web. Pulsa Paso una vez.
+
+00:00:46.322 --> 00:00:50.593
+En Puertos, el bit de la derecha de la fila uno pasa a cero. El indicador
+
+00:00:50.593 --> 00:00:54.691
+muestra el nivel lógico. Nuestro diodo externo encendería precisamente
+
+00:00:54.691 --> 00:00:55.037
+ahora.
+
+00:00:55.537 --> 00:01:00.079
+Pulsa Paso de nuevo. Al subir el pin, desaparece la diferencia de potencial
+
+00:01:00.079 --> 00:01:04.323
+que mantenía el diodo encendido. Pulsa Descargar punto hex para llevar
+
+00:01:04.323 --> 00:01:08.387
+el programa a Proteus. El último salto mantiene este segundo estado.
+
+00:01:08.887 --> 00:01:12.727
+Une el circuito como indica el dibujo. Para usar memoria interna
+
+00:01:12.727 --> 00:01:16.627
+lleva el pin de acceso externo a positivo. En las propiedades del
+
+00:01:16.627 --> 00:01:20.822
+micro carga el archivo en Program File y fija doce megahercios. Depura
+
+00:01:20.822 --> 00:01:24.840
+paso a paso. A velocidad normal el destello es demasiado breve para
+
+00:01:24.840 --> 00:01:25.194
+verlo.

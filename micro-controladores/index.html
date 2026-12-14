@@ -13,24 +13,27 @@
   <link rel="stylesheet" href="css/micro.css">
   <script src="../assets/js/theme.js"></script>
   <script defer src="../assets/js/course.js"></script>
-  <style>body { --accent: var(--c-micro); }</style>
+  <link rel="stylesheet" href="css/taller.css">
 </head>
 <body>
 <button class="theme-toggle" type="button" aria-label="Cambiar tema claro/oscuro">◐ Tema</button>
 <header class="course-top"><div class="wrap">
   <a class="home" href="../">← Portal</a><span class="title">Microcontroladores · 8051</span>
-  <nav class="tabs" aria-label="Secciones de la asignatura"><a href="./" aria-current="page">Inicio</a><a href="#temas">Temas</a><a href="simulador.html">Simulador</a><a href="#software">Software</a></nav>
+  <nav class="tabs" aria-label="Secciones de la asignatura"><a href="./" aria-current="page">Inicio</a><a href="#temas">Temas</a><a href="aprendemicro/">AprendeMicro</a><a href="simulador.html">Simulador</a><a href="#software">Software</a></nav>
 </div></header>
+<section class="board cover" aria-labelledby="course-title">
+  <div class="intro">
+    <div class="eyebrow">Microprocesadores I · CUJAE</div>
+    <h1 id="course-title">El 8051<br><span>por dentro</span></h1>
+    <p>Sigue una instrucción desde la memoria hasta el pin. Escribe código, enciende tu primer LED y controla un circuito desde el puerto serie.</p>
+    <div class="actions"><a class="action" href="aprendemicro/">AprendeMicro →</a><a class="action alt" href="simulador.html">Abrir simulador</a></div>
+  </div>
+  <img src="aprendemicro/bit.svg" alt="Bit, el chip que te guía en AprendeMicro">
+</section>
 <div class="layout">
 <nav class="toc" aria-label="Índice"><h2>En esta página</h2><ol data-auto></ol></nav>
 <main class="content">
-<p class="meta">Microprocesadores I · Plan E · CUJAE · 4.º año, 1.er semestre · curso 2026-27 por encuentros</p>
-<h1>Microcontroladores: el 8051</h1>
-<p class="lead">Objetivo fundamental: <strong>aprender microcontroladores</strong>. Dominar la estructura y el funcionamiento de un microprocesador, el procesador del 8051, sus periféricos y sus herramientas de desarrollo, y desarrollar el hardware y el software de aplicaciones basadas en él. Una asignatura de <em>razonamiento lógico</em> —«no hay fórmulas que memorizar»— que exige estudio sistemático.</p>
-
-<div class="box idea"><span class="box-title">Empieza por aquí</span>
-<p>Cada tema explica la conferencia, resuelve los ejemplos y guía las CP y laboratorios. El <a href="simulador.html"><strong>simulador 8051</strong></a> ensambla y ejecuta en el navegador los programas de las conferencias (paso a paso, hacia atrás, con puertos, display, timers, interrupciones y terminal serie): úsalo para comprobar todo lo que estudies.</p></div>
-
+<p class="meta">Microprocesadores I · Plan E · CUJAE · 4.º año · Curso 2026-27</p>
 <h2 id="temas">Temas</h2>
 <div class="topic-grid">
   <a href="temas/t1-microprocesador.html"><h3>1 · Microprocesador</h3><p>Codificación y ejecución de instrucciones, UC, ALU, registros, ROM/RAM, buses y ciclos de máquina. C1–C2 · CP1.</p></a>

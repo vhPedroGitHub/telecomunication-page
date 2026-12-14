@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.150 --> 00:00:04.173
+En el ochenta cincuenta y uno clásico, doce pulsos de reloj forman
+
+00:00:04.173 --> 00:00:08.557
+un ciclo de máquina. Con un cristal de doce megahercios, el temporizador
+
+00:00:08.557 --> 00:00:12.640
+avanza una vez por microsegundo. Como contador, en cambio, registra
+
+00:00:12.640 --> 00:00:13.961
+transiciones externas.
+
+00:00:14.461 --> 00:00:18.682
+El modo cero usa trece bits. El uno utiliza dieciséis. El dos recarga
+
+00:00:18.682 --> 00:00:22.964
+automáticamente un byte. El tres permite dividir el temporizador cero.
+
+00:00:22.964 --> 00:00:26.763
+Vamos a usar el modo uno para observar qué pasa al alcanzar el
+
+00:00:26.763 --> 00:00:28.271
+límite de dieciséis bits.
+
+00:00:28.771 --> 00:00:32.706
+Para esperar cuatro incrementos cargamos cuatro unidades menos que el
+
+00:00:32.706 --> 00:00:36.528
+módulo. El siguiente valor tras el máximo vuelve a cero y activa la
+
+00:00:36.528 --> 00:00:40.632
+bandera de desbordamiento. Para un milisegundo restaríamos mil en vez de
+
+00:00:40.632 --> 00:00:41.025
+cuatro.
+
+00:00:41.525 --> 00:00:45.672
+Pulsa Paso tres veces. Hemos elegido temporizador cero en modo uno y
+
+00:00:45.672 --> 00:00:50.059
+cargado sus dos mitades. Busca los registros del temporizador. El bit de
+
+00:00:50.059 --> 00:00:54.146
+marcha todavía está a cero, así que puedes detenerte sin alterar la
+
+00:00:54.146 --> 00:00:54.567
+cuenta.
+
+00:00:55.067 --> 00:00:59.378
+Pulsa Paso para arrancar. Avanza por las instrucciones vacías. Mira cómo
+
+00:00:59.378 --> 00:01:03.394
+cambia la mitad baja del contador. Cuenta ciclos de máquina, porque
+
+00:01:03.394 --> 00:01:07.056
+distintas instrucciones pueden consumir tiempos distintos. La
+
+00:01:07.056 --> 00:01:09.241
+velocidad de tus clics no interviene.
+
+00:01:09.741 --> 00:01:13.557
+Al llegar al desbordamiento, comprueba la bandera. Para repetir
+
+00:01:13.557 --> 00:01:17.791
+por consulta, detenemos el contador, borramos la bandera y recargamos.
+
+00:01:17.791 --> 00:01:21.786
+Para un reloj preciso considera también los ciclos de esa rutina o
+
+00:01:21.786 --> 00:01:25.066
+usa recarga automática y cuenta varios desbordamientos.

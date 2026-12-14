@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.150 --> 00:00:04.510
+Vamos a transmitir la letra A. En una comunicación asíncrona no hay línea
+
+00:00:04.510 --> 00:00:08.634
+de reloj compartida. Cruza la salida de transmisión con la entrada de
+
+00:00:08.634 --> 00:00:12.934
+recepción del otro equipo y comparte masa. Verifica niveles compatibles.
+
+00:00:12.934 --> 00:00:16.705
+Una interfaz de tipo erre ese doscientos treinta y dos necesita
+
+00:00:16.705 --> 00:00:17.353
+adaptación.
+
+00:00:17.853 --> 00:00:21.809
+La línea reposa en alto. Un cero marca el inicio. La letra A tiene
+
+00:00:21.809 --> 00:00:25.646
+código hexadecimal cuarenta y uno. Enviamos primero el bit menos
+
+00:00:25.646 --> 00:00:30.133
+significativo y terminamos con un uno de parada. Con ocho datos sin paridad
+
+00:00:30.133 --> 00:00:32.495
+empleamos diez tiempos de bit por letra.
+
+00:00:32.995 --> 00:00:36.955
+Con doce megahercios, temporizador uno en recarga automática y sin
+
+00:00:36.955 --> 00:00:41.091
+duplicación, dividimos el millón de ciclos por treinta y dos y por el
+
+00:00:41.091 --> 00:00:45.346
+número de cuentas. Con veintiséis cuentas obtenemos unos mil doscientos
+
+00:00:45.346 --> 00:00:48.065
+dos bits por segundo, cerca de mil doscientos.
+
+00:00:48.565 --> 00:00:52.709
+En la práctica, pulsa Paso cinco veces. Cargamos doscientos cincuenta
+
+00:00:52.709 --> 00:00:56.736
+y seis menos veintiséis en ambos registros, seleccionamos el puerto
+
+00:00:56.736 --> 00:01:00.229
+serie en modo uno con recepción habilitada y arrancamos el
+
+00:01:00.229 --> 00:01:04.018
+temporizador. El primer intervalo ya tiene la longitud prevista.
+
+00:01:04.518 --> 00:01:08.445
+Pulsa Paso una vez más. Escribir en el registro de datos inicia la
+
+00:01:08.445 --> 00:01:12.489
+transmisión. La línea siguiente consulta la bandera de envío. Con el
+
+00:01:12.489 --> 00:01:16.240
+temporizador parado el programa quedaría esperando. No intentes
+
+00:01:16.240 --> 00:01:18.115
+recorrer a mano miles de ciclos.
+
+00:01:18.615 --> 00:01:23.076
+Pulsa Ejecutar y después Pausa. En el terminal debe aparecer una sola A. El
+
+00:01:23.076 --> 00:01:26.716
+programa borra la bandera por software y se queda en el salto
+
+00:01:26.716 --> 00:01:31.060
+final. Cambia el código por cuarenta y dos hexadecimal, ensambla de nuevo
+
+00:01:31.060 --> 00:01:32.703
+y comprueba qué letra llega.

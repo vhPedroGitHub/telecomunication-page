@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.150 --> 00:00:03.677
+¿Por qué el contador de programa salta de cero a dos si solo
+
+00:00:03.677 --> 00:00:07.782
+ejecutamos una instrucción? Para verlo por dentro, vamos a sumar cinco
+
+00:00:07.782 --> 00:00:11.598
+y tres con el ochenta cincuenta y uno. Antes de tocar el teclado,
+
+00:00:11.598 --> 00:00:13.043
+distingue tres funciones.
+
+00:00:13.543 --> 00:00:17.937
+La dirección indica qué posición de memoria interesa. Por el bus de datos
+
+00:00:17.937 --> 00:00:21.797
+viaja su contenido. Las señales de control indican cuándo leer o
+
+00:00:21.797 --> 00:00:25.776
+escribir. La unidad de control interpreta el código de operación y
+
+00:00:25.776 --> 00:00:27.439
+organiza cada transferencia.
+
+00:00:27.939 --> 00:00:32.246
+Los registros guardan valores cerca de la unidad aritmética y lógica. En
+
+00:00:32.246 --> 00:00:36.140
+nuestra suma, el acumulador aporta el primer operando y recibe el
+
+00:00:36.140 --> 00:00:40.329
+resultado. El contador de programa, en cambio, guarda la dirección del
+
+00:00:40.329 --> 00:00:41.686
+próximo byte de código.
+
+00:00:42.186 --> 00:00:46.657
+Abre la práctica en el simulador web. Pulsa Ensamblar y mira el listado. En
+
+00:00:46.657 --> 00:00:50.364
+la dirección cero, el primer byte indica que vamos a cargar el
+
+00:00:50.364 --> 00:00:54.482
+acumulador con un valor inmediato. El segundo byte es el propio cinco.
+
+00:00:54.982 --> 00:00:59.164
+Pulsa Paso una vez. Busca el registro A en Procesador. Ahora contiene
+
+00:00:59.164 --> 00:01:02.988
+cinco. El contador apunta a dos porque acabamos de consumir dos
+
+00:01:02.988 --> 00:01:07.470
+bytes. La longitud de la instrucción y el tiempo que tarda son dos medidas
+
+00:01:07.470 --> 00:01:08.067
+distintas.
+
+00:01:08.567 --> 00:01:12.518
+Pulsa Paso otra vez. El acumulador vale ocho y el contador llega a
+
+00:01:12.518 --> 00:01:16.645
+cuatro. Con Atrás recuperas el estado anterior. Cambia el tres por un
+
+00:01:16.645 --> 00:01:20.537
+cuatro, vuelve a ensamblar y comprueba qué registro cambia y cuál
+
+00:01:20.537 --> 00:01:21.717
+sigue la misma ruta.

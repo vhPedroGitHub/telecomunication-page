@@ -33,3 +33,15 @@ Thumbs.db
 .vscode/
 .idea/
 _site/
+
+# Únicamente las ediciones originales de AprendeMicro generadas para la web.
+!/micro-controladores/aprendemicro/media/[1-9]-144.mp4
+!/micro-controladores/aprendemicro/media/[1-9]-240.mp4
+!/micro-controladores/aprendemicro/media/[1-9]-360.mp4
+!/micro-controladores/aprendemicro/media/[1-9]-480.mp4
+!/micro-controladores/aprendemicro/media/[1-9]-720.mp4
+!/micro-controladores/aprendemicro/media/1[0-2]-144.mp4
+!/micro-controladores/aprendemicro/media/1[0-2]-240.mp4
+!/micro-controladores/aprendemicro/media/1[0-2]-360.mp4
+!/micro-controladores/aprendemicro/media/1[0-2]-480.mp4
+!/micro-controladores/aprendemicro/media/1[0-2]-720.mp4

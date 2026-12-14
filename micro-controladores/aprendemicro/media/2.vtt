@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.150 --> 00:00:04.533
+En un microcontrolador, la memoria y los periféricos comparten chip con el
+
+00:00:04.533 --> 00:00:08.800
+procesador. Pero una dirección por sí sola no basta. La posición treinta
+
+00:00:08.800 --> 00:00:13.183
+hexadecimal puede contener código en un espacio y una variable en otro. La
+
+00:00:13.183 --> 00:00:14.878
+instrucción decide cuál usar.
+
+00:00:15.378 --> 00:00:19.422
+Los primeros treinta y dos bytes de la memoria interna forman cuatro
+
+00:00:19.422 --> 00:00:23.759
+bancos de ocho registros. Dos bits de la palabra de estado seleccionan el
+
+00:00:23.759 --> 00:00:28.038
+banco activo. Cambiar de banco cambia dónde leemos el registro cero, sin
+
+00:00:28.038 --> 00:00:29.210
+copiar su contenido.
+
+00:00:29.710 --> 00:00:33.803
+La pila recuerda valores en orden inverso. Al reiniciar, su puntero
+
+00:00:33.803 --> 00:00:37.957
+vale siete. Antes de guardar, aumenta en uno. Así que el primer dato
+
+00:00:37.957 --> 00:00:42.050
+apilado puede pisar el comienzo del banco uno. Vamos a provocar ese
+
+00:00:42.050 --> 00:00:42.411
+fallo.
+
+00:00:42.911 --> 00:00:47.140
+En el simulador, ensambla y pulsa Paso. Busca en la primera fila de la
+
+00:00:47.140 --> 00:00:51.249
+memoria interna la columna ocho. Acabamos de escribir allí un patrón
+
+00:00:51.249 --> 00:00:54.823
+de cincos hexadecimales. Observa también el puntero de pila.
+
+00:00:55.323 --> 00:00:59.880
+Avanza dos pasos. Primero cargamos el acumulador. Después lo apilamos. El
+
+00:00:59.880 --> 00:01:04.252
+puntero sube a ocho y la marca se sustituye por dos aes hexadecimales.
+
+00:01:04.252 --> 00:01:08.686
+Nadie ha escrito explícitamente esa dirección en la instrucción de pila.
+
+00:01:09.186 --> 00:01:13.339
+Avanza dos pasos más. Al mover antes el puntero a sesenta y tres en
+
+00:01:13.339 --> 00:01:17.859
+decimal, la siguiente escritura cae en la dirección cuarenta hexadecimal.
+
+00:01:17.859 --> 00:01:21.951
+Reserva ese espacio también para futuras llamadas e interrupciones.

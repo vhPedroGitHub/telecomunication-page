@@ -180,7 +180,7 @@ El repo es **público**. Los materiales fuente están **fuera** del repo a prop�
 | Asignatura | Estado | Notas |
 |---|---|---|
 | Líneas de Transmisión y Antenas | 🟡 Parte 1 completa | 5 temas (líneas, Smith, guías, planares, acoplamiento) + 17 widgets + `software/ltx`; Parte 2 (antenas) sin materiales |
-| Microcontroladores | 🟡 casi completa | 8 temas + simulador 8051 web + `software/mcs51calc`; faltan programas completos de CP3–CP8 |
+| Microcontroladores | 🟡 casi completa | 8 temas + AprendeMicro (12 videoclases, 3 exámenes) + simulador 8051 web + `software/mcs51calc`; faltan programas completos de CP3–CP8 |
 | Fundamentos de las Comunicaciones I | 🟡 casi completa | Temas I–III con 20 simuladores + `software/fc1`; faltan Conf. 14, más variantes de PP |
 | Redes 3 | ⬜ pendiente | solo estructura |
 | Gestión y Seguridad de Redes | ⬜ pendiente | solo estructura |
@@ -193,6 +193,11 @@ El repo es **público**. Los materiales fuente están **fuera** del repo a prop�
 Leyenda: ✅ completo · 🟡 en progreso · ⬜ pendiente · ⛔ bloqueado.
 
 ## 12. Bitácora global
+
+- **2026-12-14** — Portal renovado con acceso a AprendeMicro, estilos aislados en
+  `assets/css/portal.css`. La excepción de `.gitignore` se limita a los MP4 originales
+  numerados 1–12 en las cinco resoluciones de `micro-controladores/aprendemicro/media/`.
+  Los materiales docentes fuente siguen excluidos. Sin cambios en el despliegue.
 
 - **2026-10-21** — Itinerario **Matemáticas para Telecom** (`matematicas-para-telecom/`): hub con
   10 cursos (cálculo multivariable, álgebra lineal, EDO, variable compleja, series y transformadas,

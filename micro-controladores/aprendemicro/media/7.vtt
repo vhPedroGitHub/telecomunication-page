@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.150 --> 00:00:04.273
+El motor avanza porque cambiamos la dirección del campo magnético que
+
+00:00:04.273 --> 00:00:08.454
+produce el estator. Si cada paso equivale a tres coma seis grados, una
+
+00:00:08.454 --> 00:00:12.282
+vuelta requiere cien cambios de posición. La tabla de excitación
+
+00:00:12.282 --> 00:00:14.579
+tiene solo cuatro patrones y se repite.
+
+00:00:15.079 --> 00:00:19.061
+Para un motor unipolar usamos una etapa de potencia. Conecta cuatro
+
+00:00:19.061 --> 00:00:23.394
+bits del puerto uno a cuatro entradas del controlador y las salidas a las
+
+00:00:23.394 --> 00:00:27.492
+bobinas. El común del motor y el terminal de los diodos de protección
+
+00:00:27.492 --> 00:00:29.893
+van al positivo del motor. Une las masas.
+
+00:00:30.393 --> 00:00:34.265
+En paso completo con dos fases activas, cada patrón comparte una
+
+00:00:34.265 --> 00:00:38.553
+bobina con el siguiente. Una fase se desconecta y otra se incorpora. Si
+
+00:00:38.553 --> 00:00:42.723
+inviertes el orden de la tabla, inviertes el giro. El orden físico de
+
+00:00:42.723 --> 00:00:44.331
+los cables también importa.
+
+00:00:44.831 --> 00:00:48.349
+En la práctica hemos quitado las demoras para inspeccionar la
+
+00:00:48.349 --> 00:00:52.321
+secuencia a mano. Pulsa Paso y mira los cuatro bits de la derecha del
+
+00:00:52.321 --> 00:00:56.293
+puerto uno. Los dos primeros están altos. Aquí observamos las señales
+
+00:00:56.293 --> 00:00:57.938
+que entrarían al controlador.
+
+00:00:58.438 --> 00:01:02.388
+Avanza una vez. El bit uno sigue activo y el dos sustituye al cero.
+
+00:01:02.388 --> 00:01:06.686
+Avanza otra vez. Ahora quedan activos el dos y el tres. Si el motor vibra
+
+00:01:06.686 --> 00:01:10.403
+en vez de girar, comprueba la correspondencia de las fases y la
+
+00:01:10.403 --> 00:01:10.926
+cadencia.
+
+00:01:11.426 --> 00:01:15.684
+El cuarto paso completa la tabla. El salto permite repetirla. Para una
+
+00:01:15.684 --> 00:01:19.642
+vuelta por segundo, deja diez milisegundos entre pasos. Prueba el
+
+00:01:19.642 --> 00:01:23.839
+ejemplo de motor de la conferencia ocho en el selector del simulador.
+
+00:01:23.839 --> 00:01:26.538
+Ese programa sí incluye la tabla y la demora.

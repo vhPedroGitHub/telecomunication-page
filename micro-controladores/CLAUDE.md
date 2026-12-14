@@ -82,8 +82,9 @@ Citar siempre capítulo + epígrafe + páginas verificadas con `pdftotext`.
 | Archivo | Contenido |
 |---|---|
 | `index.html` | portada: temas, plan por encuentros, mapa C/CP/LAB, evaluación, uso de IA (C0), bibliografía, software (MCU 8051 IDE, SDCC, Proteus, mcs51calc), prerrequisitos, FAQ |
-| `simulador.html` + `js/sim8051.js` + `js/simui.js` + `css/sim.css` | **simulador 8051**: ensamblador (ORG/EQU/DB/DW/END, HIGH/LOW, $, alias EQU de registros y bits; JMP/CALL → LJMP/LCALL), CPU completa (255 códigos, ciclos reales), timers 0/1 (modos 0–3), IT con 2 niveles y bits L/H, UART (temporización con TH1/SMOD), puertos latch AND externo, paso atrás, breakpoints, 7 seg, frecuencímetro, terminal, .hex. 9 ejemplos del curso (`?ej=N`). |
+| `simulador.html` + `js/sim8051.js` + `js/simui.js` + `css/sim.css` | **simulador 8051**: ensamblador (ORG/EQU/DB/DW/END, HIGH/LOW, $, alias EQU de registros y bits; JMP/CALL → LJMP/LCALL), CPU completa (255 códigos, ciclos reales), timers 0/1 (modos 0–3), IT con 2 niveles y bits L/H, UART (temporización con TH1/SMOD), puertos latch AND externo, paso atrás, breakpoints, 7 seg, frecuencímetro, terminal, .hex. Ejemplos del curso (`?ej=N`) y 12 prácticas guiadas (`?lab=1` a `?lab=12`). |
 | `temas/t1…t8-*.html` + `js/micro.js` + `css/micro.css` | 8 temas con 15 widgets (fetch-execute, bits/bancos, codificador, demoras, LED, UC→UI, 7 seg, teclado, motor de paso, IE/IP/TMOD/SCON, prioridades, timers, baudios, trama UART) |
+| `aprendemicro/` + `js/labs.js` | Itinerario con Bit. 12 clases divididas en 6 partes cada una, 36 ejercicios, 3 exámenes de 4 preguntas, notas locales y prácticas en el IDE. |
 | `software/mcs51calc/` | CLI Python (timer, baud, demora, seg7, ui, led) + pruebas |
 
 Pruebas del núcleo: en el scratchpad se ensamblaron los programas del curso y se compararon códigos
@@ -108,6 +109,7 @@ cap. 3 «3-n» = PDF 108+n · SDCC 3.2.1: +1 · el PDF «Mazidi» son **diaposit
 | 6 Temporizadores | ✅ | ✅ | ✅ | 🟡 | ✅ CP6, LAB5 | ✅ | ✅ | ✅ |
 | 7 UART | ✅ | ✅ | ✅ | 🟡 | ✅ CP7, LAB6 | ✅ | ✅ | ✅ |
 | 8 C con SDCC | ✅ | ⬜ | ✅ | 🟡 | ✅ CP8 | ✅ | ✅ | ✅ |
+| AprendeMicro (T1–T8) | ✅ | ✅ | ✅ | ✅ | prácticas propias | remite a temas | remite a temas | remite a temas |
 | Portada / software / simulador | ✅ | ✅ | | | | | | |
 
 ## Pendientes y dudas
@@ -120,6 +122,18 @@ cap. 3 «3-n» = PDF 108+n · SDCC 3.2.1: +1 · el PDF «Mazidi» son **diaposit
 - Vídeos de clases (07-Videos) no revisados.
 
 ## Bitácora
+
+- **2026-12-14** — Se rediseñaron portada, temas y simulador. AprendeMicro organiza la
+  asignatura en tres bloques con 12 videoclases breves (17 min 06 s, voz Kokoro ef_dora,
+  diagramas propios y capturas de paneles del simulador). La práctica de Proteus es una guía de
+  montaje explicada, sin capturas de Proteus. Se compiló `led.c` con SDCC 4.2.0.
+  Reproductor con MP4 H.264/AAC de 144, 240, 360, 480 y 720p, subtítulos WebVTT opcionales
+  con tiempos estimados por fragmento y acceso a cada parte. Las 60 variantes suman 46,1 MB.
+  No se importaron grabaciones ni se modificaron citas. Los ejercicios de ASM ejecutan una
+  instrucción en el núcleo de la web y comprueban el registro resultante. Se guarda la mejor
+  nota por actividad en `aprendemicro.8051.v1`. Aprobado desde el 75 %.
+  Verificado en Chromium con las 60 variantes, corrección, reintento, persistencia,
+  enlaces al IDE, 8 temas sin desborde a 390 px y sin errores de KaTeX. Pasan las 5 pruebas de mcs51calc.
 
 - **2026-10-19** — Sitio construido: portada, simulador 8051 web, 8 temas (C1–C16, CP1–CP8, LAB0–LAB6),
   `software/mcs51calc`, fichas de repaso de electrónica digital y analógica.

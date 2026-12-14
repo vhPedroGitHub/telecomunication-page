@@ -1,0 +1,67 @@
+WEBVTT
+
+00:00:00.150 --> 00:00:04.379
+Consultar un botón continuamente consume tiempo aunque nadie lo toque.
+
+00:00:04.379 --> 00:00:08.490
+Con una interrupción, la unidad central puede ejecutar su programa y
+
+00:00:08.490 --> 00:00:12.243
+atender el evento al recibir una solicitud. Vamos a cambiar un
+
+00:00:12.243 --> 00:00:14.387
+indicador por cada flanco de bajada.
+
+00:00:14.887 --> 00:00:18.767
+Conecta el pulsador entre el bit dos del puerto tres y masa, con la
+
+00:00:18.767 --> 00:00:22.305
+entrada en alto al soltarlo. Selecciona detección por flanco.
+
+00:00:22.305 --> 00:00:26.585
+Habilita la fuente externa cero y el permiso global. Los bits de prioridad
+
+00:00:26.585 --> 00:00:29.210
+deciden qué servicio puede interrumpir a otro.
+
+00:00:29.710 --> 00:00:34.018
+El procesador guarda la dirección de retorno en la pila y salta al vector.
+
+00:00:34.018 --> 00:00:37.693
+Si tu rutina modifica registros que el programa necesita, debes
+
+00:00:37.693 --> 00:00:41.943
+preservarlos. Al final usa el retorno de interrupción. También informa al
+
+00:00:41.943 --> 00:00:44.011
+hardware de que terminó el servicio.
+
+00:00:44.511 --> 00:00:48.205
+En la práctica, pulsa Paso tres veces. El salto inicial evita
+
+00:00:48.205 --> 00:00:52.077
+ejecutar el vector por accidente. Después seleccionamos flanco y
+
+00:00:52.077 --> 00:00:56.187
+habilitamos la fuente junto al permiso global. El programa principal
+
+00:00:56.187 --> 00:00:58.749
+queda esperando en un salto sobre sí mismo.
+
+00:00:59.249 --> 00:01:03.248
+En la fila del puerto tres cierra el interruptor dos. Avanza con Paso
+
+00:01:03.248 --> 00:01:07.476
+hasta ver el contador en la dirección tres. Comprueba el puntero de pila.
+
+00:01:07.476 --> 00:01:11.075
+Ha crecido dos posiciones para guardar la dirección de retorno.
+
+00:01:11.575 --> 00:01:15.910
+Ejecuta la inversión del bit y el retorno. El puntero recupera su valor
+
+00:01:15.910 --> 00:01:20.365
+inicial. Mantener pulsado el botón no genera otro flanco. Abre y vuelve a
+
+00:01:20.365 --> 00:01:24.639
+cerrar para repetir. Un botón físico puede rebotar y requerir filtrado.
