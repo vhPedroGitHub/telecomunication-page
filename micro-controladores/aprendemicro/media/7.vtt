@@ -1,73 +1,332 @@
 WEBVTT
 
-00:00:00.150 --> 00:00:04.273
-El motor avanza porque cambiamos la dirección del campo magnético que
+00:00:00.140 --> 00:00:04.164
+El motor avanza porque cambiamos la
+dirección del campo magnético que
 
-00:00:04.273 --> 00:00:08.454
-produce el estator. Si cada paso equivale a tres coma seis grados, una
+00:00:04.164 --> 00:00:08.072
+produce el estator. Si cada paso
+equivale a tres coma seis grados,
 
-00:00:08.454 --> 00:00:12.282
-vuelta requiere cien cambios de posición. La tabla de excitación
+00:00:08.072 --> 00:00:12.096
+una vuelta requiere cien cambios de
+posición. La tabla de excitación
 
-00:00:12.282 --> 00:00:14.579
-tiene solo cuatro patrones y se repite.
+00:00:12.096 --> 00:00:14.429
+tiene solo cuatro patrones y se
+repite.
 
-00:00:15.079 --> 00:00:19.061
-Para un motor unipolar usamos una etapa de potencia. Conecta cuatro
+00:00:15.069 --> 00:00:19.081
+Imagina una aguja magnética rodeada
+por electroimanes. Al cambiar las
 
-00:00:19.061 --> 00:00:23.394
-bits del puerto uno a cuatro entradas del controlador y las salidas a las
+00:00:19.081 --> 00:00:22.861
+corrientes, cambia la orientación
+que atrae a la aguja. El rotor
 
-00:00:23.394 --> 00:00:27.492
-bobinas. El común del motor y el terminal de los diodos de protección
+00:00:22.861 --> 00:00:26.466
+intenta seguir esa nueva posición
+de equilibrio. La animación
 
-00:00:27.492 --> 00:00:29.893
-van al positivo del motor. Une las masas.
+00:00:26.466 --> 00:00:30.188
+representa la secuencia eléctrica
+ampliada. En un motor real el
 
-00:00:30.393 --> 00:00:34.265
-En paso completo con dos fases activas, cada patrón comparte una
+00:00:30.188 --> 00:00:34.258
+número de dientes y la construcción
+determinan cuánto gira el eje por
 
-00:00:34.265 --> 00:00:38.553
-bobina con el siguiente. Una fase se desconecta y otra se incorpora. Si
+00:00:34.258 --> 00:00:35.014
+cada cambio.
 
-00:00:38.553 --> 00:00:42.723
-inviertes el orden de la tabla, inviertes el giro. El orden físico de
+00:00:35.654 --> 00:00:39.540
+Para un motor unipolar usamos una
+etapa de potencia. Conecta cuatro
 
-00:00:42.723 --> 00:00:44.331
-los cables también importa.
+00:00:39.540 --> 00:00:43.020
+bits del puerto uno a cuatro
+entradas del controlador y las
 
-00:00:44.831 --> 00:00:48.349
-En la práctica hemos quitado las demoras para inspeccionar la
+00:00:43.020 --> 00:00:47.080
+salidas a las bobinas. El común del
+motor y el terminal de los diodos
 
-00:00:48.349 --> 00:00:52.321
-secuencia a mano. Pulsa Paso y mira los cuatro bits de la derecha del
+00:00:47.080 --> 00:00:50.328
+de protección van al positivo del
+motor. Une las masas.
 
-00:00:52.321 --> 00:00:56.293
-puerto uno. Los dos primeros están altos. Aquí observamos las señales
+00:00:50.968 --> 00:00:54.387
+Una bobina almacena energía en un
+campo magnético. Cortar la
 
-00:00:56.293 --> 00:00:57.938
+00:00:54.387 --> 00:00:58.319
+corriente de golpe puede producir
+un pico de tensión. Los diodos del
+
+00:00:58.319 --> 00:01:02.251
+controlador ofrecen un camino para
+descargar esa energía al conectar
+
+00:01:02.251 --> 00:01:06.012
+su terminal común al positivo del
+motor. Los transistores cierran
+
+00:01:06.012 --> 00:01:09.659
+cada circuito hacia masa. Verifica
+la corriente y la disipación
+
+00:01:09.659 --> 00:01:11.938
+admisibles para el conjunto de
+canales.
+
+00:01:12.578 --> 00:01:16.352
+En paso completo con dos fases
+activas, cada patrón comparte una
+
+00:01:16.352 --> 00:01:20.420
+bobina con el siguiente. Una fase
+se desconecta y otra se incorpora.
+
+00:01:20.420 --> 00:01:24.548
+Si inviertes el orden de la tabla,
+inviertes el giro. El orden físico
+
+00:01:24.548 --> 00:01:26.376
+de los cables también importa.
+
+00:01:27.016 --> 00:01:31.010
+Dibuja las bobinas en círculo y
+numéralas en su orden eléctrico. El
+
+00:01:31.010 --> 00:01:34.944
+primer patrón selecciona las dos
+primeras. El segundo conserva la
+
+00:01:34.944 --> 00:01:39.057
+segunda y activa la tercera. Cada
+transición mueve el campo un lugar
+
+00:01:39.057 --> 00:01:43.110
+en la secuencia. Si permutas dos
+conexiones, el campo puede avanzar
+
+00:01:43.110 --> 00:01:45.852
+y retroceder en lugar de girar
+uniformemente.
+
+00:01:46.492 --> 00:01:50.183
+En una fase activamos una sola
+bobina por estado. Con dos fases
+
+00:01:50.183 --> 00:01:54.225
+circula corriente por dos devanados
+simultáneamente. Para medio paso
+
+00:01:54.225 --> 00:01:58.150
+intercalamos estados de una y dos
+fases, con lo que duplicamos las
+
+00:01:58.150 --> 00:02:02.134
+posiciones de la secuencia. En el
+modelo ideal pasamos de tres coma
+
+00:02:02.134 --> 00:02:05.883
+seis grados a uno coma ocho. El par
+puede variar entre estados.
+
+00:02:06.523 --> 00:02:09.920
+Resolvamos un movimiento.
+Suponiendo una posición inicial
+
+00:02:09.920 --> 00:02:13.733
+conocida, divide noventa grados
+entre tres coma seis. Necesitas
+
+00:02:13.733 --> 00:02:17.964
+veinticinco pasos. Si asignas diez
+milisegundos por paso, el recorrido
+
+00:02:17.964 --> 00:02:21.838
+tarda un cuarto de segundo. Si
+mantienes esa cadencia durante un
+
+00:02:21.838 --> 00:02:25.651
+minuto, completarías sesenta
+vueltas, siempre que el rotor siga
+
+00:02:25.651 --> 00:02:26.426
+las órdenes.
+
+00:02:27.066 --> 00:02:30.508
+En vez de escribir cuatro
+instrucciones distintas, guarda los
+
+00:02:30.508 --> 00:02:34.513
+patrones en la memoria de programa.
+Usa el puntero de datos como base.
+
+00:02:34.513 --> 00:02:38.407
+Después de cada lectura incrementa
+el índice y conserva solo sus dos
+
+00:02:38.407 --> 00:02:42.412
+bits inferiores. Así, cuatro vuelve
+a cero. Este truco funciona porque
+
+00:02:42.412 --> 00:02:46.926
+la longitud es una potencia de dos.
+Para seis entradas necesitas otro criterio.
+
+00:02:47.566 --> 00:02:50.990
+En la práctica hemos quitado las
+demoras para inspeccionar la
+
+00:02:50.990 --> 00:02:54.920
+secuencia a mano. Pulsa Paso y mira
+los cuatro bits de la derecha del
+
+00:02:54.920 --> 00:02:58.849
+puerto uno. Los dos primeros están
+altos. Aquí observamos las señales
+
+00:02:58.849 --> 00:03:00.533
 que entrarían al controlador.
 
-00:00:58.438 --> 00:01:02.388
-Avanza una vez. El bit uno sigue activo y el dos sustituye al cero.
+00:03:01.173 --> 00:03:05.021
+Avanza una vez. El bit uno sigue
+activo y el dos sustituye al cero.
 
-00:01:02.388 --> 00:01:06.686
-Avanza otra vez. Ahora quedan activos el dos y el tres. Si el motor vibra
+00:03:05.021 --> 00:03:08.582
+Avanza otra vez. Ahora quedan
+activos el dos y el tres. Si el
 
-00:01:06.686 --> 00:01:10.403
-en vez de girar, comprueba la correspondencia de las fases y la
+00:03:08.582 --> 00:03:12.315
+motor vibra en vez de girar,
+comprueba la correspondencia de las
 
-00:01:10.403 --> 00:01:10.926
-cadencia.
+00:03:12.315 --> 00:03:13.521
+fases y la cadencia.
 
-00:01:11.426 --> 00:01:15.684
-El cuarto paso completa la tabla. El salto permite repetirla. Para una
+00:03:14.161 --> 00:03:18.082
+El cuarto paso completa la tabla.
+El salto permite repetirla. Para
 
-00:01:15.684 --> 00:01:19.642
-vuelta por segundo, deja diez milisegundos entre pasos. Prueba el
+00:03:18.082 --> 00:03:22.241
+una vuelta por segundo, deja diez
+milisegundos entre pasos. Prueba el
 
-00:01:19.642 --> 00:01:23.839
-ejemplo de motor de la conferencia ocho en el selector del simulador.
+00:03:22.241 --> 00:03:26.400
+ejemplo de motor de la conferencia
+ocho en el selector del simulador.
 
-00:01:23.839 --> 00:01:26.538
-Ese programa sí incluye la tabla y la demora.
+00:03:26.400 --> 00:03:29.133
+Ese programa sí incluye la tabla y
+la demora.
+
+00:03:29.773 --> 00:03:33.768
+Si pasas directamente del reposo a
+una cadencia exigente, la inercia
+
+00:03:33.768 --> 00:03:37.705
+puede impedir que el rotor alcance
+la primera posición. Prueba una
+
+00:03:37.705 --> 00:03:40.936
+rampa, empezando con intervalos
+largos y reduciéndolos
+
+00:03:40.936 --> 00:03:44.579
+progresivamente. Los valores de
+pantalla son ilustrativos. El
+
+00:03:44.579 --> 00:03:48.398
+límite depende de la carga. Una
+salida perfectamente ordenada no
+
+00:03:48.398 --> 00:03:50.572
+garantiza que el eje se haya
+movido.
+
+00:03:51.212 --> 00:03:55.100
+Veinticinco avances desde el índice
+cero terminan en el índice uno.
+
+00:03:55.100 --> 00:03:58.873
+Para regresar, el siguiente patrón
+debe ser el del índice cero y
+
+00:03:58.873 --> 00:04:02.471
+después el del tres. Reiniciar
+siempre la tabla al cambiar de
+
+00:04:02.471 --> 00:04:06.475
+sentido puede repetir una posición
+o saltarse otra. Guarda el índice
+
+00:04:06.475 --> 00:04:09.899
+entre movimientos y cambia
+solamente el sentido de avance.
+
+00:04:10.539 --> 00:04:14.459
+Cambiamos ahora de motor. Si cada
+paso es de uno coma ocho grados,
+
+00:04:14.459 --> 00:04:18.379
+necesitamos doscientos pasos por
+vuelta. Treinta revoluciones por
+
+00:04:18.379 --> 00:04:22.655
+minuto equivalen a media vuelta por
+segundo. Multiplica por doscientos.
+
+00:04:22.655 --> 00:04:26.457
+Hay que emitir cien pasos cada
+segundo, es decir, uno cada diez
+
+00:04:26.457 --> 00:04:31.208
+milisegundos. La misma demora da
+una velocidad angular distinta con otro motor.
+
+00:04:31.848 --> 00:04:35.663
+Al terminar el movimiento tenemos
+dos opciones. Mantener las fases
+
+00:04:35.663 --> 00:04:39.073
+excitadas conserva par para
+resistir una carga, pero sigue
+
+00:04:39.073 --> 00:04:42.540
+consumiendo energía y produce
+calor. Desactivar las salidas
+
+00:04:42.540 --> 00:04:46.297
+reduce ese consumo, aunque el eje
+podría desplazarse. Decide qué
+
+00:04:46.297 --> 00:04:49.707
+hacer según la carga y el
+controlador. El último salto del
+
+00:04:49.707 --> 00:04:52.539
+programa no desconecta por sí mismo
+las bobinas.
+
+00:04:53.179 --> 00:04:56.888
+Convierte el ángulo a pasos,
+determina el orden de las bobinas y
+
+00:04:56.888 --> 00:05:00.540
+fija el intervalo. Separa la etapa
+de potencia del programa de
+
+00:05:00.540 --> 00:05:04.597
+control. El simulador demuestra qué
+patrones emitimos. Para verificar
+
+00:05:04.597 --> 00:05:08.654
+el desplazamiento físico hace falta
+observar el eje, o medirlo con un
+
+00:05:08.654 --> 00:05:11.204
+sensor si el sistema necesita
+confirmación.

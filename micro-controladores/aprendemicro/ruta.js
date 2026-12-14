@@ -21,6 +21,7 @@ function guardar() {
 }
 const aprobado = id => estado[id] >= 75;
 const numero = n => String(n).padStart(2, "0");
+const reloj = t => Math.floor(t/60) + ":" + numero(Math.floor(t%60));
 const bit = '<img src="bit.svg" alt="Bit">';
 const guia = texto => '<div class="guia">' + bit + '<div>' + texto + '</div></div>';
 const enlace = id => id.startsWith("clase") ? microLabs[Number(id.split("-")[1]) - 1][0] : "Autoevaluación";
@@ -39,9 +40,9 @@ function ruta() {
   const actual = pasos.includes(estado.actual) && !aprobado(estado.actual) ? estado.actual : siguiente;
   return `<section class="board cover">
     <div class="intro">
-      <div class="eyebrow">Taller de 8051 · 12 videoclases</div>
+      <div class="eyebrow">Taller de 8051 · 12 clases · ${Math.round(duraciones.reduce((a,b)=>a+b,0)/60)} min</div>
       <h1>Aprende<span>Micro</span></h1>
-      <p>Soy Bit. Vamos a programar un chip juntos. Primero seguiremos una suma. Al final podrás enviar una orden por el puerto serie y ver cómo cambia un pin.</p>
+      <p>Soy Bit. Sigue el recorrido de un dato en el 8051 en 3D, resuelve los ejemplos y prueba tu código en el simulador. Al final podrás enviar una orden por el puerto serie y controlar un indicador.</p>
       <div class="actions"><a class="action" href="#${actual || 'clase-1'}">${!actual ? 'Repasar' : estado.actual ? 'Continuar' : 'Empezar'} →</a>
       <a class="alt action" href="../simulador.html">Abrir el IDE</a></div>
     </div>${bit}
@@ -54,7 +55,7 @@ function ruta() {
       <div class="etiqueta"><span class="eyebrow">Bloque 0${i+1}</span><h3>${nombre}</h3></div>
       <div class="lista">${pasos.slice(5*i,5*i+5).map((id, j) => `<a class="fila ${j===4?'examen':''}" href="#${id}">
         <span class="numero ${aprobado(id)?'listo':''}">${aprobado(id) ? '✓' : j===4?'✎':numero(i*4+j+1)}</span>
-        <span>${enlace(id)}</span><small>${id in estado ? estado[id]+' %' : id===actual?'Aquí vas':''}</small><span>→</span>
+        <span>${enlace(id)}${j<4 ? `<small class="tiempo">${reloj(duraciones[4*i+j])} min</small>` : ""}</span><small>${id in estado ? estado[id]+' %' : id===actual?'Aquí vas':''}</small><span>→</span>
       </a>`).join('')}</div></article>`).join('')}
   </section>`;
 }
@@ -62,7 +63,9 @@ function ruta() {
 function leccion(n) {
   const [titulo, tema, asm] = microLabs[n-1];
   const escenas = clases[n-1];
-  return `<div class="eyebrow">Clase ${numero(n)} / 12 · Tema ${tema}</div>
+  const atajos = ["Ejemplo", "Práctica", "Resumen"].map(tipo =>
+    [tipo, escenas.findIndex(s => s[4] === tipo)]).filter(([,i]) => i >= 0);
+  return `<div class="eyebrow">Clase ${numero(n)} / 12 · Tema ${tema} · ${reloj(duraciones[n-1])} min</div>
     <h1>${titulo}</h1>
     <div class="estudio"><div>
       <video controls playsinline preload="metadata" aria-label="${titulo}">
@@ -71,13 +74,18 @@ function leccion(n) {
       <div class="ajustes"><label>Calidad <select id="calidad">${[720,480,360,240,144].map(h => `<option value="${h}">${h}p</option>`).join('')}</select></label>
       <button id="cc" aria-pressed="false">CC · Español</button><a id="descarga" download>Descargar vídeo</a><a href="media/${n}.vtt" download>Subtítulos .vtt</a></div>
       <p role="status" id="error"></p>
+      <nav class="atajos" aria-label="Saltar a una sección">
+        ${atajos.map(([tipo,i]) => `<button data-ir="${i}">${tipo} · ${reloj(escenas[i][0])}</button>`).join("")}
+      </nav>
     </div><aside>
-      ${guia('Elige una parte para saltar al vídeo o leer la explicación.')}
-      <div class="capitulos">${escenas.map(([t,nombre],i)=>`<button data-parte="${i}"><small>${Math.floor(t/60)}:${numero(Math.floor(t%60))}</small>${nombre}</button>`).join('')}</div>
+      ${guia('Elige un capítulo o sigue el vídeo. Guardaré tu posición en este navegador.')}
+      <div class="capitulos" aria-label="Capítulos" role="group">${escenas.map(([t,nombre],i)=>`<button data-parte="${i}"><small>${reloj(t)}</small>${nombre}</button>`).join('')}</div>
     </aside></div>
     <section class="lectura">
       <div class="eyebrow" id="fase"></div><h2 id="titulo"></h2><code id="dato"></code>
-      <p id="texto"></p><button id="avanzar"></button>
+      <p id="texto"></p>
+      <pre id="desarrollo" hidden></pre>
+      <div class="acciones-lectura"><button id="anterior">← Anterior</button><button id="avanzar"></button></div>
     </section>
     <section class="banco">
       <h2>Tu turno en el simulador</h2>
@@ -87,7 +95,16 @@ function leccion(n) {
       <div class="actions"><a class="action" href="../simulador.html?lab=${n}" target="_blank" rel="noopener">Abrir práctica ↗</a>
       <a href="../temas/t${tema}-${temas[tema-1]}.html">Tema completo →</a>
       ${n===12?'<a href="led.c" download>Descargar led.c</a>':''}</div>
-    </section>`;
+    </section>
+    ${n===12 ? `<section class="banco">
+      <h2>Proyecto final · Voltímetro serie</h2>
+      <p>Usa Timer 0 para pedir una muestra cada 100 ms y Timer 1 para generar los baudios. El byte externo en P0 representa el dato ya convertido por el ADC. El programa envía la medida por UART.</p>
+      <ol>${proyectoFinal.pasos.map(paso=>`<li>${paso}</li>`).join("")}</ol>
+      <details><summary>¿Qué debería mostrar el terminal?</summary>
+      <p>00h produce 0,0. Con 80h obtienes 2,5 y con FFh, 4,9. El escalado trunca las décimas. La marca de tiempo se activa cada 250 µs × 100 × 4. Enviar cuatro caracteres a unos 1200 bit/s consume unos 33 ms y deja margen para la siguiente medida.</p></details>
+      <div class="actions"><a class="action" href="../simulador.html?lab=proyecto" target="_blank" rel="noopener">Ejecutar proyecto ↗</a><a download href="voltimetro.c">Descargar versión C</a></div>
+      <p>Para compilarla con SDCC, ejecuta <code>sdcc -mmcs51 voltimetro.c</code>. El IDE web ejecuta la versión en ensamblador.</p>
+    </section>` : ""}`;
 }
 
 let liberarVideo;
@@ -99,28 +116,53 @@ function reproductor(n) {
   const escenas = clases[n-1];
   const botones = [...app.querySelectorAll("[data-parte]")];
   const avanzar = app.querySelector("#avanzar");
+  const anterior = app.querySelector("#anterior");
+  const lista = app.querySelector(".capitulos");
+  const marca = "posicion-" + n;
   let parte = -1;
+  const ultima = escenas.length - 1;
   function mostrar(i) {
     if (parte === i) return;
     parte = i;
     botones.forEach((btn,k)=>btn.setAttribute("aria-pressed", String(i===k)));
-    const [,titulo,dato,texto] = escenas[i];
-    app.querySelector("#fase").textContent = (i<3 ? "Teoría" : "Práctica") + " · " + (i%3+1) + " de 3";
+    const boton = botones[i];
+    if (boton.offsetTop < lista.scrollTop ||
+        boton.offsetTop + boton.offsetHeight > lista.scrollTop + lista.clientHeight) {
+      lista.scrollTop = boton.offsetTop - lista.clientHeight / 3;
+    }
+    const [,titulo,dato,texto,tipo,desarrollo] = escenas[i];
+    app.querySelector("#fase").textContent = tipo + " · " + (i+1) + " de " + escenas.length;
     app.querySelector("#titulo").textContent = titulo;
     app.querySelector("#dato").textContent = dato;
     app.querySelector("#texto").textContent = texto;
-    avanzar.textContent = i===5 ? "Ir a los ejercicios ↓" : "Siguiente parte →";
+    app.querySelector("#desarrollo").hidden = !desarrollo;
+    app.querySelector("#desarrollo").textContent = desarrollo || "";
+    anterior.disabled = i===0;
+    avanzar.textContent = i===ultima ? "Ir a los ejercicios ↓" : "Siguiente parte →";
   }
   function saltar(i) {
     mostrar(i);
-    video.currentTime = escenas[i][0] + 0.25;
+    video.currentTime = escenas[i][0] + 0.08;
   }
   botones.forEach((btn,i)=>btn.onclick=()=>saltar(i));
+  app.querySelectorAll("[data-ir]").forEach(btn=>btn.onclick=()=>saltar(Number(btn.dataset.ir)));
+  anterior.onclick = () => saltar(parte-1);
   avanzar.onclick = () => {
-    if (parte<5) saltar(parte+1);
+    if (parte<ultima) saltar(parte+1);
     else app.querySelector("form").scrollIntoView();
   };
-  video.ontimeupdate = () => mostrar(escenas.findLastIndex(s=>s[0]<=video.currentTime));
+  function recordar() {
+    if (video.readyState===0 || video.seeking) return;
+    estado[marca] = video.ended ? 0 : Math.floor(video.currentTime);
+    guardar();
+  }
+  video.ontimeupdate = () => {
+    if (video.readyState===0 || video.seeking) return;
+    mostrar(escenas.findLastIndex(s=>s[0]<=video.currentTime));
+    if (Math.abs(video.currentTime-(estado[marca]||0))>=5) recordar();
+  };
+  video.onpause = video.onended = recordar;
+  window.addEventListener("pagehide", recordar);
   const pista = video.textTracks[0];
   function subtitulos(activos) {
     pista.mode = activos ? "showing" : "disabled";
@@ -132,10 +174,12 @@ function reproductor(n) {
     cc.setAttribute("aria-pressed",String(estado.cc));
     guardar();
   };
-  // Cada pista ocupa cerca de 1 MB o menos. Un blob permite buscar incluso
+  // El blob permite navegar por capítulos incluso
   // cuando el servidor estático local no admite peticiones HTTP por rangos.
   let solicitud, url;
   liberarVideo = () => {
+    window.removeEventListener("pagehide", recordar);
+    recordar();
     solicitud?.abort();
     video.pause();
     if (url) URL.revokeObjectURL(url);
@@ -160,7 +204,7 @@ function reproductor(n) {
       if (signal.aborted) return;
       url = src;
     }
-    const tiempo = video.currentTime || escenas[parte][0];
+    const tiempo = video.src || video.currentTime ? video.currentTime : (estado[marca] || 0);
     const continuar = !video.paused;
     video.onloadedmetadata = () => {
       video.currentTime = tiempo;
@@ -175,7 +219,7 @@ function reproductor(n) {
   };
   calidad.value = estado.calidad || (navigator.connection?.saveData ? "240" : "720");
   calidad.onchange = () => { estado.calidad=calidad.value; guardar(); cargar(); };
-  mostrar(0);
+  mostrar(Math.max(0, escenas.findLastIndex(s=>s[0]<=(estado[marca] || 0))));
   cargar();
 }
 

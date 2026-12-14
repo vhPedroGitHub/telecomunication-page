@@ -1,70 +1,350 @@
 WEBVTT
 
-00:00:00.150 --> 00:00:04.227
-¿Cómo puede encenderse un diodo al escribir un cero? En este montaje el
+00:00:00.140 --> 00:00:03.945
+¿Cómo puede encenderse un diodo al
+escribir un cero? En este montaje
 
-00:00:04.227 --> 00:00:08.247
-pin cierra el camino hacia masa. El ánodo mira hacia la alimentación a
+00:00:03.945 --> 00:00:07.974
+el pin cierra el camino hacia masa.
+El ánodo mira hacia la alimentación
 
-00:00:08.247 --> 00:00:12.041
-través de una resistencia. El cátodo va al bit cero del puerto uno.
+00:00:07.974 --> 00:00:11.891
+a través de una resistencia. El
+cátodo va al bit cero del puerto uno.
 
-00:00:12.541 --> 00:00:16.507
-La resistencia absorbe la tensión sobrante. Con cinco voltios y una
+00:00:12.531 --> 00:00:16.271
+Pensemos en una fila de ocho
+interruptores. Cada uno conserva la
 
-00:00:16.507 --> 00:00:20.357
-caída de dos en el diodo, un kiloohmio limita la corriente a unos
+00:00:16.271 --> 00:00:20.069
+última orden que le diste. Al
+escribir un byte en el puerto uno,
 
-00:00:20.357 --> 00:00:24.789
-tres miliamperios, suponiendo un cero ideal. Para hardware físico comprueba
+00:00:20.069 --> 00:00:24.217
+envías ocho órdenes simultáneas. El
+bit cero está a la derecha y tiene
 
-00:00:24.789 --> 00:00:27.589
-los límites por pin y por puerto de tu variante.
+00:00:24.217 --> 00:00:27.899
+peso uno. Bajar solo ese bit
+transforma doscientos cincuenta y
 
-00:00:28.089 --> 00:00:32.637
-En Proteus ocho, crea un proyecto con esquema, sin placa. Pulsa la tecla pe
+00:00:27.899 --> 00:00:30.236
+cinco en doscientos cincuenta y
+cuatro.
 
-00:00:32.637 --> 00:00:36.706
-y busca un ochenta ce cincuenta y uno con modelo de simulación, una
+00:00:30.876 --> 00:00:35.000
+Dibuja el recorrido de la corriente
+convencional antes de programar. Si
 
-00:00:36.706 --> 00:00:40.955
-resistencia y un led. Colócalos y añade los terminales de alimentación
+00:00:35.000 --> 00:00:38.602
+sale del pin, atraviesa la
+resistencia y el diodo hacia masa,
 
-00:00:40.955 --> 00:00:41.494
-y tierra.
+00:00:38.602 --> 00:00:42.262
+necesitas un uno y capacidad de
+entregar corriente. En nuestro
 
-00:00:41.994 --> 00:00:46.322
-Antes de cablear, abre el ejemplo en el simulador web. Pulsa Paso una vez.
+00:00:42.262 --> 00:00:46.328
+montaje sale del positivo y entra
+al pin. El puerto absorbe corriente
 
-00:00:46.322 --> 00:00:50.593
-En Puertos, el bit de la derecha de la fila uno pasa a cero. El indicador
+00:00:46.328 --> 00:00:48.710
+y la orden de encendido queda
+invertida.
 
-00:00:50.593 --> 00:00:54.691
-muestra el nivel lógico. Nuestro diodo externo encendería precisamente
+00:00:49.350 --> 00:00:53.221
+La resistencia absorbe la tensión
+sobrante. Con cinco voltios y una
 
-00:00:54.691 --> 00:00:55.037
-ahora.
+00:00:53.221 --> 00:00:56.746
+caída de dos en el diodo, un
+kiloohmio limita la corriente a
 
-00:00:55.537 --> 00:01:00.079
-Pulsa Paso de nuevo. Al subir el pin, desaparece la diferencia de potencial
+00:00:56.746 --> 00:01:00.849
+unos tres miliamperios, suponiendo
+un cero ideal. Para hardware físico
 
-00:01:00.079 --> 00:01:04.323
-que mantenía el diodo encendido. Pulsa Descargar punto hex para llevar
+00:01:00.849 --> 00:01:04.258
+comprueba los límites por pin y por
+puerto de tu variante.
 
-00:01:04.323 --> 00:01:08.387
-el programa a Proteus. El último salto mantiene este segundo estado.
+00:01:04.898 --> 00:01:08.874
+Ahora diseña para dos miliamperios.
+Supón una caída de uno coma nueve
 
-00:01:08.887 --> 00:01:12.727
-Une el circuito como indica el dibujo. Para usar memoria interna
+00:01:08.874 --> 00:01:12.908
+voltios en el diodo y dos décimas
+en la salida baja. A la resistencia
 
-00:01:12.727 --> 00:01:16.627
-lleva el pin de acceso externo a positivo. En las propiedades del
+00:01:12.908 --> 00:01:16.653
+le quedan dos coma nueve voltios.
+Dividimos por dos milésimas de
 
-00:01:16.627 --> 00:01:20.822
-micro carga el archivo en Program File y fija doce megahercios. Depura
+00:01:16.653 --> 00:01:20.802
+amperio. El mínimo calculado es mil
+cuatrocientos cincuenta ohmios. Con
 
-00:01:20.822 --> 00:01:24.840
-paso a paso. A velocidad normal el destello es demasiado breve para
+00:01:20.802 --> 00:01:24.836
+uno coma cinco kiloohmios circulan
+aproximadamente uno coma noventa y
 
-00:01:24.840 --> 00:01:25.194
-verlo.
+00:01:24.836 --> 00:01:25.931
+tres miliamperios.
+
+00:01:26.571 --> 00:01:30.615
+Hay dos valores que pueden diferir.
+El registro de salida recuerda la
+
+00:01:30.615 --> 00:01:34.484
+última escritura. El terminal
+físico responde también al circuito
+
+00:01:34.484 --> 00:01:38.470
+externo. En el puerto uno clásico
+escribimos un uno para liberar la
+
+00:01:38.470 --> 00:01:42.573
+línea. Si un pulsador la conecta a
+masa, la lectura del pin dará cero
+
+00:01:42.573 --> 00:01:45.152
+aunque la orden almacenada siga
+siendo uno.
+
+00:01:45.792 --> 00:01:49.429
+Conecta el pulsador al bit dos.
+Primero libera ese bit. Lee el
+
+00:01:49.429 --> 00:01:53.301
+puerto completo en el acumulador y
+combina el dato con la máscara
+
+00:01:53.301 --> 00:01:57.055
+cuatro mediante una operación
+lógica y. Todos los bits salvo el
+
+00:01:57.055 --> 00:02:00.868
+dos quedan a cero. Un resultado
+cero significa botón pulsado. Un
+
+00:02:00.868 --> 00:02:02.687
+cuatro significa botón suelto.
+
+00:02:03.327 --> 00:02:07.109
+El puerto cero clásico tiene una
+diferencia importante cuando se
+
+00:02:07.109 --> 00:02:11.068
+utiliza como puerto ordinario.
+Escribir uno deja la salida en alta
+
+00:02:11.068 --> 00:02:14.850
+impedancia. Para obtener un nivel
+alto definido se necesita una
+
+00:02:14.850 --> 00:02:18.928
+resistencia externa hacia positivo
+si nadie más conduce la línea. El
+
+00:02:18.928 --> 00:02:22.355
+simulador lógico puede ocultar esta
+diferencia eléctrica.
+
+00:02:22.995 --> 00:02:26.903
+En Proteus ocho, crea un proyecto
+con esquema, sin placa. Pulsa la
+
+00:02:26.903 --> 00:02:30.516
+tecla pe y busca un ochenta ce
+cincuenta y uno con modelo de
+
+00:02:30.516 --> 00:02:34.069
+simulación, una resistencia y un
+led. Colócalos y añade los
+
+00:02:34.069 --> 00:02:36.260
+terminales de alimentación y
+tierra.
+
+00:02:36.900 --> 00:02:40.615
+Antes de conectar el indicador
+revisa la alimentación del modelo,
+
+00:02:40.615 --> 00:02:44.502
+incluso si sus terminales están
+ocultos. Selecciona memoria interna
+
+00:02:44.502 --> 00:02:48.160
+con el pin de acceso externo en
+alto. Configura el reloj en las
+
+00:02:48.160 --> 00:02:51.703
+propiedades del componente. El
+reinicio del modelo clásico es
+
+00:02:51.703 --> 00:02:55.704
+activo en alto. Si permanece alto
+el programa nunca avanza. Comprueba
+
+00:02:55.704 --> 00:02:57.933
+qué señales gestiona el propio
+modelo.
+
+00:02:58.573 --> 00:03:02.512
+Antes de cablear, abre el ejemplo
+en el simulador web. Pulsa Paso una
+
+00:03:02.512 --> 00:03:06.281
+vez. En Puertos, el bit de la
+derecha de la fila uno pasa a cero.
+
+00:03:06.281 --> 00:03:09.706
+El indicador muestra el nivel
+lógico. Nuestro diodo externo
+
+00:03:09.706 --> 00:03:11.476
+encendería precisamente ahora.
+
+00:03:12.116 --> 00:03:15.959
+Pulsa Paso de nuevo. Al subir el
+pin, desaparece la diferencia de
+
+00:03:15.959 --> 00:03:19.801
+potencial que mantenía el diodo
+encendido. Pulsa Descargar punto
+
+00:03:19.801 --> 00:03:23.585
+hex para llevar el programa a
+Proteus. El último salto mantiene
+
+00:03:23.585 --> 00:03:24.826
+este segundo estado.
+
+00:03:25.466 --> 00:03:29.215
+Une el circuito como indica el
+dibujo. Para usar memoria interna
+
+00:03:29.215 --> 00:03:33.081
+lleva el pin de acceso externo a
+positivo. En las propiedades del
+
+00:03:33.081 --> 00:03:36.830
+micro carga el archivo en Program
+File y fija doce megahercios.
+
+00:03:36.830 --> 00:03:40.579
+Depura paso a paso. A velocidad
+normal el destello es demasiado
+
+00:03:40.579 --> 00:03:41.633
+breve para verlo.
+
+00:03:42.273 --> 00:03:45.807
+Si quieres verificar el montaje sin
+depender de la velocidad de
+
+00:03:45.807 --> 00:03:49.621
+depuración, crea una variante con
+dos instrucciones. Borra el bit y
+
+00:03:49.621 --> 00:03:52.930
+salta sobre el propio salto.
+Ensambla, descarga el archivo
+
+00:03:52.930 --> 00:03:56.688
+actualizado y vuelve a cargarlo en
+el componente. El diodo debería
+
+00:03:56.688 --> 00:04:00.558
+permanecer encendido. Sustituye el
+borrado por una puesta a uno para
+
+00:04:00.558 --> 00:04:01.792
+comprobar el apagado.
+
+00:04:02.432 --> 00:04:06.121
+Si no se ilumina, mide primero el
+nivel lógico con una sonda en el
+
+00:04:06.121 --> 00:04:09.811
+esquema. Si el nivel no cambia,
+revisa el archivo de programa, el
+
+00:04:09.811 --> 00:04:13.165
+reinicio y la frecuencia. Si sí
+cambia, sigue la corriente.
+
+00:04:13.165 --> 00:04:17.078
+Comprueba la polaridad del diodo,
+el valor de la resistencia y que la
+
+00:04:17.078 --> 00:04:19.817
+alimentación tenga una referencia
+de masa común.
+
+00:04:20.457 --> 00:04:24.292
+Considera que otros dispositivos
+comparten el puerto. Partimos de a
+
+00:04:24.292 --> 00:04:28.241
+de hexadecimal. Borrar solo el bit
+cero produce a ce. Escribir efe e
+
+00:04:28.241 --> 00:04:32.075
+también enciende nuestro indicador,
+pero cambia otras líneas. Este
+
+00:04:32.075 --> 00:04:35.910
+error pasa inadvertido si solo
+pruebas desde el reinicio. El truco
+
+00:04:35.910 --> 00:04:39.973
+consiste en comenzar con un patrón
+mezclado y comprobar todos los bits
+
+00:04:39.973 --> 00:04:41.404
+después de la operación.
+
+00:04:42.044 --> 00:04:45.701
+Añade una condición a la práctica.
+Escribe estas líneas y deja un
+
+00:04:45.701 --> 00:04:49.357
+salto sobre sí mismo al final.
+Mientras el botón esté suelto, el
+
+00:04:49.357 --> 00:04:52.620
+salto condicional vuelve a
+comprobar el bit. Al cerrar el
+
+00:04:52.620 --> 00:04:56.277
+interruptor dos del puerto uno, la
+condición deja de cumplirse y
+
+00:04:56.277 --> 00:04:59.877
+encendemos el indicador. Abrir el
+interruptor no lo apaga. Para
+
+00:04:59.877 --> 00:05:03.140
+seguir al botón haría falta repetir
+también la escritura.
+
+00:05:03.780 --> 00:05:07.546
+Quédate con tres preguntas. ¿Hacia
+dónde debe circular la corriente?
+
+00:05:07.546 --> 00:05:10.869
+¿Qué bit puedo cambiar sin afectar
+al resto? ¿Cuánto tiempo
+
+00:05:10.869 --> 00:05:14.359
+permanecerá el estado? Con ellas
+puedes distinguir un error de
+
+00:05:14.359 --> 00:05:18.181
+conexión, una escritura equivocada
+y un pulso demasiado breve. En el
+
+00:05:18.181 --> 00:05:22.168
+siguiente montaje leeremos ocho
+líneas a la vez para medir una tensión.

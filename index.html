@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Telecomunicaciones 4to año</title>
-  <meta name="description" content="Asignaturas de 4to año de Ingeniería en Telecomunicaciones: teoría, interactivos, ejemplos resueltos, guías y bibliografía.">
+  <title>Telecomunicaciones</title>
+  <meta name="description" content="Asignaturas de Telecomunicaciones: teoría, interactivos, ejemplos resueltos, guías y bibliografía.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -22,7 +22,7 @@
       </div>
       <div class="cabecera">
         <div>
-          <small>4.º año · Primer semestre</small>
+          <small>Asignaturas y laboratorios</small>
           <h1>Telecomunicaciones</h1>
           <p>Explora señales, diseña circuitos y pon a prueba tus cálculos con los simuladores de cada asignatura.</p>
         </div>
@@ -38,57 +38,74 @@
     <main>
       <a class="destacado" href="micro-controladores/aprendemicro/">
         <img src="micro-controladores/aprendemicro/bit.svg" alt="">
-        <span><b>AprendeMicro</b>Programa el 8051 con Bit en 12 videoclases y tres exámenes.</span>
+        <span><b>AprendeMicro</b>Explora el 8051 en 3D con Bit. Practica en el simulador y comprueba lo aprendido en tres exámenes.</span>
         <strong>Empezar →</strong>
       </a>
-      <h2>Asignaturas y repaso</h2>
-      <div class="grid">
-        <a class="card" style="--card-accent: var(--c-fc1)" href="fundamentos-comunicaciones-1/">
-          <h2>Fundamentos de las Comunicaciones I</h2>
-          <p>Teoría de la información y codificación, señales y sistemas, comunicación digital en banda base.</p>
-          <span class="badge">Temas I–III disponibles</span>
-        </a>
-        <a class="card" style="--card-accent: var(--c-lta)" href="lineas-de-transmision-y-antena/">
-          <h2>Líneas de Transmisión y Antenas</h2>
-          <p>Teoría general de líneas, carta de Smith, guías de onda, líneas planares y acoplamiento de impedancias.</p>
-          <span class="badge">Parte 1 · 5 temas · carta de Smith</span>
-        </a>
-        <a class="card" style="--card-accent: var(--c-micro)" href="micro-controladores/">
-          <h2>Microcontroladores</h2>
-          <p>Microprocesador y sistema, familia 8051, instrucciones, puertos, interrupciones, timers, UART y C.</p>
-          <span class="badge">8 temas · simulador 8051</span>
-        </a>
-        <a class="card" style="--card-accent: var(--c-redes)" href="redes-3/">
-          <h2>Redes 3</h2>
-          <p>Fibra óptica y cálculo de enlace, acceso GPON/FTTH, transporte SDH/WDM/OTN, cableado estructurado.</p>
-          <span class="badge">En preparación</span>
-        </a>
-        <a class="card" style="--card-accent: var(--c-gestion)" href="gestion-y-seguridad/">
-          <h2>Gestión y Seguridad de Redes</h2>
-          <p>Funcionalidades y áreas de la gestión, evolución, gestión de Internet (SNMP, MIB), seminarios y ensayos.</p>
-          <span class="badge">En preparación</span>
-        </a>
-        <a class="card" style="--card-accent: var(--c-escyt)" href="estudios-sociales-cyt/">
-          <h2>Estudios Sociales de la CyT</h2>
-          <p>Ciencia, tecnología y sociedad aplicadas a las telecomunicaciones.</p>
-          <span class="badge">Sin materiales aún</span>
-        </a>
-        <a class="card" style="--card-accent: var(--c-calculo)" href="calculo-diferencial-e-integral/">
-          <h2>Cálculo diferencial e integral</h2>
-          <p>Límites y continuidad, derivadas con todas sus reglas y tabla, e integrales con técnicas y teorema fundamental. Teoría, teoremas, simuladores y ejercicios con respuesta.</p>
-          <span class="badge">Curso completo · 3 bloques</span>
-        </a>
-        <a class="card" style="--card-accent: var(--c-mate)" href="matematicas-para-telecom/">
-          <h2>Matemáticas para Telecom</h2>
-          <p>Itinerario de 10 cursos: cálculo multivariable, álgebra lineal, ecuaciones diferenciales, variable compleja, series y transformadas, probabilidad, métodos numéricos, discreta, optimización y diferencias.</p>
-          <span class="badge">10 cursos · teoría e interactivos</span>
-        </a>
-        <a class="card" style="--card-accent: var(--c-repaso)" href="repaso/">
-          <h2>Repaso de prerrequisitos</h2>
-          <p>Fichas breves de matemática, física EM, circuitos, probabilidad y electrónica que las asignaturas dan por sabidas.</p>
-          <span class="badge">6 fichas disponibles</span>
-        </a>
-      </div>
+      <nav class="areas" aria-label="Áreas de estudio">
+        <a href="#comunicaciones">Comunicaciones y electrónica</a>
+        <a href="#redes">Redes y sociedad</a>
+        <a href="#bases">Matemáticas y repaso</a>
+      </nav>
+      <section id="comunicaciones" class="area">
+        <h2>Comunicaciones y electrónica</h2>
+        <div class="grid">
+          <a class="card" style="--card-accent: var(--c-fc1)" href="fundamentos-comunicaciones-1/">
+            <h2>Fundamentos de las Comunicaciones I</h2>
+            <p>Teoría de la información y codificación, señales y sistemas, comunicación digital en banda base.</p>
+            <span class="badge">Temas I–III disponibles</span>
+          </a>
+          <a class="card" style="--card-accent: var(--c-lta)" href="lineas-de-transmision-y-antena/">
+            <h2>Líneas de Transmisión y Antenas</h2>
+            <p>Teoría general de líneas, carta de Smith, guías de onda, líneas planares y acoplamiento de impedancias.</p>
+            <span class="badge">Parte 1 · 5 temas · carta de Smith</span>
+          </a>
+          <a class="card" style="--card-accent: var(--c-micro)" href="micro-controladores/">
+            <h2>Microcontroladores</h2>
+            <p>Microprocesador y sistema, familia 8051, instrucciones, puertos, interrupciones, timers, UART y C.</p>
+            <span class="badge">8 temas · simulador 8051</span>
+          </a>
+        </div>
+      </section>
+      <section id="redes" class="area">
+        <h2>Redes, gestión y sociedad</h2>
+        <div class="grid">
+          <a class="card" style="--card-accent: var(--c-redes)" href="redes-3/">
+            <h2>Redes 3</h2>
+            <p>Fibra óptica y cálculo de enlace, acceso GPON/FTTH, transporte SDH/WDM/OTN, cableado estructurado.</p>
+            <span class="badge">En preparación</span>
+          </a>
+          <a class="card" style="--card-accent: var(--c-gestion)" href="gestion-y-seguridad/">
+            <h2>Gestión y Seguridad de Redes</h2>
+            <p>Funcionalidades y áreas de la gestión, evolución, gestión de Internet (SNMP, MIB), seminarios y ensayos.</p>
+            <span class="badge">En preparación</span>
+          </a>
+          <a class="card" style="--card-accent: var(--c-escyt)" href="estudios-sociales-cyt/">
+            <h2>Estudios Sociales de la CyT</h2>
+            <p>Ciencia, tecnología y sociedad aplicadas a las telecomunicaciones.</p>
+            <span class="badge">Sin materiales aún</span>
+          </a>
+        </div>
+      </section>
+      <section id="bases" class="area">
+        <h2>Matemáticas y repaso</h2>
+        <div class="grid">
+          <a class="card" style="--card-accent: var(--c-calculo)" href="calculo-diferencial-e-integral/">
+            <h2>Cálculo diferencial e integral</h2>
+            <p>Límites y continuidad, derivadas con todas sus reglas y tabla, e integrales con técnicas y teorema fundamental. Teoría, teoremas, simuladores y ejercicios con respuesta.</p>
+            <span class="badge">Curso completo · 3 bloques</span>
+          </a>
+          <a class="card" style="--card-accent: var(--c-mate)" href="matematicas-para-telecom/">
+            <h2>Matemáticas para Telecom</h2>
+            <p>Itinerario de 10 cursos: cálculo multivariable, álgebra lineal, ecuaciones diferenciales, variable compleja, series y transformadas, probabilidad, métodos numéricos, discreta, optimización y diferencias.</p>
+            <span class="badge">10 cursos · teoría e interactivos</span>
+          </a>
+          <a class="card" style="--card-accent: var(--c-repaso)" href="repaso/">
+            <h2>Repaso de prerrequisitos</h2>
+            <p>Fichas breves de matemática, física EM, circuitos, probabilidad y electrónica que las asignaturas dan por sabidas.</p>
+            <span class="badge">6 fichas disponibles</span>
+          </a>
+        </div>
+      </section>
     </main>
 
     <footer class="site">

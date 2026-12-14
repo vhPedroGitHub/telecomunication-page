@@ -1,76 +1,343 @@
 WEBVTT
 
-00:00:00.150 --> 00:00:04.510
-Vamos a transmitir la letra A. En una comunicación asíncrona no hay línea
+00:00:00.140 --> 00:00:04.055
+Vamos a transmitir la letra A. En
+una comunicación asíncrona no hay
 
-00:00:04.510 --> 00:00:08.634
-de reloj compartida. Cruza la salida de transmisión con la entrada de
+00:00:04.055 --> 00:00:07.853
+línea de reloj compartida. Cruza la
+salida de transmisión con la
 
-00:00:08.634 --> 00:00:12.934
-recepción del otro equipo y comparte masa. Verifica niveles compatibles.
+00:00:07.853 --> 00:00:11.535
+entrada de recepción del otro
+equipo y comparte masa. Verifica
 
-00:00:12.934 --> 00:00:16.705
-Una interfaz de tipo erre ese doscientos treinta y dos necesita
+00:00:11.535 --> 00:00:15.625
+niveles compatibles. Una interfaz
+de tipo erre ese doscientos treinta
 
-00:00:16.705 --> 00:00:17.353
-adaptación.
+00:00:15.625 --> 00:00:17.203
+y dos necesita adaptación.
 
-00:00:17.853 --> 00:00:21.809
-La línea reposa en alto. Un cero marca el inicio. La letra A tiene
+00:00:17.843 --> 00:00:21.854
+Imagina dos músicos que acuerdan el
+tempo antes de tocar. El receptor
 
-00:00:21.809 --> 00:00:25.646
-código hexadecimal cuarenta y uno. Enviamos primero el bit menos
+00:00:21.854 --> 00:00:25.808
+no recibe el metrónomo del emisor.
+Detecta el comienzo de una trama
 
-00:00:25.646 --> 00:00:30.133
-significativo y terminamos con un uno de parada. Con ocho datos sin paridad
+00:00:25.808 --> 00:00:29.528
+con la transición de alto a bajo y
+utiliza su propio reloj para
 
-00:00:30.133 --> 00:00:32.495
-empleamos diez tiempos de bit por letra.
+00:00:29.528 --> 00:00:33.540
+estimar el centro de cada bit. Si
+los relojes difieren demasiado, el
 
-00:00:32.995 --> 00:00:36.955
-Con doce megahercios, temporizador uno en recarga automática y sin
+00:00:33.540 --> 00:00:36.679
+punto de muestreo se desplaza hasta
+caer en otro bit.
 
-00:00:36.955 --> 00:00:41.091
-duplicación, dividimos el millón de ciclos por treinta y dos y por el
+00:00:37.319 --> 00:00:41.178
+La línea reposa en alto. Un cero
+marca el inicio. La letra A tiene
 
-00:00:41.091 --> 00:00:45.346
-número de cuentas. Con veintiséis cuentas obtenemos unos mil doscientos
+00:00:41.178 --> 00:00:44.979
+código hexadecimal cuarenta y uno.
+Enviamos primero el bit menos
 
-00:00:45.346 --> 00:00:48.065
-dos bits por segundo, cerca de mil doscientos.
+00:00:44.979 --> 00:00:48.956
+significativo y terminamos con un
+uno de parada. Con ocho datos sin
 
-00:00:48.565 --> 00:00:52.709
-En la práctica, pulsa Paso cinco veces. Cargamos doscientos cincuenta
+00:00:48.956 --> 00:00:51.821
+paridad empleamos diez tiempos de
+bit por letra.
 
-00:00:52.709 --> 00:00:56.736
-y seis menos veintiséis en ambos registros, seleccionamos el puerto
+00:00:52.461 --> 00:00:56.208
+Escribe el byte con el bit más
+significativo a la izquierda. Lee
 
-00:00:56.736 --> 00:01:00.229
-serie en modo uno con recepción habilitada y arrancamos el
+00:00:56.208 --> 00:01:00.306
+ahora desde la derecha. Primero un
+uno, luego cinco ceros, otro uno y
 
-00:01:00.229 --> 00:01:04.018
-temporizador. El primer intervalo ya tiene la longitud prevista.
+00:01:00.306 --> 00:01:04.345
+finalmente un cero. Rodea esos ocho
+datos con un cero de inicio y un
 
-00:01:04.518 --> 00:01:08.445
-Pulsa Paso una vez más. Escribir en el registro de datos inicia la
+00:01:04.345 --> 00:01:08.385
+uno de parada. Son diez intervalos.
+Dos bits consecutivos iguales no
 
-00:01:08.445 --> 00:01:12.489
-transmisión. La línea siguiente consulta la bandera de envío. Con el
+00:01:08.385 --> 00:01:10.785
+producen un cambio de nivel en la
+línea.
 
-00:01:12.489 --> 00:01:16.240
-temporizador parado el programa quedaría esperando. No intentes
+00:01:11.425 --> 00:01:15.026
+¿Cuántas letras caben en un
+segundo? A mil doscientos bits por
 
-00:01:16.240 --> 00:01:18.115
+00:01:15.026 --> 00:01:18.916
+segundo cada intervalo dura algo
+más de ochocientos treinta y tres
+
+00:01:18.916 --> 00:01:22.807
+microsegundos. Multiplica por diez
+y cada carácter ocupa ocho coma
+
+00:01:22.807 --> 00:01:26.698
+treinta y tres milisegundos. Sin
+pausas transmitimos ciento veinte
+
+00:01:26.698 --> 00:01:31.286
+bytes por segundo. Dividir por ocho
+ignoraría el coste del inicio y la parada.
+
+00:01:31.926 --> 00:01:35.432
+El modo cero utiliza un reloj de
+desplazamiento. En modo uno
+
+00:01:35.432 --> 00:01:39.172
+enviamos ocho bits de datos de
+forma asíncrona. Los modos dos y
+
+00:01:39.172 --> 00:01:42.620
+tres añaden un noveno bit que
+podemos usar para distinguir
+
+00:01:42.620 --> 00:01:45.717
+direcciones de datos. Para
+conversar con un terminal
+
+00:01:45.717 --> 00:01:49.749
+convencional de ocho bits usaremos
+el modo uno y el temporizador uno
+
+00:01:49.749 --> 00:01:51.444
+como generador de velocidad.
+
+00:01:52.084 --> 00:01:55.948
+Con doce megahercios, temporizador
+uno en recarga automática y sin
+
+00:01:55.948 --> 00:02:00.047
+duplicación, dividimos el millón de
+ciclos por treinta y dos y por el
+
+00:02:00.047 --> 00:02:03.618
+número de cuentas. Con veintiséis
+cuentas obtenemos unos mil
+
+00:02:03.618 --> 00:02:07.014
+doscientos dos bits por segundo,
+cerca de mil doscientos.
+
+00:02:07.654 --> 00:02:11.482
+Trabajemos al revés. Divide un
+millón entre treinta y dos y entre
+
+00:02:11.482 --> 00:02:14.780
+la velocidad deseada. Salen
+veintiséis coma cero cuatro
+
+00:02:14.780 --> 00:02:18.136
+cuentas. El contador no admite
+fracciones. Redondeamos a
+
+00:02:18.136 --> 00:02:22.082
+veintiséis y restamos a doscientos
+cincuenta y seis. La recarga es
+
+00:02:22.082 --> 00:02:26.263
+doscientos treinta. Al sustituirla,
+la diferencia relativa respecto al
+
+00:02:26.263 --> 00:02:30.032
+objetivo es positiva y ronda el
+cero coma dieciséis por ciento.
+
+00:02:30.672 --> 00:02:34.185
+Ahora pide nueve mil seiscientos
+con el mismo reloj. Con tres
+
+00:02:34.185 --> 00:02:37.641
+cuentas obtienes más de diez mil
+cuatrocientos, un error de
+
+00:02:37.641 --> 00:02:41.040
+aproximadamente ocho y medio por
+ciento. Redondear aquí es
+
+00:02:41.040 --> 00:02:44.668
+problemático. Un cristal de once
+coma cero cinco noventa y dos
+
+00:02:44.668 --> 00:02:48.585
+megahercios produce novecientos
+veintiún mil seiscientos ciclos por
+
+00:02:48.585 --> 00:02:52.386
+segundo. Divididos por treinta y
+dos y entre tres dan exactamente
+
+00:02:52.386 --> 00:02:53.711
+nueve mil seiscientos.
+
+00:02:54.351 --> 00:02:58.021
+Lee el registro de control desde
+los bits superiores. El modo uno
+
+00:02:58.021 --> 00:03:01.635
+aporta cuarenta hexadecimal. El
+permiso de recepción añade diez
+
+00:03:01.635 --> 00:03:05.305
+hexadecimal. El resultado es
+cincuenta hexadecimal. Inicialmente
+
+00:03:05.305 --> 00:03:08.693
+las banderas están a cero. En
+nuestra práctica iniciamos la
+
+00:03:08.693 --> 00:03:12.419
+primera transmisión escribiendo
+directamente. Esperar primero una
+
+00:03:12.419 --> 00:03:15.299
+bandera que nadie ha activado
+bloquearía el envío.
+
+00:03:15.939 --> 00:03:19.401
+En la práctica, pulsa Paso cinco
+veces. Cargamos doscientos
+
+00:03:19.401 --> 00:03:23.390
+cincuenta y seis menos veintiséis
+en ambos registros, seleccionamos
+
+00:03:23.390 --> 00:03:27.262
+el puerto serie en modo uno con
+recepción habilitada y arrancamos
+
+00:03:27.262 --> 00:03:31.252
+el temporizador. El primer
+intervalo ya tiene la longitud prevista.
+
+00:03:31.892 --> 00:03:35.720
+Pulsa Paso una vez más. Escribir en
+el registro de datos inicia la
+
+00:03:35.720 --> 00:03:39.549
+transmisión. La línea siguiente
+consulta la bandera de envío. Con
+
+00:03:39.549 --> 00:03:43.435
+el temporizador parado el programa
+quedaría esperando. No intentes
+
+00:03:43.435 --> 00:03:45.349
 recorrer a mano miles de ciclos.
 
-00:01:18.615 --> 00:01:23.076
-Pulsa Ejecutar y después Pausa. En el terminal debe aparecer una sola A. El
+00:03:45.989 --> 00:03:49.999
+Pulsa Ejecutar y después Pausa. En
+el terminal debe aparecer una sola
 
-00:01:23.076 --> 00:01:26.716
-programa borra la bandera por software y se queda en el salto
+00:03:49.999 --> 00:03:53.951
+A. El programa borra la bandera por
+software y se queda en el salto
 
-00:01:26.716 --> 00:01:31.060
-final. Cambia el código por cuarenta y dos hexadecimal, ensambla de nuevo
+00:03:53.951 --> 00:03:57.206
+final. Cambia el código por
+cuarenta y dos hexadecimal,
 
-00:01:31.060 --> 00:01:32.703
-y comprueba qué letra llega.
+00:03:57.206 --> 00:03:59.937
+ensambla de nuevo y comprueba qué
+letra llega.
+
+00:04:00.577 --> 00:04:03.761
+Para repetirlo con un terminal
+virtual en Proteus, cruza
+
+00:04:03.761 --> 00:04:07.458
+transmisión y recepción. Ajusta
+ambos extremos a mil doscientos,
+
+00:04:07.458 --> 00:04:11.097
+ocho bits de datos, sin paridad y
+una parada. Si ves caracteres
+
+00:04:11.097 --> 00:04:14.850
+ilegibles, comprueba la frecuencia
+del modelo y la recarga. Si la
+
+00:04:14.850 --> 00:04:18.774
+línea nunca cambia, inspecciona la
+escritura del registro de datos y
+
+00:04:18.774 --> 00:04:20.480
+el arranque del temporizador.
+
+00:04:21.120 --> 00:04:25.360
+Ahora recibes los bits de pantalla.
+Descarta el inicio y la parada. Los
+
+00:04:25.360 --> 00:04:29.362
+unos ocupan las posiciones uno y
+seis contando desde cero en orden
+
+00:04:29.362 --> 00:04:33.304
+de llegada. Sus pesos son dos y
+sesenta y cuatro. El resultado es
+
+00:04:33.304 --> 00:04:37.305
+sesenta y seis decimal, cuarenta y
+dos hexadecimal. Es la letra be
+
+00:04:37.305 --> 00:04:40.829
+mayúscula. Cambia el ejemplo y
+compruébalo en el terminal.
+
+00:04:41.469 --> 00:04:45.490
+Doce caracteres necesitan ciento
+veinte intervalos. A mil doscientos
+
+00:04:45.490 --> 00:04:49.274
+bits por segundo eso ocupa una
+décima de segundo. Si generas un
+
+00:04:49.274 --> 00:04:52.880
+nuevo mensaje cada cincuenta
+milisegundos, producen datos el
+
+00:04:52.880 --> 00:04:56.665
+doble de rápido de lo que puedes
+enviarlos. Ninguna cola finita
+
+00:04:56.665 --> 00:05:00.685
+resolverá esa diferencia sostenida.
+Reduce la frecuencia, acorta el
+
+00:05:00.685 --> 00:05:02.459
+texto o aumenta la velocidad.
+
+00:05:03.099 --> 00:05:06.691
+Dibuja primero una trama. Calcula
+la velocidad real después de
+
+00:05:06.691 --> 00:05:10.340
+redondear. Escribe el byte de
+transmisión, espera su bandera y
+
+00:05:10.340 --> 00:05:13.758
+límpiala por software. En la
+siguiente clase añadiremos el
+
+00:05:13.758 --> 00:05:17.581
+camino de vuelta. La recepción y el
+envío compartirán un vector y
+
+00:05:17.581 --> 00:05:21.231
+tendremos que distinguir por qué
+nos ha llamado el periférico.

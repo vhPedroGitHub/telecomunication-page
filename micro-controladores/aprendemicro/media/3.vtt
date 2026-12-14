@@ -1,73 +1,375 @@
 WEBVTT
 
-00:00:00.150 --> 00:00:04.373
-Tenemos tres muestras consecutivas en memoria. Queremos sumarlas sin
+00:00:00.140 --> 00:00:04.259
+Tenemos tres muestras consecutivas
+en memoria. Queremos sumarlas sin
 
-00:00:04.373 --> 00:00:08.781
-escribir una instrucción distinta para cada posición. Necesitamos saber
+00:00:04.259 --> 00:00:08.256
+escribir una instrucción distinta
+para cada posición. Necesitamos
 
-00:00:08.781 --> 00:00:12.943
-dónde empieza la tabla, cuántas muestras quedan y dónde acumular el
+00:00:08.256 --> 00:00:12.012
+saber dónde empieza la tabla,
+cuántas muestras quedan y dónde
 
-00:00:12.943 --> 00:00:13.555
-resultado.
+00:00:12.012 --> 00:00:13.405
+acumular el resultado.
 
-00:00:14.055 --> 00:00:18.308
-Con almohadilla cargamos un literal. Sin almohadilla leemos el contenido
+00:00:14.045 --> 00:00:17.671
+En el ensamblador del ochenta
+cincuenta y uno leemos primero la
 
-00:00:18.308 --> 00:00:22.561
-de una dirección directa. Con arroba seguimos un puntero. Si el registro
+00:00:17.671 --> 00:00:21.182
+operación, después el destino y
+finalmente el origen de esta
 
-00:00:22.561 --> 00:00:26.814
-cero contiene treinta hexadecimal, la arroba permite leer la muestra que
+00:00:21.182 --> 00:00:25.211
+transferencia. Imagina una orden de
+almacén. Copiar el número treinta
 
-00:00:26.814 --> 00:00:27.397
-está allí.
+00:00:25.211 --> 00:00:28.665
+de una etiqueta es diferente de
+abrir la caja que lleva esa
 
-00:00:27.897 --> 00:00:32.136
-En cada vuelta sumamos una muestra, avanzamos el puntero y decrementamos
+00:00:28.665 --> 00:00:32.579
+etiqueta y sacar lo que hay dentro.
+Vamos a distinguir tres órdenes
 
-00:00:32.136 --> 00:00:36.026
-el contador. La última instrucción vuelve a la etiqueta solo si el
+00:00:32.579 --> 00:00:33.500
+casi idénticas.
 
-00:00:36.026 --> 00:00:40.381
-contador aún no es cero. Un contador de ocho bits que empieza en cero pasa
+00:00:34.140 --> 00:00:37.714
+Con almohadilla cargamos un
+literal. Sin almohadilla leemos el
 
-00:00:40.381 --> 00:00:42.646
-primero a doscientos cincuenta y cinco.
+00:00:37.714 --> 00:00:41.808
+contenido de una dirección directa.
+Con arroba seguimos un puntero. Si
 
-00:00:43.146 --> 00:00:47.283
-En el programa de la práctica pulsa Ensamblar. Avanza seis veces con
+00:00:41.808 --> 00:00:45.843
+el registro cero contiene treinta
+hexadecimal, la arroba permite leer
 
-00:00:47.283 --> 00:00:51.121
-Paso. Hemos escrito dos, tres y cuatro en memoria, preparado el
+00:00:45.843 --> 00:00:47.342
+la muestra que está allí.
 
-00:00:51.121 --> 00:00:55.438
-puntero y el contador, y limpiado el acumulador. La línea marcada es la
+00:00:47.982 --> 00:00:51.249
+Pon en la posición treinta
+hexadecimal el valor siete. Si
 
-00:00:55.438 --> 00:00:56.637
-próxima instrucción.
+00:00:51.249 --> 00:00:55.262
+ejecutas la carga con almohadilla,
+el procesador toma el segundo byte
 
-00:00:57.137 --> 00:01:01.276
-Avanza tres veces. La primera suma toma el dos de memoria. El puntero
+00:00:55.262 --> 00:00:58.988
+de la instrucción. El acumulador
+recibe treinta hexadecimal, que
 
-00:01:01.276 --> 00:01:05.356
-avanza y el contador baja a dos. El salto nos deja otra vez sobre la
+00:00:58.988 --> 00:01:03.000
+equivale a cuarenta y ocho decimal.
+Aunque cambies la caja de sitio o
 
-00:01:05.356 --> 00:01:09.258
-suma. Si el puntero no avanzara, sumaríamos tres veces la primera
+00:01:03.000 --> 00:01:06.669
+modifiques lo que contiene, el
+literal seguirá siendo el mismo.
 
-00:01:09.258 --> 00:01:09.731
-muestra.
+00:01:07.309 --> 00:01:10.694
+Quita la almohadilla. El
+ensamblador genera otro código de
 
-00:01:10.231 --> 00:01:14.552
-Haz clic en la línea del salto final en el listado para poner un punto de
+00:01:10.694 --> 00:01:14.488
+operación. La posición treinta
+ahora es una dirección. La unidad
 
-00:01:14.552 --> 00:01:17.821
-ruptura. Pulsa Ejecutar. Al detenerse, comprueba que el
+00:01:14.488 --> 00:01:18.282
+de control ordena una lectura de
+memoria interna y el acumulador
 
-00:01:17.821 --> 00:01:21.733
-acumulador vale nueve. Prueba a sustituir el cuatro por un cinco y
+00:01:18.282 --> 00:01:22.425
+recibe siete. Si en lugar de siete
+escribes cuatro en esa posición, el
 
-00:01:21.733 --> 00:01:23.018
+00:01:22.425 --> 00:01:24.118
+mismo programa leerá cuatro.
+
+00:01:24.758 --> 00:01:28.834
+En la tercera variante guardamos la
+dirección en el registro cero. La
+
+00:01:28.834 --> 00:01:33.087
+arroba ordena utilizar ese registro
+como puntero. El programa lee siete
+
+00:01:33.087 --> 00:01:36.809
+otra vez. La ventaja aparece al
+avanzar al siguiente elemento.
+
+00:01:36.809 --> 00:01:40.708
+Basta incrementar el registro,
+mientras el código que lee el dato
+
+00:01:40.708 --> 00:01:42.421
+permanece exactamente igual.
+
+00:01:43.061 --> 00:01:46.722
+Si las muestras son constantes
+grabadas en el programa, el método
+
+00:01:46.722 --> 00:01:50.664
+cambia. Coloca la base de la tabla
+en el puntero de datos y el índice
+
+00:01:50.664 --> 00:01:54.493
+en el acumulador. La lectura de
+código suma ambos para localizar el
+
+00:01:54.493 --> 00:01:57.534
+byte. Si la base es cien
+hexadecimal y el índice dos,
+
+00:01:57.534 --> 00:02:01.364
+recuperas el tercer elemento. Al
+leer, el dato sustituye al índice.
+
+00:02:02.004 --> 00:02:05.340
+En cada vuelta sumamos una muestra,
+avanzamos el puntero y
+
+00:02:05.340 --> 00:02:08.848
+decrementamos el contador. La
+última instrucción vuelve a la
+
+00:02:08.848 --> 00:02:12.874
+etiqueta solo si el contador aún no
+es cero. Un contador de ocho bits
+
+00:02:12.874 --> 00:02:16.613
+que empieza en cero pasa primero a
+doscientos cincuenta y cinco.
+
+00:02:17.253 --> 00:02:20.961
+Hagamos la traza a mano. Reserva
+una columna para el puntero, otra
+
+00:02:20.961 --> 00:02:24.219
+para el número de muestras
+pendientes y otra para la suma
+
+00:02:24.219 --> 00:02:27.927
+parcial. En la primera vuelta
+leemos dos, por lo que la suma pasa
+
+00:02:27.927 --> 00:02:31.972
+a dos. El puntero queda en treinta
+y uno y aún nos faltan dos muestras.
+
+00:02:32.612 --> 00:02:36.584
+En la segunda vuelta sumamos tres
+al dos anterior. El acumulador vale
+
+00:02:36.584 --> 00:02:40.556
+cinco. Avanzamos a treinta y dos
+hexadecimal y queda una muestra. En
+
+00:02:40.556 --> 00:02:44.586
+la última vuelta sumamos cuatro y
+obtenemos nueve. El puntero ya está
+
+00:02:44.586 --> 00:02:48.097
+en treinta y tres, pero nunca
+llegamos a leer allí porque el
+
+00:02:48.097 --> 00:02:49.997
+contador acaba de llegar a cero.
+
+00:02:50.637 --> 00:02:54.515
+Si necesitas sumar varias tablas,
+convierte el cuerpo en subrutina.
+
+00:02:54.515 --> 00:02:57.988
+La llamada guarda en la pila la
+dirección de la instrucción
+
+00:02:57.988 --> 00:03:01.809
+siguiente y salta a la rutina. El
+retorno recupera esa dirección.
+
+00:03:01.809 --> 00:03:05.803
+Documenta el contrato. El llamador
+prepara el puntero y la longitud.
+
+00:03:05.803 --> 00:03:09.623
+La rutina devuelve la suma y
+modifica ambos registros de entrada.
+
+00:03:10.263 --> 00:03:14.298
+En el programa de la práctica pulsa
+Ensamblar. Avanza seis veces con
+
+00:03:14.298 --> 00:03:18.096
+Paso. Hemos escrito dos, tres y
+cuatro en memoria, preparado el
+
+00:03:18.096 --> 00:03:22.190
+puntero y el contador, y limpiado
+el acumulador. La línea marcada es
+
+00:03:22.190 --> 00:03:23.614
+la próxima instrucción.
+
+00:03:24.254 --> 00:03:28.288
+Avanza tres veces. La primera suma
+toma el dos de memoria. El puntero
+
+00:03:28.288 --> 00:03:32.323
+avanza y el contador baja a dos. El
+salto nos deja otra vez sobre la
+
+00:03:32.323 --> 00:03:36.708
+suma. Si el puntero no avanzara,
+sumaríamos tres veces la primera muestra.
+
+00:03:37.348 --> 00:03:41.044
+Haz clic en la línea del salto
+final en el listado para poner un
+
+00:03:41.044 --> 00:03:44.798
+punto de ruptura. Pulsa Ejecutar.
+Al detenerse, comprueba que el
+
+00:03:44.798 --> 00:03:48.667
+acumulador vale nueve. Prueba a
+sustituir el cuatro por un cinco y
+
+00:03:48.667 --> 00:03:49.995
 predice la nueva suma.
+
+00:03:50.635 --> 00:03:54.588
+Cambia las muestras por doscientos
+cincuenta, diez y cero. El total
+
+00:03:54.588 --> 00:03:58.777
+esperado es doscientos sesenta. Sin
+embargo, al final verás cuatro. El
+
+00:03:58.777 --> 00:04:02.494
+byte inferior es correcto. Hemos
+perdido el superior. Mirar el
+
+00:04:02.494 --> 00:04:06.329
+acarreo al final tampoco basta,
+porque la suma posterior de cero
+
+00:04:06.329 --> 00:04:08.276
+vuelve a calcular ese indicador.
+
+00:04:08.916 --> 00:04:12.759
+Inicializa el registro seis a cero
+antes del bucle. Después de cada
+
+00:04:12.759 --> 00:04:16.429
+suma, salta sobre el incremento si
+no hubo acarreo. Si lo hubo,
+
+00:04:16.429 --> 00:04:20.214
+incrementa el registro seis una
+vez. Al final tendremos un uno en
+
+00:04:20.214 --> 00:04:23.942
+la parte alta y cuatro en la baja.
+Multiplica uno por doscientos
+
+00:04:23.942 --> 00:04:27.326
+cincuenta y seis y añade cuatro
+para reconstruir el total.
+
+00:04:27.966 --> 00:04:31.688
+Hay otro fallo menos evidente. Si
+la longitud inicial es cero, el
+
+00:04:31.688 --> 00:04:35.180
+cuerpo se ejecuta antes de
+comprobarla. El primer decremento
+
+00:04:35.180 --> 00:04:39.073
+da doscientos cincuenta y cinco y
+recorremos doscientas cincuenta y
+
+00:04:39.073 --> 00:04:42.566
+seis posiciones. Comprueba la
+longitud antes de entrar. Para
+
+00:04:42.566 --> 00:04:46.688
+probar un bucle, usa siempre listas
+vacías, de un elemento y del tamaño
+
+00:04:46.688 --> 00:04:47.719
+máximo permitido.
+
+00:04:48.359 --> 00:04:51.774
+Una trampa al leer el listado es
+contar todas las líneas como
+
+00:04:51.774 --> 00:04:55.525
+instrucciones. La directiva de
+origen coloca el código a partir de
+
+00:04:55.525 --> 00:04:59.332
+una dirección. La definición de
+bytes deposita valores en memoria y
+
+00:04:59.332 --> 00:05:02.580
+fin marca el cierre del fuente.
+Ninguna ordena detener el
+
+00:05:02.580 --> 00:05:06.275
+procesador. Coloca las tablas fuera
+del camino de ejecución, o la
+
+00:05:06.275 --> 00:05:09.242
+máquina intentará interpretarlas
+como instrucciones.
+
+00:05:09.882 --> 00:05:13.591
+El archivo de texto es el que
+editas. El listado permite asociar
+
+00:05:13.591 --> 00:05:17.358
+cada línea con sus direcciones y
+códigos. El archivo hexadecimal
+
+00:05:17.358 --> 00:05:21.183
+transporta los bytes que necesita
+el simulador de circuito. Si el
+
+00:05:21.183 --> 00:05:24.603
+programa del circuito parece
+ignorar los cambios, vuelve a
+
+00:05:24.603 --> 00:05:28.602
+ensamblar y comprueba qué archivo
+está cargado. Cambiar el texto por
+
+00:05:28.602 --> 00:05:30.978
+sí solo no reemplaza la imagen
+anterior.
+
+00:05:31.618 --> 00:05:35.479
+Para depurar, identifica de dónde
+sale el dato, anota qué registros
+
+00:05:35.479 --> 00:05:38.936
+modifica cada instrucción y
+comprueba cuándo se abandona el
+
+00:05:38.936 --> 00:05:42.624
+bucle. Repite la suma quitando el
+incremento del puntero. Si la
+
+00:05:42.624 --> 00:05:46.254
+primera muestra vale dos y haces
+tres vueltas, obtener seis te
+
+00:05:46.254 --> 00:05:49.942
+permite localizar el error sin
+inspeccionar el programa entero.

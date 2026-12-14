@@ -1,64 +1,362 @@
 WEBVTT
 
-00:00:00.150 --> 00:00:04.533
-En un microcontrolador, la memoria y los periféricos comparten chip con el
+00:00:00.140 --> 00:00:04.019
+En un microcontrolador, la memoria
+y los periféricos comparten chip
 
-00:00:04.533 --> 00:00:08.800
-procesador. Pero una dirección por sí sola no basta. La posición treinta
+00:00:04.019 --> 00:00:07.666
+con el procesador. Pero una
+dirección por sí sola no basta. La
 
-00:00:08.800 --> 00:00:13.183
-hexadecimal puede contener código en un espacio y una variable en otro. La
+00:00:07.666 --> 00:00:11.776
+posición treinta hexadecimal puede
+contener código en un espacio y una
 
-00:00:13.183 --> 00:00:14.878
-instrucción decide cuál usar.
+00:00:11.776 --> 00:00:14.728
+variable en otro. La instrucción
+decide cuál usar.
 
-00:00:15.378 --> 00:00:19.422
-Los primeros treinta y dos bytes de la memoria interna forman cuatro
+00:00:15.368 --> 00:00:19.152
+Imagina dos ciudades con la misma
+calle y el mismo número de casa.
 
-00:00:19.422 --> 00:00:23.759
-bancos de ocho registros. Dos bits de la palabra de estado seleccionan el
+00:00:19.152 --> 00:00:22.878
+Entregar una carta exige conocer
+también la ciudad. En el micro,
 
-00:00:23.759 --> 00:00:28.038
-banco activo. Cambiar de banco cambia dónde leemos el registro cero, sin
+00:00:22.878 --> 00:00:26.662
+elegir la instrucción equivale a
+elegir esa ciudad. Para leer una
 
-00:00:28.038 --> 00:00:29.210
-copiar su contenido.
+00:00:26.662 --> 00:00:30.560
+constante del programa usamos la
+familia de lectura de código. Para
 
-00:00:29.710 --> 00:00:33.803
-La pila recuerda valores en orden inverso. Al reiniciar, su puntero
+00:00:30.560 --> 00:00:33.713
+una variable interna basta una
+transferencia de datos.
 
-00:00:33.803 --> 00:00:37.957
-vale siete. Antes de guardar, aumenta en uno. Así que el primer dato
+00:00:34.353 --> 00:00:37.978
+El contador de programa tiene
+dieciséis bits. Puede identificar
 
-00:00:37.957 --> 00:00:42.050
-apilado puede pisar el comienzo del banco uno. Vamos a provocar ese
+00:00:37.978 --> 00:00:41.717
+sesenta y cinco mil quinientas
+treinta y seis posiciones, aunque
 
-00:00:42.050 --> 00:00:42.411
-fallo.
+00:00:41.717 --> 00:00:45.399
+solo una parte esté dentro del
+integrado clásico. La memoria de
 
-00:00:42.911 --> 00:00:47.140
-En el simulador, ensambla y pulsa Paso. Busca en la primera fila de la
+00:00:45.399 --> 00:00:48.966
+datos externa dispone de otro
+espacio. El movimiento de datos
 
-00:00:47.140 --> 00:00:51.249
-memoria interna la columna ocho. Acabamos de escribir allí un patrón
+00:00:48.966 --> 00:00:52.591
+externos permite acceder a ese
+espacio sin confundirlo con una
 
-00:00:51.249 --> 00:00:54.823
-de cincos hexadecimales. Observa también el puntero de pila.
+00:00:52.591 --> 00:00:53.339
+instrucción.
 
-00:00:55.323 --> 00:00:59.880
-Avanza dos pasos. Primero cargamos el acumulador. Después lo apilamos. El
+00:00:53.979 --> 00:00:57.326
+Divide la memoria interna del
+modelo básico en tres zonas.
 
-00:00:59.880 --> 00:01:04.252
-puntero sube a ocho y la marca se sustituye por dos aes hexadecimales.
+00:00:57.326 --> 00:01:01.135
+Primero los treinta y dos bytes de
+los bancos. Después, dieciséis
 
-00:01:04.252 --> 00:01:08.686
-Nadie ha escrito explícitamente esa dirección en la instrucción de pila.
+00:01:01.135 --> 00:01:04.944
+bytes en los que podemos manejar
+bits individuales. Desde treinta
 
-00:01:09.186 --> 00:01:13.339
-Avanza dos pasos más. Al mover antes el puntero a sesenta y tres en
+00:01:04.944 --> 00:01:08.753
+hasta siete efe hexadecimal quedan
+ochenta bytes para variables y
 
-00:01:13.339 --> 00:01:17.859
-decimal, la siguiente escritura cae en la dirección cuarenta hexadecimal.
+00:01:08.753 --> 00:01:12.100
+pila. La pila puede invadir
+cualquier zona que no hayamos
 
-00:01:17.859 --> 00:01:21.951
-Reserva ese espacio también para futuras llamadas e interrupciones.
+00:01:12.100 --> 00:01:13.370
+protegido por diseño.
+
+00:01:14.010 --> 00:01:17.955
+Los primeros treinta y dos bytes de
+la memoria interna forman cuatro
+
+00:01:17.955 --> 00:01:22.074
+bancos de ocho registros. Dos bits
+de la palabra de estado seleccionan
+
+00:01:22.074 --> 00:01:25.903
+el banco activo. Cambiar de banco
+cambia dónde leemos el registro
+
+00:01:25.903 --> 00:01:27.702
+cero, sin copiar su contenido.
+
+00:01:28.342 --> 00:01:32.276
+Resolvamos un caso. El selector de
+banco vale dos. Cada banco ocupa
+
+00:01:32.276 --> 00:01:36.503
+ocho posiciones, así que su base es
+dos por ocho, dieciséis en decimal.
+
+00:01:36.503 --> 00:01:40.143
+Para localizar el registro tres
+sumamos tres. El resultado es
+
+00:01:40.143 --> 00:01:44.077
+diecinueve decimal, o trece en
+hexadecimal. Una lectura directa de
+
+00:01:44.077 --> 00:01:47.541
+esa posición accede al mismo dato,
+aunque cambie el banco.
+
+00:01:48.181 --> 00:01:52.098
+Ahora imagina que quieres encender
+una bandera en la dirección de bit
+
+00:01:52.098 --> 00:01:55.958
+once decimal. Divide once entre
+ocho. El cociente uno selecciona el
+
+00:01:55.958 --> 00:01:59.819
+segundo byte de la zona que empieza
+en veinte hexadecimal. El resto
+
+00:01:59.819 --> 00:02:03.622
+tres selecciona su bit tres. Si el
+byte estaba en cero, después de
+
+00:02:03.622 --> 00:02:05.609
+activar ese bit aparecerá un ocho.
+
+00:02:06.249 --> 00:02:10.202
+Por encima de los primeros ciento
+veintiocho bytes, el acceso directo
+
+00:02:10.202 --> 00:02:14.040
+selecciona registros especiales.
+Algunos controlan puertos y otros
+
+00:02:14.040 --> 00:02:17.764
+configuran temporizadores. Hay
+posiciones sin implementar. En un
+
+00:02:17.764 --> 00:02:21.373
+ochenta cincuenta y dos, el
+direccionamiento indirecto permite
+
+00:02:21.373 --> 00:02:25.268
+alcanzar otros ciento veintiocho
+bytes de memoria, separados de los
+
+00:02:25.268 --> 00:02:28.648
+registros especiales. El simulador
+incluye esa ampliación.
+
+00:02:29.288 --> 00:02:33.066
+Volvamos a los indicadores. Ciento
+veintisiete más uno da ciento
+
+00:02:33.066 --> 00:02:36.727
+veintiocho. Cabe en un byte sin
+signo, así que no hay acarreo
+
+00:02:36.727 --> 00:02:40.387
+final. Pero con signo, ciento
+veintisiete ya es el máximo. El
+
+00:02:40.387 --> 00:02:44.284
+patrón resultante se interpreta
+como menos ciento veintiocho. Por
+
+00:02:44.284 --> 00:02:47.590
+eso se activa el indicador de
+desbordamiento con signo.
+
+00:02:48.230 --> 00:02:52.054
+Con doscientos cincuenta y cinco
+más uno nos quedamos sin espacio
+
+00:02:52.054 --> 00:02:55.760
+para el resultado sin signo.
+Aparece acarreo. Si interpretamos
+
+00:02:55.760 --> 00:02:59.996
+los mismos bits con signo, acabamos
+de sumar menos uno y uno, y cero es
+
+00:02:59.996 --> 00:03:03.937
+perfectamente válido. El truco es
+decidir primero cómo representan
+
+00:03:03.937 --> 00:03:07.173
+tus datos y solo después elegir qué
+bandera consultar.
+
+00:03:07.813 --> 00:03:11.802
+La pila recuerda valores en orden
+inverso. Al reiniciar, su puntero
+
+00:03:11.802 --> 00:03:15.612
+vale siete. Antes de guardar,
+aumenta en uno. Así que el primer
+
+00:03:15.612 --> 00:03:19.183
+dato apilado puede pisar el
+comienzo del banco uno. Vamos a
+
+00:03:19.183 --> 00:03:20.374
+provocar ese fallo.
+
+00:03:21.014 --> 00:03:24.847
+Piensa en bandejas apiladas. Si
+dejas primero el acumulador y luego
+
+00:03:24.847 --> 00:03:28.279
+el registro be, solo puedes
+recuperar primero el de arriba.
+
+00:03:28.279 --> 00:03:32.227
+Para restaurar ambos, invierte el
+orden al sacar. En cada extracción
+
+00:03:32.227 --> 00:03:36.002
+se lee la posición señalada y
+después se reduce el puntero. Sacar
+
+00:03:36.002 --> 00:03:38.634
+en el mismo orden intercambiaría
+los valores.
+
+00:03:39.274 --> 00:03:43.218
+En el simulador, ensambla y pulsa
+Paso. Busca en la primera fila de
+
+00:03:43.218 --> 00:03:47.456
+la memoria interna la columna ocho.
+Acabamos de escribir allí un patrón
+
+00:03:47.456 --> 00:03:51.046
+de cincos hexadecimales. Observa
+también el puntero de pila.
+
+00:03:51.686 --> 00:03:55.951
+Avanza dos pasos. Primero cargamos
+el acumulador. Después lo apilamos.
+
+00:03:55.951 --> 00:03:59.547
+El puntero sube a ocho y la marca
+se sustituye por dos aes
+
+00:03:59.547 --> 00:04:03.629
+hexadecimales. Nadie ha escrito
+explícitamente esa dirección en la
+
+00:04:03.629 --> 00:04:04.909
+instrucción de pila.
+
+00:04:05.549 --> 00:04:09.415
+Avanza dos pasos más. Al mover
+antes el puntero a sesenta y tres
+
+00:04:09.415 --> 00:04:13.282
+en decimal, la siguiente escritura
+cae en la dirección cuarenta
+
+00:04:13.282 --> 00:04:17.208
+hexadecimal. Reserva ese espacio
+también para futuras llamadas e
+
+00:04:17.208 --> 00:04:18.175
+interrupciones.
+
+00:04:18.815 --> 00:04:22.270
+Diseñemos una reserva. Tres
+llamadas anidadas guardan seis
+
+00:04:22.270 --> 00:04:26.022
+bytes de retorno. Si entre todas
+las rutinas también guardamos
+
+00:04:26.022 --> 00:04:29.835
+cuatro registros de un byte,
+consumimos diez bytes simultáneos.
+
+00:04:29.835 --> 00:04:34.123
+Con el puntero inicialmente en tres
+efe hexadecimal, la zona ocupada va
+
+00:04:34.123 --> 00:04:37.459
+desde cuarenta hasta cuarenta y
+nueve, ambos incluidos.
+
+00:04:38.099 --> 00:04:41.831
+Justo en el instante de mayor
+ocupación llega una interrupción.
+
+00:04:41.831 --> 00:04:45.682
+Guarda dos bytes de retorno y
+nuestra rutina salva el acumulador
+
+00:04:45.682 --> 00:04:49.473
+y el estado. Ahora hacen falta
+catorce posiciones. La última es
+
+00:04:49.473 --> 00:04:53.146
+cuatro de hexadecimal. Si
+reservaste una variable justo allí,
+
+00:04:53.146 --> 00:04:56.700
+el fallo aparecerá únicamente
+cuando coincidan las rutinas.
+
+00:04:57.340 --> 00:05:01.067
+Como segundo experimento, abre el
+editor vacío y copia estas tres
+
+00:05:01.067 --> 00:05:05.138
+líneas. La primera activa el banco
+dos y la segunda escribe cuarenta y
+
+00:05:05.138 --> 00:05:09.037
+dos decimal en su registro tres. La
+tercera utiliza acceso directo.
+
+00:05:09.037 --> 00:05:12.763
+Tras ensamblar y avanzar tres
+veces, tanto el acumulador como la
+
+00:05:12.763 --> 00:05:16.720
+dirección trece hexadecimal deben
+mostrar dos a. Comprueba ahora qué
+
+00:05:16.720 --> 00:05:18.841
+ocurre al seleccionar el banco
+cero.
+
+00:05:19.481 --> 00:05:22.878
+Cierra el mapa e intenta
+reconstruirlo. El tipo de acceso
+
+00:05:22.878 --> 00:05:26.752
+decide el espacio. El banco decide
+dónde viven los registros. El
+
+00:05:26.752 --> 00:05:30.983
+estado permite interpretar cálculos
+y la pila crece antes de escribir.
+
+00:05:30.983 --> 00:05:34.678
+Cuando una variable cambie sin
+explicación, busca primero qué
+
+00:05:34.678 --> 00:05:38.254
+otras formas de acceso pueden
+apuntar a esa misma posición.

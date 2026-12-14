@@ -108,3 +108,63 @@ const instruccionesLab = [
   ["Pulsa Ejecutar y localiza el campo Enviar al 8051 en el terminal.", "Escribe 0 y pulsa Enviar. P1.0 sigue alto y no hay eco.", "Escribe 1 y pulsa Enviar. Tras recibir el eco, pulsa Pausa y verifica P1.0 = 0."],
   ["Descarga led.c de la clase. El IDE web ejecuta el cuerpo equivalente en ASM.", "Con SDCC instalado, ejecuta sdcc -mmcs51 led.c y busca _main en led.asm.", "En el IDE web da dos pasos. P1.0 baja y vuelve a subir, igual que con las asignaciones en C."]
 ];
+
+// Cierre de la clase 12. El byte en P0 representa una conversión ya terminada.
+const proyectoFinal = {
+  name: "Proyecto final · Voltímetro serie",
+  seg: "-1",
+  pasos: [
+    "Selecciona 1 µs por ciclo. En Byte externo en P0 escribe 80 (hexadecimal) y sal del campo.",
+    "Pulsa Ejecutar. Cada 100 ms simulados, el terminal recibe 2,5 seguido de un espacio. Prueba también 00 y FF mientras se ejecuta.",
+    "Haz una pausa. En RAM, 30h y 31h dividen los desbordamientos de T0. Sigue el programa desde la etiqueta medir para comprobar la conversión."
+  ],
+  src: `ORG 0
+LJMP inicio
+
+ORG 000Bh       ; Timer 0. DJNZ no modifica A ni CY.
+DJNZ 30h,finISR
+MOV 30h,#100
+DJNZ 31h,finISR
+MOV 31h,#4
+SETB 00h        ; bit 0 de RAM[20h]
+finISR: RETI
+
+ORG 0040h
+inicio: MOV P0,#0FFh
+MOV 30h,#100
+MOV 31h,#4
+CLR 00h
+MOV TMOD,#22h   ; ambos en modo 2
+MOV TH0,#6      ; T0 cada 250 us
+MOV TL0,#6
+MOV TH1,#0E6h   ; T1 para UART a 1202 bit/s aprox.
+MOV TL1,#0E6h
+MOV SCON,#50h
+SETB TR1
+MOV IE,#82h     ; EA y ET0
+SETB TR0
+
+esperar: JBC 00h,medir
+SJMP esperar
+medir: MOV A,P0
+MOV B,#50
+MUL AB
+MOV A,B         ; decimas = byte alto
+MOV B,#10
+DIV AB          ; A = entero, B = fraccion
+ADD A,#30h
+LCALL enviar
+MOV A,#2Ch
+LCALL enviar
+MOV A,B
+ADD A,#30h
+LCALL enviar
+MOV A,#20h
+LCALL enviar
+SJMP esperar
+
+enviar: MOV SBUF,A
+esperaTx: JNB TI,esperaTx
+CLR TI
+RET`
+};

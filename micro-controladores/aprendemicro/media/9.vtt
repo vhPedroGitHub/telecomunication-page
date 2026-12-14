@@ -1,73 +1,337 @@
 WEBVTT
 
-00:00:00.150 --> 00:00:04.173
-En el ochenta cincuenta y uno clásico, doce pulsos de reloj forman
+00:00:00.140 --> 00:00:03.647
+En el ochenta cincuenta y uno
+clásico, doce pulsos de reloj
 
-00:00:04.173 --> 00:00:08.557
-un ciclo de máquina. Con un cristal de doce megahercios, el temporizador
+00:00:03.647 --> 00:00:07.629
+forman un ciclo de máquina. Con un
+cristal de doce megahercios, el
 
-00:00:08.557 --> 00:00:12.640
-avanza una vez por microsegundo. Como contador, en cambio, registra
+00:00:07.629 --> 00:00:11.433
+temporizador avanza una vez por
+microsegundo. Como contador, en
 
-00:00:12.640 --> 00:00:13.961
-transiciones externas.
+00:00:11.433 --> 00:00:13.811
+cambio, registra transiciones
+externas.
 
-00:00:14.461 --> 00:00:18.682
-El modo cero usa trece bits. El uno utiliza dieciséis. El dos recarga
+00:00:14.451 --> 00:00:18.420
+Imagina el cuentakilómetros de una
+bicicleta que vuelve a cero después
 
-00:00:18.682 --> 00:00:22.964
-automáticamente un byte. El tres permite dividir el temporizador cero.
+00:00:18.420 --> 00:00:22.388
+de novecientos noventa y nueve. Si
+lo colocas en novecientos noventa,
 
-00:00:22.964 --> 00:00:26.763
-Vamos a usar el modo uno para observar qué pasa al alcanzar el
+00:00:22.388 --> 00:00:26.017
+faltan diez avances para dar la
+vuelta. Un temporizador hace lo
 
-00:00:26.763 --> 00:00:28.271
+00:00:26.017 --> 00:00:29.645
+mismo en binario. El valor inicial
+determina cuánto falta, y la
+
+00:00:29.645 --> 00:00:33.330
+frecuencia de los incrementos
+convierte esa distancia en tiempo.
+
+00:00:33.970 --> 00:00:38.089
+El modo cero usa trece bits. El uno
+utiliza dieciséis. El dos recarga
+
+00:00:38.089 --> 00:00:41.969
+automáticamente un byte. El tres
+permite dividir el temporizador
+
+00:00:41.969 --> 00:00:46.088
+cero. Vamos a usar el modo uno para
+observar qué pasa al alcanzar el
+
+00:00:46.088 --> 00:00:47.640
 límite de dieciséis bits.
 
-00:00:28.771 --> 00:00:32.706
-Para esperar cuatro incrementos cargamos cuatro unidades menos que el
+00:00:48.280 --> 00:00:52.300
+El registro de modo reparte cuatro
+bits para cada temporizador. En la
 
-00:00:32.706 --> 00:00:36.528
-módulo. El siguiente valor tras el máximo vuelve a cero y activa la
+00:00:52.300 --> 00:00:56.029
+mitad inferior elegimos reloj
+interno, sin condición externa de
 
-00:00:36.528 --> 00:00:40.632
-bandera de desbordamiento. Para un milisegundo restaríamos mil en vez de
+00:00:56.029 --> 00:01:00.165
+puerta, y modo uno. El resultado es
+uno hexadecimal si el temporizador
 
-00:00:40.632 --> 00:00:41.025
-cuatro.
+00:01:00.165 --> 00:01:04.127
+uno no se usa. Para conservar su
+configuración lee el valor previo,
 
-00:00:41.525 --> 00:00:45.672
-Pulsa Paso tres veces. Hemos elegido temporizador cero en modo uno y
+00:01:04.127 --> 00:01:07.564
+borra solo la mitad inferior y
+combina la nueva selección.
 
-00:00:45.672 --> 00:00:50.059
-cargado sus dos mitades. Busca los registros del temporizador. El bit de
+00:01:08.204 --> 00:01:11.872
+Para esperar cuatro incrementos
+cargamos cuatro unidades menos que
 
-00:00:50.059 --> 00:00:54.146
-marcha todavía está a cero, así que puedes detenerte sin alterar la
+00:01:11.872 --> 00:01:15.817
+el módulo. El siguiente valor tras
+el máximo vuelve a cero y activa la
 
-00:00:54.146 --> 00:00:54.567
-cuenta.
+00:01:15.817 --> 00:01:20.318
+bandera de desbordamiento. Para un
+milisegundo restaríamos mil en vez de cuatro.
 
-00:00:55.067 --> 00:00:59.378
-Pulsa Paso para arrancar. Avanza por las instrucciones vacías. Mira cómo
+00:01:20.958 --> 00:01:24.092
+Pasemos a una medida útil. Un
+milisegundo contiene mil
 
-00:00:59.378 --> 00:01:03.394
-cambia la mitad baja del contador. Cuenta ciclos de máquina, porque
+00:01:24.092 --> 00:01:27.807
+microsegundos. A un microsegundo
+por incremento necesitamos mil
 
-00:01:03.394 --> 00:01:07.056
-distintas instrucciones pueden consumir tiempos distintos. La
+00:01:27.807 --> 00:01:31.870
+cuentas. Restamos mil a sesenta y
+cinco mil quinientos treinta y seis
 
-00:01:07.056 --> 00:01:09.241
-velocidad de tus clics no interviene.
+00:01:31.870 --> 00:01:35.527
+y obtenemos sesenta y cuatro mil
+quinientos treinta y seis. En
 
-00:01:09.741 --> 00:01:13.557
-Al llegar al desbordamiento, comprueba la bandera. Para repetir
+00:01:35.527 --> 00:01:39.358
+hexadecimal es efe ce, dieciocho.
+Separa los dos primeros dígitos
 
-00:01:13.557 --> 00:01:17.791
-por consulta, detenemos el contador, borramos la bandera y recargamos.
+00:01:39.358 --> 00:01:42.376
+para el registro alto y los otros
+dos para el bajo.
 
-00:01:17.791 --> 00:01:21.786
-Para un reloj preciso considera también los ciclos de esa rutina o
+00:01:43.016 --> 00:01:45.698
+¿Y si necesitamos cien
+milisegundos? La precarga
 
-00:01:21.786 --> 00:01:25.066
-usa recarga automática y cuenta varios desbordamientos.
+00:01:45.698 --> 00:01:49.219
+resultaría negativa. El problema es
+que el intervalo supera la
+
+00:01:49.219 --> 00:01:52.683
+capacidad del contador. Divide en
+dos tramos de cincuenta mil
+
+00:01:52.683 --> 00:01:56.595
+cuentas. Para cada tramo, la resta
+da quince mil quinientos treinta y
+
+00:01:56.595 --> 00:02:00.060
+seis. Tras dos desbordamientos
+tendremos cien milisegundos de
+
+00:02:00.060 --> 00:02:03.580
+cuenta, sin incluir lo que tarde
+nuestro programa en recargar.
+
+00:02:04.220 --> 00:02:07.963
+En el modo dos, el registro bajo
+cuenta y el alto guarda la recarga.
+
+00:02:07.963 --> 00:02:11.156
+Para doscientos cincuenta
+incrementos restamos doscientos
+
+00:02:11.156 --> 00:02:14.844
+cincuenta de doscientos cincuenta y
+seis. Escribimos seis en ambos
+
+00:02:14.844 --> 00:02:18.697
+registros, también en el bajo para
+que el primer periodo sea idéntico
+
+00:02:18.697 --> 00:02:22.330
+a los siguientes. Al desbordarse,
+el hardware repone el valor sin
+
+00:02:22.330 --> 00:02:23.376
+detener la cuenta.
+
+00:02:24.016 --> 00:02:27.966
+Cuenta cuatro eventos para formar
+un milisegundo. Después cuenta cien
+
+00:02:27.966 --> 00:02:31.859
+milisegundos y repite ese grupo
+diez veces. Así puedes construir un
+
+00:02:31.859 --> 00:02:35.638
+segundo con contadores de un byte.
+El coste es atender cuatro mil
+
+00:02:35.638 --> 00:02:39.531
+eventos por segundo. Si un servicio
+tarda más que el intervalo, una
+
+00:02:39.531 --> 00:02:43.023
+sola bandera no conserva cuántos
+desbordamientos ocurrieron.
+
+00:02:43.663 --> 00:02:47.349
+Pulsa Paso tres veces. Hemos
+elegido temporizador cero en modo
+
+00:02:47.349 --> 00:02:50.619
+uno y cargado sus dos mitades.
+Busca los registros del
+
+00:02:50.619 --> 00:02:54.603
+temporizador. El bit de marcha
+todavía está a cero, así que puedes
+
+00:02:54.603 --> 00:02:56.565
+detenerte sin alterar la cuenta.
+
+00:02:57.205 --> 00:03:01.123
+Pulsa Paso para arrancar. Avanza
+por las instrucciones vacías. Mira
+
+00:03:01.123 --> 00:03:04.982
+cómo cambia la mitad baja del
+contador. Cuenta ciclos de máquina,
+
+00:03:04.982 --> 00:03:08.842
+porque distintas instrucciones
+pueden consumir tiempos distintos.
+
+00:03:08.842 --> 00:03:11.239
+La velocidad de tus clics no
+interviene.
+
+00:03:11.879 --> 00:03:15.601
+Al llegar al desbordamiento,
+comprueba la bandera. Para repetir
+
+00:03:15.601 --> 00:03:19.087
+por consulta, detenemos el
+contador, borramos la bandera y
+
+00:03:19.087 --> 00:03:23.223
+recargamos. Para un reloj preciso
+considera también los ciclos de esa
+
+00:03:23.223 --> 00:03:27.064
+rutina o usa recarga automática y
+cuenta varios desbordamientos.
+
+00:03:27.704 --> 00:03:31.271
+Para generar una onda cuadrada de
+un kilohercio necesitamos un
+
+00:03:31.271 --> 00:03:35.297
+milisegundo por ciclo completo. Hay
+dos cambios por ciclo. Por tanto,
+
+00:03:35.297 --> 00:03:38.289
+invierte el pin cada medio
+milisegundo. Utiliza dos
+
+00:03:38.289 --> 00:03:41.625
+desbordamientos de doscientos
+cincuenta microsegundos por
+
+00:03:41.625 --> 00:03:45.191
+inversión. Si inviertes una sola
+vez por milisegundo, medirás
+
+00:03:45.191 --> 00:03:48.758
+quinientos hercios. Este factor de
+dos es un error muy común.
+
+00:03:49.398 --> 00:03:53.386
+Selecciona la función de contador
+para registrar flancos descendentes
+
+00:03:53.386 --> 00:03:57.375
+en la entrada externa. Utiliza otra
+base de tiempo para delimitar la
+
+00:03:57.375 --> 00:04:00.901
+ventana de medida. Si contamos
+treinta y siete pulsos en una
+
+00:04:00.901 --> 00:04:04.196
+décima de segundo estimamos
+trescientos setenta hercios.
+
+00:04:04.196 --> 00:04:07.780
+Alargar la ventana mejora la
+resolución, pero tardamos más en
+
+00:04:07.780 --> 00:04:09.109
+actualizar la lectura.
+
+00:04:09.749 --> 00:04:13.020
+El cristal que facilita el puerto
+serie cambia también la
+
+00:04:13.020 --> 00:04:16.578
+temporización del resto del
+sistema. Con once coma cero cinco
+
+00:04:16.578 --> 00:04:20.193
+noventa y dos megahercios, un
+milisegundo necesita novecientas
+
+00:04:20.193 --> 00:04:23.923
+veintiuna coma seis cuentas. No
+puedes cargar una fracción. Para
+
+00:04:23.923 --> 00:04:27.653
+reducir el error medio puedes
+alternar intervalos de novecientas
+
+00:04:27.653 --> 00:04:30.120
+veintiuna y novecientas veintidós
+cuentas.
+
+00:04:30.760 --> 00:04:34.258
+Comprueba la proporción. Tres
+intervalos largos y dos cortos
+
+00:04:34.258 --> 00:04:37.757
+suman cuatro mil seiscientas ocho
+cuentas. A esa frecuencia
+
+00:04:37.757 --> 00:04:41.663
+corresponden a cinco milisegundos
+exactos en el modelo ideal. Cada
+
+00:04:41.663 --> 00:04:45.628
+intervalo individual sigue siendo
+ligeramente distinto. Este método
+
+00:04:45.628 --> 00:04:48.893
+corrige el promedio, no la
+variación instantánea ni los
+
+00:04:48.893 --> 00:04:51.109
+retardos de una recarga por
+software.
+
+00:04:51.749 --> 00:04:55.760
+Empieza siempre por escribir cuánto
+dura una cuenta. Divide el tiempo
+
+00:04:55.760 --> 00:04:59.074
+solicitado por esa unidad,
+comprueba si cabe y resta del
+
+00:04:59.074 --> 00:05:02.910
+módulo. Distingue tiempo contado de
+tiempo total. Para validar un
+
+00:05:02.910 --> 00:05:06.689
+sistema periódico mide muchas
+repeticiones con el frecuencímetro
+
+00:05:06.689 --> 00:05:10.991
+y compara con el valor calculado.
+Así verás si estás acumulando retrasos.

@@ -82,9 +82,9 @@ Citar siempre capítulo + epígrafe + páginas verificadas con `pdftotext`.
 | Archivo | Contenido |
 |---|---|
 | `index.html` | portada: temas, plan por encuentros, mapa C/CP/LAB, evaluación, uso de IA (C0), bibliografía, software (MCU 8051 IDE, SDCC, Proteus, mcs51calc), prerrequisitos, FAQ |
-| `simulador.html` + `js/sim8051.js` + `js/simui.js` + `css/sim.css` | **simulador 8051**: ensamblador (ORG/EQU/DB/DW/END, HIGH/LOW, $, alias EQU de registros y bits; JMP/CALL → LJMP/LCALL), CPU completa (255 códigos, ciclos reales), timers 0/1 (modos 0–3), IT con 2 niveles y bits L/H, UART (temporización con TH1/SMOD), puertos latch AND externo, paso atrás, breakpoints, 7 seg, frecuencímetro, terminal, .hex. Ejemplos del curso (`?ej=N`) y 12 prácticas guiadas (`?lab=1` a `?lab=12`). |
+| `simulador.html` + `js/sim8051.js` + `js/simui.js` + `css/sim.css` | **simulador 8051**: ensamblador (ORG/EQU/DB/DW/END, HIGH/LOW, $, alias EQU de registros y bits; JMP/CALL → LJMP/LCALL), CPU completa (255 códigos, ciclos reales), timers 0/1 (modos 0–3), IT con 2 niveles y bits L/H, UART (temporización con TH1/SMOD), puertos latch AND externo, paso atrás, breakpoints, 7 seg, frecuencímetro, terminal, .hex. Ejemplos del curso (`?ej=N`) y 12 prácticas guiadas (`?lab=1` a `?lab=12`) y voltímetro serie (`?lab=proyecto`). |
 | `temas/t1…t8-*.html` + `js/micro.js` + `css/micro.css` | 8 temas con 15 widgets (fetch-execute, bits/bancos, codificador, demoras, LED, UC→UI, 7 seg, teclado, motor de paso, IE/IP/TMOD/SCON, prioridades, timers, baudios, trama UART) |
-| `aprendemicro/` + `js/labs.js` | Itinerario con Bit. 12 clases divididas en 6 partes cada una, 36 ejercicios, 3 exámenes de 4 preguntas, notas locales y prácticas en el IDE. |
+| `aprendemicro/` + `js/labs.js` | Itinerario con Bit. 12 clases con 215 capítulos en total, 36 ejercicios, 3 exámenes de 4 preguntas, notas locales y prácticas en el IDE. |
 | `software/mcs51calc/` | CLI Python (timer, baud, demora, seg7, ui, led) + pruebas |
 
 Pruebas del núcleo: en el scratchpad se ensamblaron los programas del curso y se compararon códigos
@@ -122,6 +122,16 @@ cap. 3 «3-n» = PDF 108+n · SDCC 3.2.1: +1 · el PDF «Mazidi» son **diaposit
 - Vídeos de clases (07-Videos) no revisados.
 
 ## Bitácora
+
+- **2026-12-14** — Ampliación de AprendeMicro a 64 min 22 s (215 capítulos). Kokoro ef_dora,
+  modelo funcional de 9 bloques renderizado con OpenGL, diagramas, ejemplos resueltos,
+  demostraciones del IDE y resúmenes. Se reaprovecharon las capturas de paneles de la versión
+  anterior. Las calidades 144–720p comparten tiempos y WebVTT con sincronización estimada.
+  El reproductor recuerda la posición en cada clase y permite saltar al ejemplo, práctica o
+  resumen. Proyecto final de voltímetro con entrada digital en P0, Timer 0, Timer 1 y UART,
+  en ASM y en C para SDCC. Se probaron en Chromium los saltos, reanudación, 60 vídeos,
+  ejercicios, notas y la salida 2,5 en el terminal. Compilación SDCC y pruebas ASM con
+  entradas 00h, 80h y FFh correctas. Portada integrada en Telecomunicaciones sin limitar el año.
 
 - **2026-12-14** — Se rediseñaron portada, temas y simulador. AprendeMicro organiza la
   asignatura en tres bloques con 12 videoclases breves (17 min 06 s, voz Kokoro ef_dora,

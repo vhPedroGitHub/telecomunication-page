@@ -1,73 +1,345 @@
 WEBVTT
 
-00:00:00.150 --> 00:00:04.189
-Un conversor de ocho bits entrega uno de doscientos cincuenta y seis
+00:00:00.140 --> 00:00:04.079
+Un conversor de ocho bits entrega
+uno de doscientos cincuenta y seis
 
-00:00:04.189 --> 00:00:08.462
-códigos. Si el rango ideal va de cero a cinco voltios, cada escalón mide
+00:00:04.079 --> 00:00:08.018
+códigos. Si el rango ideal va de
+cero a cinco voltios, cada escalón
 
-00:00:08.462 --> 00:00:12.501
-unos diecinueve milivoltios y medio. Vamos a presentar la lectura en
+00:00:08.018 --> 00:00:12.131
+mide unos diecinueve milivoltios y
+medio. Vamos a presentar la lectura
 
-00:00:12.501 --> 00:00:13.555
-décimas de voltio.
+00:00:12.131 --> 00:00:13.405
+en décimas de voltio.
 
-00:00:14.055 --> 00:00:17.738
-Con el conversor seleccionado, un pulso de escritura inicia la
+00:00:14.045 --> 00:00:17.086
+Piensa en una escalera de
+doscientos cincuenta y seis
 
-00:00:17.738 --> 00:00:21.771
-conversión. Espera a que la señal de fin baje y habilita la lectura.
+00:00:17.086 --> 00:00:20.988
+peldaños numerados desde cero. El
+último lleva el número doscientos
 
-00:00:21.771 --> 00:00:25.980
-Conecta las ocho salidas al puerto cero y libera sus líneas escribiendo
+00:00:20.988 --> 00:00:24.661
+cincuenta y cinco. Cuando una
+tensión cae dentro de un peldaño,
 
-00:00:25.980 --> 00:00:28.143
-unos antes de leer. Comparte la masa.
+00:00:24.661 --> 00:00:28.448
+el conversor solo puede informar
+del número de ese peldaño. Hemos
 
-00:00:28.643 --> 00:00:33.034
-Cinco voltios son cincuenta décimas. Multiplica el código por cincuenta y
+00:00:28.448 --> 00:00:31.260
+perdido la posición exacta dentro
+del intervalo.
 
-00:00:33.034 --> 00:00:37.129
-divide entre doscientos cincuenta y seis. Como el producto ocupa dos
+00:00:31.900 --> 00:00:35.342
+Tomemos un cuarto de la escala.
+Divide cinco voltios entre
 
-00:00:37.129 --> 00:00:41.520
-bytes, basta con tomar el superior. Descartamos el resto, así que estamos
+00:00:35.342 --> 00:00:39.258
+doscientos cincuenta y seis. Cada
+paso vale diecinueve coma cinco
 
-00:00:41.520 --> 00:00:42.113
-truncando.
+00:00:39.258 --> 00:00:43.293
+tres milivoltios aproximadamente.
+Divide ahora uno coma veinticinco
 
-00:00:42.613 --> 00:00:47.045
-El simulador nos permite inyectar el dato ya convertido. En Byte externo
+00:00:43.293 --> 00:00:47.387
+voltios entre el tamaño exacto del
+paso. Obtenemos sesenta y cuatro,
 
-00:00:47.045 --> 00:00:51.537
-en puerto cero, escribe ocho cero y sal del campo. Es hexadecimal. Avanza
+00:00:47.387 --> 00:00:50.117
+que en binario activa únicamente el
+bit seis.
 
-00:00:51.537 --> 00:00:55.969
-dos pasos para liberar el puerto y leerlo. El acumulador contiene ciento
+00:00:50.757 --> 00:00:54.345
+Con el conversor seleccionado, un
+pulso de escritura inicia la
 
-00:00:55.969 --> 00:00:56.637
+00:00:54.345 --> 00:00:58.339
+conversión. Espera a que la señal
+de fin baje y habilita la lectura.
+
+00:00:58.339 --> 00:01:01.811
+Conecta las ocho salidas al puerto
+cero y libera sus líneas
+
+00:01:01.811 --> 00:01:04.705
+escribiendo unos antes de leer.
+Comparte la masa.
+
+00:01:05.345 --> 00:01:09.535
+En el esquema simulado alimenta el
+conversor y proporciona el reloj de
+
+00:01:09.535 --> 00:01:13.784
+conversión previsto por su modelo.
+Conecta cada salida de datos al bit
+
+00:01:13.784 --> 00:01:17.914
+del mismo peso. Usaremos una señal
+positiva respecto a masa. Para un
+
+00:01:17.914 --> 00:01:22.104
+solo dispositivo podemos mantener
+activa su selección. Deja lectura y
+
+00:01:22.104 --> 00:01:24.438
+escritura inactivas antes de
+comenzar.
+
+00:01:25.078 --> 00:01:28.807
+Con el chip seleccionado lleva
+escritura a cero y luego a uno para
+
+00:01:28.807 --> 00:01:32.762
+iniciar. Espera a que la señal de
+fin pase a cero. Activa lectura, da
+
+00:01:32.762 --> 00:01:35.982
+tiempo a que los datos se
+estabilicen, copia el puerto y
+
+00:01:35.982 --> 00:01:39.485
+desactiva lectura. Las salidas
+quedan en alta impedancia para
+
+00:01:39.485 --> 00:01:43.892
+liberar el bus. Si consultas antes
+de tiempo puedes recoger el dato anterior.
+
+00:01:44.532 --> 00:01:48.114
+Cinco voltios son cincuenta
+décimas. Multiplica el código por
+
+00:01:48.114 --> 00:01:52.283
+cincuenta y divide entre doscientos
+cincuenta y seis. Como el producto
+
+00:01:52.283 --> 00:01:56.511
+ocupa dos bytes, basta con tomar el
+superior. Descartamos el resto, así
+
+00:01:56.511 --> 00:01:57.862
+que estamos truncando.
+
+00:01:58.502 --> 00:02:02.435
+Resolvamos el caso mayor para saber
+si cabe. Doscientos cincuenta y
+
+00:02:02.435 --> 00:02:06.309
+cinco por cincuenta da doce mil
+setecientos cincuenta. No cabe en
+
+00:02:06.309 --> 00:02:10.007
+ocho bits, pero sí en dieciséis.
+Tras multiplicar, el registro
+
+00:02:10.007 --> 00:02:14.057
+superior contiene cuarenta y nueve
+y el inferior doscientos seis. El
+
+00:02:14.057 --> 00:02:16.933
+inferior representa la fracción que
+descartamos.
+
+00:02:17.573 --> 00:02:21.106
+¿Y si prefieres el valor más
+cercano? Para el código sesenta y
+
+00:02:21.106 --> 00:02:25.038
+cuatro, doce coma cinco décimas se
+truncan a doce. Si sumamos ciento
+
+00:02:25.038 --> 00:02:28.856
+veintiocho al producto completo
+antes de dividir, obtenemos trece.
+
+00:02:28.856 --> 00:02:32.503
+Hay que propagar el acarreo del
+byte inferior al superior. Esta
+
+00:02:32.503 --> 00:02:36.150
+decisión cambia la presentación de
+la medida, pero no mejora la
+
+00:02:36.150 --> 00:02:38.031
+resolución física del conversor.
+
+00:02:38.671 --> 00:02:42.518
+El simulador nos permite inyectar
+el dato ya convertido. En Byte
+
+00:02:42.518 --> 00:02:46.244
+externo en puerto cero, escribe
+ocho cero y sal del campo. Es
+
+00:02:46.244 --> 00:02:50.211
+hexadecimal. Avanza dos pasos para
+liberar el puerto y leerlo. El
+
+00:02:50.211 --> 00:02:52.555
+acumulador contiene ciento
 veintiocho.
 
-00:00:57.137 --> 00:01:00.863
-Avanza otros dos pasos. La multiplicación deja el byte bajo en
+00:02:53.195 --> 00:02:56.824
+Avanza otros dos pasos. La
+multiplicación deja el byte bajo en
 
-00:01:00.863 --> 00:01:04.825
-el acumulador y el alto en el registro be. El producto es seis mil
+00:02:56.824 --> 00:03:00.512
+el acumulador y el alto en el
+registro be. El producto es seis
 
-00:01:04.825 --> 00:01:08.787
-cuatrocientos. En hexadecimal, diecinueve, cero cero. El byte alto
+00:03:00.512 --> 00:03:04.667
+mil cuatrocientos. En hexadecimal,
+diecinueve, cero cero. El byte alto
 
-00:01:08.787 --> 00:01:10.798
+00:03:04.667 --> 00:03:06.716
 equivale a veinticinco en decimal.
 
-00:01:11.298 --> 00:01:14.716
-Con un paso más recuperas el resultado en el acumulador.
+00:03:07.356 --> 00:03:10.683
+Con un paso más recuperas el
+resultado en el acumulador.
 
-00:01:14.716 --> 00:01:19.154
-Veinticinco décimas representan dos voltios y medio. Repite con el código
+00:03:10.683 --> 00:03:14.663
+Veinticinco décimas representan dos
+voltios y medio. Repite con el
 
-00:01:19.154 --> 00:01:23.532
-máximo. Obtendrás cuarenta y nueve décimas, porque el último código está
+00:03:14.663 --> 00:03:18.702
+código máximo. Obtendrás cuarenta y
+nueve décimas, porque el último
 
-00:01:23.532 --> 00:01:26.111
-un escalón por debajo del extremo superior.
+00:03:18.702 --> 00:03:22.029
+código está un escalón por debajo
+del extremo superior.
+
+00:03:22.669 --> 00:03:25.946
+Queremos mostrar el resultado en
+dos dígitos. Partimos de
+
+00:03:25.946 --> 00:03:30.085
+veinticinco en el acumulador. Carga
+diez en el registro be y ejecuta la
+
+00:03:30.085 --> 00:03:34.052
+división. El cociente dos queda en
+el acumulador y el resto cinco en
+
+00:03:34.052 --> 00:03:38.019
+be. Enciende el punto decimal del
+primer dígito y ya tienes dos coma
+
+00:03:38.019 --> 00:03:38.881
+cinco voltios.
+
+00:03:39.521 --> 00:03:42.989
+Si la medida salta de forma
+extraña, inyecta un único uno y
+
+00:03:42.989 --> 00:03:46.692
+muévelo por el byte. El valor
+numérico debe duplicarse en cada
+
+00:03:46.692 --> 00:03:49.924
+posición antes de aplicar la
+escala. Así detectas bits
+
+00:03:49.924 --> 00:03:53.921
+intercambiados. La práctica del
+navegador reproduce el bus digital;
+
+00:03:53.921 --> 00:03:57.213
+el tiempo de conversión y la
+referencia analógica deben
+
+00:03:57.213 --> 00:03:58.741
+comprobarse por separado.
+
+00:03:59.381 --> 00:04:03.262
+Supón un sensor lineal ideal con
+cero voltios a cero grados y diez
+
+00:04:03.262 --> 00:04:07.083
+milivoltios por grado. El código
+sesenta y cuatro representa mil
+
+00:04:07.083 --> 00:04:10.905
+doscientos cincuenta milivoltios
+con nuestra escala. Dividir por
+
+00:04:10.905 --> 00:04:15.080
+diez da ciento veinticinco grados.
+El producto por cinco mil ya supera
+
+00:04:15.080 --> 00:04:18.960
+los dieciséis bits. Amplía la
+aritmética o simplifica la fracción
+
+00:04:18.960 --> 00:04:20.136
+antes de programar.
+
+00:04:20.776 --> 00:04:24.269
+Cada escalón mide algo más de
+diecinueve milivoltios. Si el
+
+00:04:24.269 --> 00:04:28.354
+sensor cambia diez milivoltios por
+grado, dos códigos vecinos quedan
+
+00:04:28.354 --> 00:04:32.202
+separados por casi dos grados.
+Mostrar una décima en la pantalla
+
+00:04:32.202 --> 00:04:35.458
+no permite distinguirla
+físicamente. Para mejorar este
+
+00:04:35.458 --> 00:04:40.016
+diseño habría que adaptar el rango
+de entrada o utilizar más bits efectivos.
+
+00:04:40.656 --> 00:04:44.535
+Piensa qué pasaría si el conversor
+perdiera su reloj. La bandera de
+
+00:04:44.535 --> 00:04:48.067
+fin nunca llegaría y una espera
+infinita paralizaría todo el
+
+00:04:48.067 --> 00:04:51.830
+equipo. Inicia un temporizador
+junto con la conversión. Si vence
+
+00:04:51.830 --> 00:04:55.593
+antes de recibir la señal, libera
+el bus y marca la muestra como
+
+00:04:55.593 --> 00:04:59.067
+inválida. El límite se elige a
+partir del tiempo máximo del
+
+00:04:59.067 --> 00:05:00.109
+dispositivo real.
+
+00:05:00.749 --> 00:05:04.657
+Recuerda la escalera, el diálogo de
+control y la posición del punto
+
+00:05:04.657 --> 00:05:08.798
+decimal. Primero calcula el tamaño
+de un paso. Espera un dato válido y
+
+00:05:08.798 --> 00:05:11.948
+conserva los dos bytes del
+producto. Decide si deseas
+
+00:05:11.948 --> 00:05:15.856
+redondear o truncar. Prueba siempre
+cero, media escala y el último
+
+00:05:15.856 --> 00:05:18.305
+código, porque revelan fallos
+diferentes.

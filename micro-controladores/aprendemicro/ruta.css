@@ -72,3 +72,15 @@ button:disabled {opacity:.6}
 }
 .asm {flex-wrap:wrap}
 .asm input {font:1rem var(--font-mono);flex:1 1 14em;min-width:0;padding:10px;border-radius:6px;border:1px solid var(--border);color:inherit;background:var(--bg)}
+.fila .tiempo {display:block;margin-top:4px;font-size:.77rem;font-weight:400}
+.capitulos {position:relative;max-height:380px;overflow-y:auto;overscroll-behavior:contain;padding:3px 6px 6px 3px;scrollbar-color:var(--accent) var(--accent-soft)}
+.atajos,.acciones-lectura {display:flex;flex-wrap:wrap;gap:9px;justify-content:space-between}
+.atajos {font-size:.9rem}
+#taller .atajos button {background:var(--accent-soft);color:var(--accent);flex:auto;font-weight:600}
+#desarrollo {font-size:clamp(.84rem,2vw,1.06rem);line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:850px) {
+  .capitulos {max-height:226px}
+  .estudio aside {margin-top:14px}
+  .atajos {font-size:.8rem}
+  #taller .atajos button {padding:7px}
+}

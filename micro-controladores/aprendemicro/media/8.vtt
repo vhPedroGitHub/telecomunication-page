@@ -1,67 +1,338 @@
 WEBVTT
 
-00:00:00.150 --> 00:00:04.379
-Consultar un botón continuamente consume tiempo aunque nadie lo toque.
+00:00:00.140 --> 00:00:03.856
+Consultar un botón continuamente
+consume tiempo aunque nadie lo
 
-00:00:04.379 --> 00:00:08.490
-Con una interrupción, la unidad central puede ejecutar su programa y
+00:00:03.856 --> 00:00:07.690
+toque. Con una interrupción, la
+unidad central puede ejecutar su
 
-00:00:08.490 --> 00:00:12.243
-atender el evento al recibir una solicitud. Vamos a cambiar un
+00:00:07.690 --> 00:00:11.406
+programa y atender el evento al
+recibir una solicitud. Vamos a
 
-00:00:12.243 --> 00:00:14.387
-indicador por cada flanco de bajada.
+00:00:11.406 --> 00:00:14.237
+cambiar un indicador por cada
+flanco de bajada.
 
-00:00:14.887 --> 00:00:18.767
-Conecta el pulsador entre el bit dos del puerto tres y masa, con la
+00:00:14.877 --> 00:00:18.656
+Imagina que revisas la puerta cada
+cierto tiempo. Un visitante que
 
-00:00:18.767 --> 00:00:22.305
-entrada en alto al soltarlo. Selecciona detección por flanco.
+00:00:18.656 --> 00:00:22.321
+llega y se marcha entre dos
+revisiones puede pasar inadvertido.
 
-00:00:22.305 --> 00:00:26.585
-Habilita la fuente externa cero y el permiso global. Los bits de prioridad
+00:00:22.321 --> 00:00:26.100
+El timbre permite avisar cuando
+ocurre la visita. Al consultar un
 
-00:00:26.585 --> 00:00:29.210
-deciden qué servicio puede interrumpir a otro.
+00:00:26.100 --> 00:00:29.650
+pin cada diez milisegundos, un
+pulso de dos puede pasar entre
 
-00:00:29.710 --> 00:00:34.018
-El procesador guarda la dirección de retorno en la pila y salta al vector.
+00:00:29.650 --> 00:00:32.914
+muestras. Una entrada de
+interrupción puede registrar el
 
-00:00:34.018 --> 00:00:37.693
-Si tu rutina modifica registros que el programa necesita, debes
+00:00:32.914 --> 00:00:35.548
+flanco si se cumplen sus tiempos de
+muestreo.
 
-00:00:37.693 --> 00:00:41.943
-preservarlos. Al final usa el retorno de interrupción. También informa al
+00:00:36.188 --> 00:00:39.974
+Conecta el pulsador entre el bit
+dos del puerto tres y masa, con la
 
-00:00:41.943 --> 00:00:44.011
-hardware de que terminó el servicio.
+00:00:39.974 --> 00:00:43.477
+entrada en alto al soltarlo.
+Selecciona detección por flanco.
 
-00:00:44.511 --> 00:00:48.205
-En la práctica, pulsa Paso tres veces. El salto inicial evita
+00:00:43.477 --> 00:00:47.150
+Habilita la fuente externa cero y
+el permiso global. Los bits de
 
-00:00:48.205 --> 00:00:52.077
-ejecutar el vector por accidente. Después seleccionamos flanco y
+00:00:47.150 --> 00:00:50.371
+prioridad deciden qué servicio
+puede interrumpir a otro.
 
-00:00:52.077 --> 00:00:56.187
-habilitamos la fuente junto al permiso global. El programa principal
+00:00:51.011 --> 00:00:54.513
+En modo flanco nos interesa el
+instante en que el pin baja.
 
-00:00:56.187 --> 00:00:58.749
-queda esperando en un salto sobre sí mismo.
+00:00:54.513 --> 00:00:58.015
+Mantenerlo abajo no crea otra
+transición. En modo nivel la
 
-00:00:59.249 --> 00:01:03.248
-En la fila del puerto tres cierra el interruptor dos. Avanza con Paso
+00:00:58.015 --> 00:01:01.992
+solicitud persiste mientras el pin
+permanezca a cero. Si sales del
 
-00:01:03.248 --> 00:01:07.476
-hasta ver el contador en la dirección tres. Comprueba el puntero de pila.
+00:01:01.992 --> 00:01:05.731
+servicio y el dispositivo sigue
+activo puedes volver a entrar.
 
-00:01:07.476 --> 00:01:11.075
-Ha crecido dos posiciones para guardar la dirección de retorno.
+00:01:05.731 --> 00:01:09.412
+Decide qué modo usar según cómo
+avise el periférico y cómo se
 
-00:01:11.575 --> 00:01:15.910
-Ejecuta la inversión del bit y el retorno. El puntero recupera su valor
+00:01:09.412 --> 00:01:10.658
+reconozca el evento.
 
-00:01:15.910 --> 00:01:20.365
-inicial. Mantener pulsado el botón no genera otro flanco. Abre y vuelve a
+00:01:11.298 --> 00:01:15.333
+Escribir ochenta y uno hexadecimal
+en el registro de permisos habilita
 
-00:01:20.365 --> 00:01:24.639
-cerrar para repetir. Un botón físico puede rebotar y requerir filtrado.
+00:01:15.333 --> 00:01:18.907
+el control global y la fuente
+externa cero. Los demás bits se
+
+00:01:18.907 --> 00:01:22.539
+escriben a cero. Esto es adecuado
+durante la inicialización de
+
+00:01:22.539 --> 00:01:26.401
+nuestro ejemplo. En un sistema que
+ya atiende un temporizador, esa
+
+00:01:26.401 --> 00:01:29.687
+misma instrucción podría
+deshabilitarlo. Cambia solo los
+
+00:01:29.687 --> 00:01:30.667
+bits necesarios.
+
+00:01:31.307 --> 00:01:35.015
+Al reiniciar empezamos en cero.
+Colocamos allí un salto largo de
+
+00:01:35.015 --> 00:01:38.723
+tres bytes a la inicialización. La
+primera interrupción externa
+
+00:01:38.723 --> 00:01:42.431
+comienza justo después, en la
+dirección tres. Como los vectores
+
+00:01:42.431 --> 00:01:46.256
+tienen poco espacio entre sí, una
+rutina larga suele comenzar con
+
+00:01:46.256 --> 00:01:49.674
+otro salto a una zona libre donde
+sí quepa todo el código.
+
+00:01:50.314 --> 00:01:54.068
+El procesador guarda la dirección
+de retorno en la pila y salta al
+
+00:01:54.068 --> 00:01:57.821
+vector. Si tu rutina modifica
+registros que el programa necesita,
+
+00:01:57.821 --> 00:02:01.745
+debes preservarlos. Al final usa el
+retorno de interrupción. También
+
+00:02:01.745 --> 00:02:04.475
+informa al hardware de que terminó
+el servicio.
+
+00:02:05.115 --> 00:02:08.827
+Supón que el programa principal
+acaba de calcular un acarreo para
+
+00:02:08.827 --> 00:02:12.825
+usarlo en la suma siguiente. Si la
+interrupción compara dos números y
+
+00:02:12.825 --> 00:02:16.709
+modifica ese acarreo, el cálculo
+quedará mal de forma intermitente.
+
+00:02:16.709 --> 00:02:20.421
+Guarda la palabra de estado antes
+de alterar las banderas. Salva
+
+00:02:20.421 --> 00:02:24.762
+también los registros que vayas a
+modificar y restáuralos en orden inverso.
+
+00:02:25.402 --> 00:02:28.577
+En el modelo clásico una
+interrupción de prioridad alta
+
+00:02:28.577 --> 00:02:32.272
+puede interrumpir un servicio de
+prioridad baja. Otra del mismo
+
+00:02:32.272 --> 00:02:35.736
+nivel debe esperar. Si dos
+peticiones del mismo nivel están
+
+00:02:35.736 --> 00:02:39.719
+listas a la vez, el orden interno
+de consulta decide cuál se atiende
+
+00:02:39.719 --> 00:02:43.876
+primero. No confundas ese desempate
+con la capacidad de interrumpir una
+
+00:02:43.876 --> 00:02:44.857
+rutina en curso.
+
+00:02:45.497 --> 00:02:48.853
+El temporizador está siendo
+atendido y llega una solicitud
+
+00:02:48.853 --> 00:02:52.962
+externa de prioridad alta. Primero
+se conserva la dirección donde debe
+
+00:02:52.962 --> 00:02:56.550
+continuar el servicio del
+temporizador. Al terminar la rutina
+
+00:02:56.550 --> 00:02:59.559
+externa, regresamos al
+temporizador. Solo su propio
+
+00:02:59.559 --> 00:03:03.494
+retorno nos devuelve al programa
+principal. Tenemos dos direcciones
+
+00:03:03.494 --> 00:03:07.256
+en la pila, cuatro bytes antes de
+guardar registros adicionales.
+
+00:03:07.896 --> 00:03:11.494
+En la práctica, pulsa Paso tres
+veces. El salto inicial evita
+
+00:03:11.494 --> 00:03:15.328
+ejecutar el vector por accidente.
+Después seleccionamos flanco y
+
+00:03:15.328 --> 00:03:18.809
+habilitamos la fuente junto al
+permiso global. El programa
+
+00:03:18.809 --> 00:03:21.994
+principal queda esperando en un
+salto sobre sí mismo.
+
+00:03:22.634 --> 00:03:26.529
+En la fila del puerto tres cierra
+el interruptor dos. Avanza con Paso
+
+00:03:26.529 --> 00:03:29.747
+hasta ver el contador en la
+dirección tres. Comprueba el
+
+00:03:29.747 --> 00:03:33.078
+puntero de pila. Ha crecido dos
+posiciones para guardar la
+
+00:03:33.078 --> 00:03:34.320
+dirección de retorno.
+
+00:03:34.960 --> 00:03:38.831
+Ejecuta la inversión del bit y el
+retorno. El puntero recupera su
+
+00:03:38.831 --> 00:03:43.060
+valor inicial. Mantener pulsado el
+botón no genera otro flanco. Abre y
+
+00:03:43.060 --> 00:03:46.752
+vuelve a cerrar para repetir. Un
+botón físico puede rebotar y
+
+00:03:46.752 --> 00:03:47.884
+requerir filtrado.
+
+00:03:48.524 --> 00:03:52.309
+Si una sola pulsación cambia el
+indicador dos veces, puede parecer
+
+00:03:52.309 --> 00:03:56.151
+que no ocurrió nada. Inspecciona la
+entrada. Con un botón real hay
+
+00:03:56.151 --> 00:03:59.936
+rebotes. Registra una marca de
+evento y valida después la entrada
+
+00:03:59.936 --> 00:04:03.951
+mediante un temporizador. Evita una
+espera larga dentro del servicio,
+
+00:04:03.951 --> 00:04:06.933
+porque retrasaría otras peticiones
+del mismo nivel.
+
+00:04:07.573 --> 00:04:11.017
+En una segunda versión, la
+interrupción solo marca el primer
+
+00:04:11.017 --> 00:04:14.461
+bit de la zona de banderas y
+retorna. El programa principal
+
+00:04:14.461 --> 00:04:18.191
+puede probar ese bit, borrarlo y
+saltar a la tarea con una única
+
+00:04:18.191 --> 00:04:22.267
+instrucción. Inicialízalo antes de
+habilitar la fuente. Así el trabajo
+
+00:04:22.267 --> 00:04:25.710
+lento se hace fuera del servicio y
+el programa puede seguir
+
+00:04:25.710 --> 00:04:26.514
+respondiendo.
+
+00:04:27.154 --> 00:04:31.144
+Si se producen tres eventos antes
+de que el programa consulte el bit,
+
+00:04:31.144 --> 00:04:34.961
+la marca seguirá valiendo uno.
+Hemos conservado que ocurrió algo,
+
+00:04:34.961 --> 00:04:38.546
+pero perdido cuántas veces. Para
+contar pulsos, incrementa un
+
+00:04:38.546 --> 00:04:42.189
+contador en el servicio o utiliza
+un contador físico. Antes de
+
+00:04:42.189 --> 00:04:45.774
+elegir, distingue entre necesidad
+de respuesta y necesidad de
+
+00:04:45.774 --> 00:04:46.757
+recuento exacto.
+
+00:04:47.397 --> 00:04:51.130
+Cuando una interrupción no se
+ejecuta, revisa el nivel eléctrico,
+
+00:04:51.130 --> 00:04:55.092
+el modo de detección, los permisos
+y la dirección del vector, en ese
+
+00:04:55.092 --> 00:04:58.883
+orden. Si entra pero rompe otro
+cálculo, inspecciona el contexto.
+
+00:04:58.883 --> 00:05:02.615
+Si vuelve sin parar, comprueba
+quién debe retirar la solicitud y
+
+00:05:02.615 --> 00:05:04.740
+que hayas usado el retorno
+correcto.

@@ -18,8 +18,13 @@ header.site p {font-size:1.1rem;color:#dcdef5;max-width:48ch}
 .destacado b {display:block;font-size:1.4rem;letter-spacing:-.04em}
 .destacado strong {margin-left:auto;background:#141935;color:#c2ff70;padding:10px 18px;border-radius:10px;white-space:nowrap}
 .destacado:hover strong {background:#413479}
-main>h2 {font-size:1.8rem;letter-spacing:-.045em;margin:34px 0 16px}
-.grid {counter-reset:materia;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.areas {display:flex;gap:10px;flex-wrap:wrap;margin:30px 0}
+.areas a {padding:9px 14px;background:var(--surface);text-decoration:none;border-radius:9px;border:1px solid var(--border);font-weight:500}
+.areas a:hover {border-color:currentColor}
+.area {scroll-margin-top:24px}
+.area > h2 {font-size:1.8rem;letter-spacing:-.045em;margin:34px 0 16px}
+main {counter-reset:materia}
+.grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .card {display:flex;flex-direction:column;padding:22px;box-shadow:0 3px var(--border);border-top:1px solid var(--border);border-radius:18px}
 .card::before {counter-increment:materia;content:counter(materia,decimal-leading-zero) "  /";white-space:pre;font:500 1.04rem var(--font-mono);color:var(--card-accent);margin-bottom:18px}
 .card:hover {box-shadow:0 5px var(--card-accent);border-color:var(--card-accent)}

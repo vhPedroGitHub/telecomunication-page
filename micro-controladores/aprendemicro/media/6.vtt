@@ -1,70 +1,331 @@
 WEBVTT
 
-00:00:00.150 --> 00:00:04.200
-Una matriz de cuatro filas y cuatro columnas permite leer dieciséis
+00:00:00.140 --> 00:00:04.085
+Una matriz de cuatro filas y cuatro
+columnas permite leer dieciséis
 
-00:00:04.200 --> 00:00:08.311
-teclas con ocho pines. Vamos a detectar la tecla uno. Para saber qué
+00:00:04.085 --> 00:00:07.913
+teclas con ocho pines. Vamos a
+detectar la tecla uno. Para saber
 
-00:00:08.311 --> 00:00:12.361
-fila tocamos, solo activamos una a la vez y observamos las columnas.
+00:00:07.913 --> 00:00:12.211
+qué fila tocamos, solo activamos
+una a la vez y observamos las columnas.
 
-00:00:12.861 --> 00:00:16.789
-Conecta las filas a los cuatro bits inferiores del puerto uno y las
+00:00:12.851 --> 00:00:17.043
+Imagina que buscas un asiento en el
+cine. La fila no identifica por sí
 
-00:00:16.789 --> 00:00:20.660
-columnas a los superiores. Escribe unos en las columnas para poder
+00:00:17.043 --> 00:00:21.116
+sola una butaca. Necesitas también
+el número de columna. El teclado
 
-00:00:20.660 --> 00:00:24.704
-leerlas. Si la fila cero está a nivel bajo, la primera tecla lleva la
+00:00:21.116 --> 00:00:24.770
+utiliza el mismo principio. Cada
+pulsador une dos pistas que
 
-00:00:24.704 --> 00:00:26.437
-columna del bit cuatro a cero.
+00:00:24.770 --> 00:00:28.543
+normalmente están separadas. Al
+decidir qué fila activamos, la
 
-00:00:26.937 --> 00:00:30.932
-En un visualizador de ánodo común encendemos segmentos con ceros.
+00:00:28.543 --> 00:00:31.837
+columna que cambia termina de
+identificar la posición.
 
-00:00:30.932 --> 00:00:35.108
-Conecta el común al positivo y cada segmento a su salida mediante su
+00:00:32.477 --> 00:00:36.308
+Conecta las filas a los cuatro bits
+inferiores del puerto uno y las
 
-00:00:35.108 --> 00:00:39.223
-propia resistencia. El uno necesita los segmentos be y ce. El punto
+00:00:36.308 --> 00:00:40.138
+columnas a los superiores. Escribe
+unos en las columnas para poder
 
-00:00:39.223 --> 00:00:40.918
+00:00:40.138 --> 00:00:43.969
+leerlas. Si la fila cero está a
+nivel bajo, la primera tecla lleva
+
+00:00:43.969 --> 00:00:45.913
+la columna del bit cuatro a cero.
+
+00:00:46.553 --> 00:00:50.512
+Si nadie pulsa, las cuatro entradas
+de columna permanecen altas. Al
+
+00:00:50.512 --> 00:00:54.352
+presionar la tecla uno, el bit
+cuatro baja junto con el bit cero
+
+00:00:54.352 --> 00:00:58.133
+que ya habíamos activado. La
+lectura completa pasa de efe e a e
+
+00:00:58.133 --> 00:01:02.269
+e hexadecimal. Para conservar solo
+las columnas aplicamos una máscara
+
+00:01:02.269 --> 00:01:04.514
+con los cuatro bits superiores a
+uno.
+
+00:01:05.154 --> 00:01:09.139
+Suelta la tecla y desplaza el cero
+a la fila siguiente. Escribe cada
+
+00:01:09.139 --> 00:01:12.655
+patrón, deja estabilizar los
+niveles y lee las columnas. Si
+
+00:01:12.655 --> 00:01:16.816
+todas siguen altas, avanza. Cuando
+encuentres una baja, guarda también
+
+00:01:16.816 --> 00:01:20.801
+el índice de la fila. Para esta
+práctica suponemos una sola tecla a
+
+00:01:20.801 --> 00:01:24.844
+la vez. Varias pulsaciones pueden
+crear caminos eléctricos ambiguos.
+
+00:01:25.484 --> 00:01:29.344
+Probemos con la tercera fila y la
+segunda columna. Como contamos
+
+00:01:29.344 --> 00:01:33.204
+desde cero, sus índices son dos y
+uno. Cada fila completa añade
+
+00:01:33.204 --> 00:01:37.003
+cuatro lugares. Saltamos ocho y
+avanzamos uno más. Llegamos al
+
+00:01:37.003 --> 00:01:40.682
+índice nueve de la tabla. El
+símbolo impreso allí depende de
+
+00:01:40.682 --> 00:01:45.024
+cómo se haya diseñado el teclado.
+No tiene por qué ser el número nueve.
+
+00:01:45.664 --> 00:01:49.311
+Un contacto mecánico puede cerrar y
+abrir varias veces en unos
+
+00:01:49.311 --> 00:01:53.252
+milisegundos. El programa rápido ve
+muchas pulsaciones. Guarda una
+
+00:01:53.252 --> 00:01:57.311
+candidata y vuelve a leerla tras un
+intervalo de prueba, por ejemplo
+
+00:01:57.311 --> 00:02:01.135
+diez milisegundos. Si coincide,
+registra el evento una sola vez.
+
+00:02:01.135 --> 00:02:04.841
+Espera a que se suelte de forma
+estable antes de admitir otro.
+
+00:02:05.481 --> 00:02:09.376
+En un visualizador de ánodo común
+encendemos segmentos con ceros.
+
+00:02:09.376 --> 00:02:13.510
+Conecta el común al positivo y cada
+segmento a su salida mediante su
+
+00:02:13.510 --> 00:02:17.584
+propia resistencia. El uno necesita
+los segmentos be y ce. El punto
+
+00:02:17.584 --> 00:02:19.322
 decimal debe quedar apagado.
 
-00:00:41.418 --> 00:00:45.344
-Abre el ejemplo y pulsa Paso dos veces. El primer envío apaga el
+00:02:19.962 --> 00:02:23.738
+Partimos de ocho unos, con todo
+apagado. Para iluminar el segmento
 
-00:00:45.344 --> 00:00:49.451
-visualizador y el segundo activa la fila. El simulador no cablea la
+00:02:23.738 --> 00:02:27.342
+be hay que borrar el bit uno, de
+peso dos. Para el segmento ce
 
-00:00:49.451 --> 00:00:53.679
-matriz automáticamente. Vamos a reproducir el efecto eléctrico de una
+00:02:27.342 --> 00:02:30.489
+borramos el bit dos, de peso
+cuatro. Al restar seis de
 
-00:00:53.679 --> 00:00:54.525
-tecla cerrada.
+00:02:30.489 --> 00:02:34.608
+doscientos cincuenta y cinco quedan
+doscientos cuarenta y nueve. Ese es
 
-00:00:55.025 --> 00:00:59.345
-En Puertos, pulsa el interruptor del bit cuatro del puerto uno. Cuando la
+00:02:34.608 --> 00:02:36.324
+el patrón que vamos a enviar.
 
-00:00:59.345 --> 00:01:03.080
-columna está alta, el salto condicional repite la consulta. Con
+00:02:36.964 --> 00:02:40.847
+Si sustituyes el visualizador por
+uno de cátodo común con la misma
 
-00:01:03.080 --> 00:01:07.458
-el interruptor cerrado, pulsa Paso y comprueba que ahora conseguimos salir
+00:02:40.847 --> 00:02:44.612
+asignación de cables, ahora los
+segmentos se encienden en alto.
 
-00:01:07.458 --> 00:01:08.217
-de la espera.
+00:02:44.612 --> 00:02:48.495
+Invierte los ocho bits. Obtienes
+seis hexadecimal. Si se enciende
 
-00:01:08.717 --> 00:01:12.600
-Pulsa Paso para enviar el patrón al puerto dos. Mira el uno en el
+00:02:48.495 --> 00:02:52.319
+todo salvo lo esperado, revisa
+primero la polaridad. Si aparecen
 
-00:01:12.600 --> 00:01:16.484
-visualizador. Para completar el teclado tendrías que recorrer las
+00:02:52.319 --> 00:02:55.437
+trazos intercambiados, revisa el
+orden del cableado.
 
-00:01:16.484 --> 00:01:20.603
-otras filas, confirmar la pulsación tras el rebote y esperar a que se
+00:02:56.077 --> 00:02:59.901
+Abre el ejemplo y pulsa Paso dos
+veces. El primer envío apaga el
 
-00:01:20.603 --> 00:01:22.250
+00:02:59.901 --> 00:03:03.965
+visualizador y el segundo activa la
+fila. El simulador no cablea la
+
+00:03:03.965 --> 00:03:07.909
+matriz automáticamente. Vamos a
+reproducir el efecto eléctrico de
+
+00:03:07.909 --> 00:03:09.044
+una tecla cerrada.
+
+00:03:09.684 --> 00:03:13.322
+En Puertos, pulsa el interruptor
+del bit cuatro del puerto uno.
+
+00:03:13.322 --> 00:03:16.788
+Cuando la columna está alta, el
+salto condicional repite la
+
+00:03:16.788 --> 00:03:20.541
+consulta. Con el interruptor
+cerrado, pulsa Paso y comprueba que
+
+00:03:20.541 --> 00:03:22.736
+ahora conseguimos salir de la
+espera.
+
+00:03:23.376 --> 00:03:27.161
+Pulsa Paso para enviar el patrón al
+puerto dos. Mira el uno en el
+
+00:03:27.161 --> 00:03:31.004
+visualizador. Para completar el
+teclado tendrías que recorrer las
+
+00:03:31.004 --> 00:03:35.080
+otras filas, confirmar la pulsación
+tras el rebote y esperar a que se
+
+00:03:35.080 --> 00:03:36.769
 suelte antes de contar otra.
+
+00:03:37.409 --> 00:03:41.391
+Para mostrar veinticinco con líneas
+compartidas, apaga ambos dígitos
+
+00:03:41.391 --> 00:03:45.432
+antes de cambiar el patrón. Carga
+el dos y habilita solo las decenas
+
+00:03:45.432 --> 00:03:49.414
+durante dos milisegundos. Repite
+con el cinco en las unidades. Cada
+
+00:03:49.414 --> 00:03:53.455
+cuatro milisegundos vuelve el mismo
+dígito. Son doscientas cincuenta
+
+00:03:53.455 --> 00:03:57.027
+actualizaciones por segundo. El
+apagado intermedio evita que
+
+00:03:57.027 --> 00:03:58.784
+aparezcan segmentos fantasma.
+
+00:03:59.424 --> 00:04:03.099
+Pausa e intenta deducir el patrón
+del cero. Necesitamos todo el
+
+00:04:03.099 --> 00:04:07.065
+contorno encendido y la barra del
+centro apagada. Dejamos a uno los
+
+00:04:07.065 --> 00:04:10.740
+bits del centro y del punto
+decimal. Los seis inferiores van a
+
+00:04:10.740 --> 00:04:14.823
+cero. Aparece ce cero hexadecimal.
+Sustituye en el programa el patrón
+
+00:04:14.823 --> 00:04:18.323
+del uno por este valor y vuelve a
+pulsar la tecla simulada.
+
+00:04:18.963 --> 00:04:22.958
+El punto decimal comparte el mismo
+byte. Para encenderlo conserva los
+
+00:04:22.958 --> 00:04:26.896
+siete bits inferiores y fuerza el
+superior a cero. La máscara siete
+
+00:04:26.896 --> 00:04:30.949
+efe hace exactamente eso. Para el
+uno con punto obtenemos siete nueve
+
+00:04:30.949 --> 00:04:34.887
+hexadecimal. Esta técnica ahorra
+duplicar la tabla de símbolos para
+
+00:04:34.887 --> 00:04:37.029
+las versiones con punto y sin
+punto.
+
+00:04:37.669 --> 00:04:41.118
+Si el sistema no responde,
+desconecta el problema lógico en
+
+00:04:41.118 --> 00:04:45.151
+dos partes. Escribe directamente un
+patrón fijo en el puerto dos. Si
+
+00:04:45.151 --> 00:04:48.951
+aparece el dígito correcto, el
+fallo probablemente está antes de
+
+00:04:48.951 --> 00:04:52.867
+la visualización. Observa entonces
+el puerto uno con una sola fila
+
+00:04:52.867 --> 00:04:57.251
+seleccionada y comprueba que el bit
+de columna baja al cerrar el contacto.
+
+00:04:57.891 --> 00:05:01.782
+Sigue la cadena completa. La tecla
+une fila y columna. El programa
+
+00:05:01.782 --> 00:05:05.732
+confirma el contacto y busca un
+símbolo. Una segunda tabla traduce
+
+00:05:05.732 --> 00:05:08.916
+ese símbolo al patrón del
+visualizador. Para depurar,
+
+00:05:08.916 --> 00:05:12.689
+inspecciona primero el byte del
+puerto de entrada y luego el de
+
+00:05:12.689 --> 00:05:16.108
+salida. Así sabrás en qué mitad se
+perdió la información.

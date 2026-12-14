@@ -4,6 +4,10 @@ Sitio de la asignatura. Ver `CLAUDE.md` para el estado del contenido.
 
 ## AprendeMicro
 
+Doce clases (1 h 04 min 22 s) divididas en 215 capítulos. Puedes saltar al
+ejemplo, a la práctica o al resumen. El modelo 3D representa conexiones funcionales
+y no reproduce la geometría del silicio ni la temporización de cada bus.
+
 Sirve la raíz del repositorio con `python3 -m http.server 8000` y abre
 [AprendeMicro](aprendemicro/). Se puede entrar a una clase con
 `aprendemicro/#clase-4`, a su programa con `simulador.html?lab=4` o a un examen
@@ -18,5 +22,16 @@ Los números de clase del 1 al 12 relacionan `js/labs.js`, `aprendemicro/clases.
 para conservar enlaces y notas. La pista de subtítulos se comparte entre todas
 las calidades de cada clase. El reproductor descarga solo el MP4 elegido y lo
 reproduce desde memoria para admitir saltos en servidores sin soporte de rangos.
-La selección de calidad, los subtítulos y las notas se guardan en el navegador.
+La selección de calidad, los subtítulos, la posición por clase y las notas se guardan en el navegador.
 No hay cuentas ni envío de calificaciones.
+
+### Proyecto de cierre
+
+Abre el [voltímetro serie](simulador.html?lab=proyecto) con un ciclo de 1 µs.
+Pon `80` en la entrada externa de P0, sal del campo y pulsa Ejecutar. El terminal
+debe mostrar `2,5`. La entrada representa el byte **ya convertido** por el ADC.
+En `aprendemicro/` puedes compilar la versión C con `sdcc -mmcs51 voltimetro.c`.
+
+El campo de cada capítulo en `clases.js` sigue el orden de inicio en segundos,
+título, clave visual, lectura, sección y desarrollo opcional. Al editar los vídeos
+actualiza también las duraciones y los tiempos del archivo VTT correspondiente.

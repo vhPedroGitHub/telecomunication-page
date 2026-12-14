@@ -74,7 +74,7 @@ Ojo: el PDF de Sklar disponible es la edición 2014 (Sklar & Ray); verificar num
 
 | Archivo | Contenido |
 |---|---|
-| `index.html` | portada: temas, plan (Actividades 2026 y ed. anterior), evaluación, profesores, bibliografía, software, prerrequisitos, FAQ |
+| `index.html` | portada de Telecomunicaciones sin restricción de año: temas, plan (Actividades 2026 y ed. anterior), evaluación, profesores, bibliografía, software, prerrequisitos, FAQ |
 | `temas/tema0-introduccion-y-repaso.html` + `js/tema0.js` | Tema 0 especial: qué es comunicar, mapa del curso y repaso de matemática, señales, probabilidad, circuitos y bits + 6 simuladores + autodiagnóstico, ejercicios, quiz, glosario, bibliografía y FAQ |
 | `temas/tema1-teoria-informacion.html` + `js/tema1.js` | Tema I completo + 6 simuladores (entropía, Huffman, LZ78, capacidad, Hamming, Viterbi) + PP1 resuelta |
 | `temas/tema2-senales-y-sistemas.html` + `js/tema2.js` | Tema II completo (11 secciones + glosario + 20 figuras SVG) + 8 simuladores (fasor, suma de hasta 5 fasores, síntesis de Fourier, explorador TF, convolución, RC, ruido, «foury» web) + Lab. Simulado 2 + guía del Trabajo Práctico |
@@ -137,6 +137,9 @@ y 11.1; después se añadió el dibujo del espectro bilateral (amplitud y fase) 
 - Vídeos «Recurso orientador» (07-Videos) no se revisaron.
 
 ## Bitácora
+
+- **2026-12-14** — Presentación y pregunta sobre asignaturas relacionadas adaptadas al portal
+  de Telecomunicaciones. El módulo mantiene su plan, carga horaria y bibliografía.
 
 - **2026-10-24** — Tema II, §3.2: nuevo simulador `sim-fasores5` para sumar hasta cinco fasores
   con amplitud, frecuencia y desfase independientes, con selector coseno/seno. A la izquierda se

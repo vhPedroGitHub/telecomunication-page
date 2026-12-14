@@ -1,459 +1,243 @@
-// Inicio en segundos, título, clave visual y narración de cada escena.
+// Duración en segundos. Cada escena incluye inicio, título, clave visual, lectura, sección y pasos opcionales.
+const duraciones = [349, 339, 350, 323, 319, 317, 312, 305, 311, 322, 305, 311];
 const clases = [
   [
-    [
-      0,
-      "¿Por qué avanza de dos en dos?",
-      "PC → ROM → CPU",
-      "¿Por qué el contador de programa salta de cero a dos si solo ejecutamos una instrucción? Para verlo por dentro, vamos a sumar cinco y tres con el ochenta cincuenta y uno. Antes de tocar el teclado, distingue tres funciones."
-    ],
-    [
-      13.393,
-      "Una dirección y un dato",
-      "Dirección · Datos · Control",
-      "La dirección indica qué posición de memoria interesa. Por el bus de datos viaja su contenido. Las señales de control indican cuándo leer o escribir. La unidad de control interpreta el código de operación y organiza cada transferencia."
-    ],
-    [
-      27.789,
-      "La suma ocurre en la ALU",
-      "A ← A + 3",
-      "Los registros guardan valores cerca de la unidad aritmética y lógica. En nuestra suma, el acumulador aporta el primer operando y recibe el resultado. El contador de programa, en cambio, guarda la dirección del próximo byte de código."
-    ],
-    [
-      42.036,
-      "Localiza el primer byte",
-      "74 05   ·   MOV A,#5",
-      "Abre la práctica en el simulador web. Pulsa Ensamblar y mira el listado. En la dirección cero, el primer byte indica que vamos a cargar el acumulador con un valor inmediato. El segundo byte es el propio cinco."
-    ],
-    [
-      54.832,
-      "Ejecuta una instrucción",
-      "F7   →   PC = 0002h",
-      "Pulsa Paso una vez. Busca el registro A en Procesador. Ahora contiene cinco. El contador apunta a dos porque acabamos de consumir dos bytes. La longitud de la instrucción y el tiempo que tarda son dos medidas distintas."
-    ],
-    [
-      68.417,
-      "Comprueba la predicción",
-      "05h + 03h = 08h",
-      "Pulsa Paso otra vez. El acumulador vale ocho y el contador llega a cuatro. Con Atrás recuperas el estado anterior. Cambia el tres por un cuatro, vuelve a ensamblar y comprueba qué registro cambia y cuál sigue la misma ruta."
-    ]
+    [0, "¿Por qué avanza de dos en dos?", "PC → ROM → CPU", "¿Por qué el contador de programa salta de cero a dos si solo ejecutamos una instrucción? Para verlo por dentro, vamos a sumar cinco y tres con el 8051. Antes de tocar el teclado, distingue tres funciones.", "Teoría"],
+    [13.393, "Un sistema en un chip", "CPU  +  memoria  +  periféricos", "Imagina que quieres encender un indicador cuando una medida supera un límite. Hacen falta tres cosas. Una entrada para recibir la medida, una operación para tomar la decisión y una salida para comunicarla. Acabamos de describir un sistema completo. ¿Qué parte de ese trabajo corresponde al procesador?", "Arquitectura"],
+    [31.696, "Una visita por el interior", "8051 clásico  ·  modelo funcional", "Vamos a retirar la cubierta del chip. Este modelo en tres dimensiones representa funciones y conexiones lógicas. La distribución física del silicio puede ser distinta. En el centro tenemos el procesador. A su alrededor, memorias y circuitos que pueden trabajar mientras el procesador ejecuta otras instrucciones. Eso permite reunir todo el sistema en una sola pieza.", "Arquitectura"],
+    [54.223, "El programa permanece", "ROM  ·  4 KiB internos", "En el modelo clásico, la memoria interna de programa contiene cuatro mil noventa y seis bytes. Allí residen las instrucciones. Al quitar la alimentación queremos conservarlas. Piensa en la receta de un cálculo. Si cada vez que apagas el equipo desapareciera la receta, el aparato no podría volver a funcionar por sí solo.", "Arquitectura"],
+    [73.72, "El estado cambia", "RAM  ·  128 B internos", "En cambio, una lectura de temperatura puede cambiar cada segundo. Guardamos la muestra en memoria de trabajo. La versión original tiene ciento veintiocho bytes de memoria interna de datos. Tras un reinicio, inicializa las variables antes de utilizarlas. No deduzcas que todas valen cero al mirar un ejemplo del simulador.", "Arquitectura"],
+    [92.962, "Del exterior a la CPU", "P1 → A  ·  A → P2", "Los puertos son el punto de contacto con el exterior. Supón que llegan ocho niveles lógicos por el puerto uno. Leerlos juntos produce un byte. El procesador puede transformarlo y escribir otro byte en el puerto dos. Cada bit de esa escritura puede controlar una salida diferente. Volveremos a esto al conectar un visualizador.", "Arquitectura"],
+    [112.267, "Una dirección y un dato", "Dirección · Datos · Control", "La dirección indica qué posición de memoria interesa. Por el bus de datos viaja su contenido. Las señales de control indican cuándo leer o escribir. La unidad de control interpreta el código de operación y organiza cada transferencia.", "Teoría"],
+    [126.663, "El primer acceso", "PC = 0000h  ·  ROM[0000h] = 74h", "Sigamos la primera instrucción del programa. Tras el reinicio, el contador apunta a la dirección cero. Fíjate en el recorrido iluminado. El contador aporta la dirección y la memoria devuelve el byte setenta y cuatro hexadecimal. El número de la posición y lo que hay en esa posición son dos cosas distintas.", "Arquitectura"],
+    [145.137, "Descodificar la operación", "74h  →  MOV A,#dato", "La unidad de control interpreta ese byte. En el repertorio del 8051, significa que debemos cargar el acumulador con un dato que viene a continuación. Todavía no sabemos qué dato es. Necesitamos consultar la posición uno. Este segundo acceso completa la información que faltaba.", "Arquitectura"],
+    [163.397, "El operando llega a A", "ROM[0001h] = 05h  →  A", "Ahora la memoria devuelve cinco. La unidad de control habilita la escritura en el acumulador y el valor queda almacenado. No se ha sumado nada. El cinco sustituye al contenido anterior. Como ya hemos consumido las posiciones cero y uno, la siguiente instrucción comienza en la posición dos.", "Arquitectura"],
+    [180.846, "La suma ocurre en la ALU", "A ← A + 3", "Los registros guardan valores cerca de la unidad aritmética y lógica. En nuestra suma, el acumulador aporta el primer operando y recibe el resultado. El contador de programa, en cambio, guarda la dirección del próximo byte de código.", "Teoría"],
+    [195.093, "Dos entradas y un resultado", "24h 03h  →  ADD A,#3", "En la posición dos encontramos el código de suma inmediata. En la tres está el segundo operando. Sigue las dos rutas. Una trae el cinco del acumulador y la otra trae el tres desde la instrucción. Se encuentran en la unidad aritmética. El resultado vuelve al acumulador y los indicadores describen propiedades del cálculo.", "Arquitectura"],
+    [214.271, "Una suma vista por dentro", "0000 0101  +  0000 0011", "Veamos por qué aparece un ocho. Empezamos por la derecha. Uno más uno produce cero y llevamos uno. En la siguiente columna sumamos cero, uno y ese acarreo. Vuelve a salir cero con acarreo. En la tercera ocurre lo mismo. El uno termina en la cuarta columna, cuyo peso es ocho.", "Ejemplo"],
+    [231.166, "¿Cuánto tarda realmente?", "12 MHz  ÷  12  =  1 MHz", "Las flechas explican dependencias. No representan pulsos de reloj individuales. En el chip clásico a doce megahercios, un ciclo de máquina dura un microsegundo. Tanto la carga inmediata del acumulador como esta suma tardan un ciclo cada una, aunque ambas ocupan dos bytes. En otros modelos la relación con el reloj cambia.", "Teoría"],
+    [250.642, "Localiza el primer byte", "74 05   ·   MOV A,#5", "Abre la práctica en el simulador web. Pulsa Ensamblar y mira el listado. En la dirección cero, el primer byte indica que vamos a cargar el acumulador con un valor inmediato. El segundo byte es el propio cinco.", "Práctica"],
+    [263.438, "Ejecuta una instrucción", "F7   →   PC = 0002h", "Pulsa Paso una vez. Busca el registro A en Procesador. Ahora contiene cinco. El contador apunta a dos porque acabamos de consumir dos bytes. La longitud de la instrucción y el tiempo que tarda son dos medidas distintas.", "Práctica"],
+    [277.023, "Comprueba la predicción", "05h + 03h = 08h", "Pulsa Paso otra vez. El acumulador vale ocho y el contador llega a cuatro. Con Atrás recuperas el estado anterior. Cambia el tres por un cuatro, vuelve a ensamblar y comprueba qué registro cambia y cuál sigue la misma ruta.", "Práctica"],
+    [290.673, "¿Por qué no aumenta el PC?", "0004h  ·  80 FE  ·  SJMP $", "Prueba un tercer paso. El contador sigue en cuatro. ¿Se ha detenido el procesador? Mira los ciclos. Siguen aumentando. El salto corto ocupa dos bytes y suma un desplazamiento de menos dos a la dirección seis. El destino vuelve a ser cuatro. Es un bucle que se mantiene ocupado para siempre.", "Ejemplo"],
+    [308.143, "Haz que aparezca un acarreo", "FFh + 01h = 100h", "Para terminar, cambia los dos operandos. Carga doscientos cincuenta y cinco y suma uno. Antes de avanzar, piensa dónde guardarías el noveno bit. En ocho posiciones solo caben los ocho ceros inferiores. Al ejecutar verás el acumulador a cero y el indicador de acarreo a uno. En la próxima clase veremos dónde vive ese indicador.", "Ejemplo"],
+    [328.238, "Resumen del recorrido", "Buscar · interpretar · ejecutar", "Reconstruye nuestro recorrido sin mirar el código fuente. El contador selecciona los bytes. La unidad de control interpreta la operación. El acumulador conserva el cinco y recibe el ocho al regresar de la unidad aritmética. El salto final cambia el flujo. Si sabes predecir el próximo contador y el dato que cambiará, ya puedes leer una traza.", "Resumen", "0000h  74 05   →  A = 05h\n0002h  24 03   →  A = 08h\n0004h  80 FE   →  PC = 0004h"]
   ],
   [
-    [
-      0,
-      "¿Dónde quedó el dato?",
-      "Código ≠ RAM",
-      "En un microcontrolador, la memoria y los periféricos comparten chip con el procesador. Pero una dirección por sí sola no basta. La posición treinta hexadecimal puede contener código en un espacio y una variable en otro. La instrucción decide cuál usar."
-    ],
-    [
-      15.228,
-      "Bancos de registros",
-      "00–07h  /  08–0Fh",
-      "Los primeros treinta y dos bytes de la memoria interna forman cuatro bancos de ocho registros. Dos bits de la palabra de estado seleccionan el banco activo. Cambiar de banco cambia dónde leemos el registro cero, sin copiar su contenido."
-    ],
-    [
-      29.56,
-      "El peligro de la pila",
-      "SP = 07h → 08h",
-      "La pila recuerda valores en orden inverso. Al reiniciar, su puntero vale siete. Antes de guardar, aumenta en uno. Así que el primer dato apilado puede pisar el comienzo del banco uno. Vamos a provocar ese fallo."
-    ],
-    [
-      42.761,
-      "Prepara una marca",
-      "RAM[08h] ← 55h",
-      "En el simulador, ensambla y pulsa Paso. Busca en la primera fila de la memoria interna la columna ocho. Acabamos de escribir allí un patrón de cincos hexadecimales. Observa también el puntero de pila."
-    ],
-    [
-      55.173,
-      "Detecta la colisión",
-      "PUSH ACC → AAh",
-      "Avanza dos pasos. Primero cargamos el acumulador. Después lo apilamos. El puntero sube a ocho y la marca se sustituye por dos aes hexadecimales. Nadie ha escrito explícitamente esa dirección en la instrucción de pila."
-    ],
-    [
-      69.036,
-      "Reserva espacio",
-      "SP = 3Fh → 40h",
-      "Avanza dos pasos más. Al mover antes el puntero a sesenta y tres en decimal, la siguiente escritura cae en la dirección cuarenta hexadecimal. Reserva ese espacio también para futuras llamadas e interrupciones."
-    ]
+    [0, "¿Dónde quedó el dato?", "Código ≠ RAM", "En un microcontrolador, la memoria y los periféricos comparten chip con el procesador. Pero una dirección por sí sola no basta. La posición treinta hexadecimal puede contener código en un espacio y una variable en otro. La instrucción decide cuál usar.", "Teoría"],
+    [15.228, "Una calle, varias ciudades", "Dirección + espacio = ubicación", "Imagina dos ciudades con la misma calle y el mismo número de casa. Entregar una carta exige conocer también la ciudad. En el micro, elegir la instrucción equivale a elegir esa ciudad. Para leer una constante del programa usamos la familia de lectura de código. Para una variable interna basta una transferencia de datos.", "Arquitectura"],
+    [34.213, "Código y datos externos", "MOVC  ·  MOV  ·  MOVX", "El contador de programa tiene dieciséis bits. Puede identificar sesenta y cinco mil quinientas treinta y seis posiciones, aunque solo una parte esté dentro del integrado clásico. La memoria de datos externa dispone de otro espacio. El movimiento de datos externos permite acceder a ese espacio sin confundirlo con una instrucción.", "Arquitectura"],
+    [53.839, "Un plano de la RAM", "00–1Fh / 20–2Fh / 30–7Fh", "Divide la memoria interna del modelo básico en tres zonas. Primero los treinta y dos bytes de los bancos. Después, dieciséis bytes en los que podemos manejar bits individuales. Desde treinta hasta 7Fh quedan ochenta bytes para variables y pila. La pila puede invadir cualquier zona que no hayamos protegido por diseño.", "Teoría"],
+    [73.87, "Bancos de registros", "00–07h  /  08–0Fh", "Los primeros treinta y dos bytes de la memoria interna forman cuatro bancos de ocho registros. Dos bits de la palabra de estado seleccionan el banco activo. Cambiar de banco cambia dónde leemos el registro cero, sin copiar su contenido.", "Teoría"],
+    [88.202, "Selecciona el banco dos", "RS1 RS0 = 10  ·  R3 → 13h", "Resolvamos un caso. El selector de banco vale dos. Cada banco ocupa ocho posiciones, así que su base es dos por ocho, dieciséis en decimal. Para localizar el registro tres sumamos tres. El resultado es diecinueve decimal, o trece en hexadecimal. Una lectura directa de esa posición accede al mismo dato, aunque cambie el banco.", "Arquitectura"],
+    [108.041, "Una dirección de bit", "Bit 0Bh  →  byte 21h, bit 3", "Ahora imagina que quieres encender una bandera en la dirección de bit once decimal. Divide once entre ocho. El cociente uno selecciona el segundo byte de la zona que empieza en veinte hexadecimal. El resto tres selecciona su bit tres. Si el byte estaba en cero, después de activar ese bit aparecerá un ocho.", "Ejemplo"],
+    [126.109, "Registros de función especial", "80h…FFh  ·  acceso directo", "Por encima de los primeros ciento veintiocho bytes, el acceso directo selecciona registros especiales. Algunos controlan puertos y otros configuran temporizadores. Hay posiciones sin implementar. En un 8052, el direccionamiento indirecto permite alcanzar otros ciento veintiocho bytes de memoria, separados de los registros especiales. El simulador incluye esa ampliación.", "Arquitectura"],
+    [149.148, "Dos lecturas de una suma", "7Fh + 01h = 80h   ·   CY 0   OV 1", "Volvamos a los indicadores. Ciento veintisiete más uno da ciento veintiocho. Cabe en un byte sin signo, así que no hay acarreo final. Pero con signo, ciento veintisiete ya es el máximo. El patrón resultante se interpreta como menos ciento veintiocho. Por eso se activa el indicador de desbordamiento con signo.", "Arquitectura"],
+    [168.09, "El caso contrario", "FFh + 01h = 00h   ·   CY 1   OV 0", "Con doscientos cincuenta y cinco más uno nos quedamos sin espacio para el resultado sin signo. Aparece acarreo. Si interpretamos los mismos bits con signo, acabamos de sumar menos uno y uno, y cero es perfectamente válido. El truco es decidir primero cómo representan tus datos y solo después elegir qué bandera consultar.", "Arquitectura"],
+    [187.673, "El peligro de la pila", "SP = 07h → 08h", "La pila recuerda valores en orden inverso. Al reiniciar, su puntero vale siete. Antes de guardar, aumenta en uno. Así que el primer dato apilado puede pisar el comienzo del banco uno. Vamos a provocar ese fallo.", "Teoría"],
+    [200.874, "La pila de bandejas", "PUSH A · PUSH B · POP B · POP A", "Piensa en bandejas apiladas. Si dejas primero el acumulador y luego el registro B, solo puedes recuperar primero el de arriba. Para restaurar ambos, invierte el orden al sacar. En cada extracción se lee la posición señalada y después se reduce el puntero. Sacar en el mismo orden intercambiaría los valores.", "Arquitectura"],
+    [219.134, "Prepara una marca", "RAM[08h] ← 55h", "En el simulador, ensambla y pulsa Paso. Busca en la primera fila de la memoria interna la columna ocho. Acabamos de escribir allí un patrón de cincos hexadecimales. Observa también el puntero de pila.", "Práctica"],
+    [231.546, "Detecta la colisión", "PUSH ACC → AAh", "Avanza dos pasos. Primero cargamos el acumulador. Después lo apilamos. El puntero sube a ocho y la marca se sustituye por AAh. Nadie ha escrito explícitamente esa dirección en la instrucción de pila.", "Práctica"],
+    [245.409, "Reserva espacio", "SP = 3Fh → 40h", "Avanza dos pasos más. Al mover antes el puntero a sesenta y tres en decimal, la siguiente escritura cae en la dirección cuarenta hexadecimal. Reserva ese espacio también para futuras llamadas e interrupciones.", "Práctica"],
+    [258.675, "Presupuesta la pila", "3 llamadas × 2 + 4 registros = 10 B", "Diseñemos una reserva. Tres llamadas anidadas guardan seis bytes de retorno. Si entre todas las rutinas también guardamos cuatro registros de un byte, consumimos diez bytes simultáneos. Con el puntero inicialmente en 3Fh, la zona ocupada va desde cuarenta hasta cuarenta y nueve, ambos incluidos.", "Ejemplo"],
+    [277.959, "¿Y si llega una interrupción?", "10 B + 2 B + 2 B = 14 B", "Justo en el instante de mayor ocupación llega una interrupción. Guarda dos bytes de retorno y nuestra rutina salva el acumulador y el estado. Ahora hacen falta catorce posiciones. La última es 4Dh. Si reservaste una variable justo allí, el fallo aparecerá únicamente cuando coincidan las rutinas.", "Arquitectura"],
+    [297.2, "Comprueba un banco sin la pila", "R3 del banco 2  ↔  RAM[13h]", "Como segundo experimento, abre el editor vacío y copia estas tres líneas. La primera activa el banco dos y la segunda escribe cuarenta y dos decimal en su registro tres. La tercera utiliza acceso directo. Tras ensamblar y avanzar tres veces, tanto el acumulador como la dirección trece hexadecimal deben mostrar dos a. Comprueba ahora qué ocurre al seleccionar el banco cero.", "Ejemplo", "MOV PSW,#10h\nMOV R3,#2Ah\nMOV A,13h"],
+    [319.341, "Resumen de memoria", "Espacio · dirección · ocupación", "Cierra el mapa e intenta reconstruirlo. El tipo de acceso decide el espacio. El banco decide dónde viven los registros. El estado permite interpretar cálculos y la pila crece antes de escribir. Cuando una variable cambie sin explicación, busca primero qué otras formas de acceso pueden apuntar a esa misma posición.", "Resumen"]
   ],
   [
-    [
-      0,
-      "Suma una tabla",
-      "2 + 3 + 4 = 9",
-      "Tenemos tres muestras consecutivas en memoria. Queremos sumarlas sin escribir una instrucción distinta para cada posición. Necesitamos saber dónde empieza la tabla, cuántas muestras quedan y dónde acumular el resultado."
-    ],
-    [
-      13.905,
-      "El signo importa",
-      "#30h  /  30h  /  @R0",
-      "Con almohadilla cargamos un literal. Sin almohadilla leemos el contenido de una dirección directa. Con arroba seguimos un puntero. Si el registro cero contiene treinta hexadecimal, la arroba permite leer la muestra que está allí."
-    ],
-    [
-      27.747,
-      "Un bucle con salida",
-      "ADD → INC → DJNZ",
-      "En cada vuelta sumamos una muestra, avanzamos el puntero y decrementamos el contador. La última instrucción vuelve a la etiqueta solo si el contador aún no es cero. Un contador de ocho bits que empieza en cero pasa primero a doscientos cincuenta y cinco."
-    ],
-    [
-      42.996,
-      "Carga las muestras",
-      "R0 = 30h  ·  R7 = 03h",
-      "En el programa de la práctica pulsa Ensamblar. Avanza seis veces con Paso. Hemos escrito dos, tres y cuatro en memoria, preparado el puntero y el contador, y limpiado el acumulador. La línea marcada es la próxima instrucción."
-    ],
-    [
-      56.987,
-      "Sigue una vuelta",
-      "A = 02h  ·  R0 = 31h",
-      "Avanza tres veces. La primera suma toma el dos de memoria. El puntero avanza y el contador baja a dos. El salto nos deja otra vez sobre la suma. Si el puntero no avanzara, sumaríamos tres veces la primera muestra."
-    ],
-    [
-      70.081,
-      "Depura con una pausa",
-      "A = 09h  ·  R7 = 00h",
-      "Haz clic en la línea del salto final en el listado para poner un punto de ruptura. Pulsa Ejecutar. Al detenerse, comprueba que el acumulador vale nueve. Prueba a sustituir el cuatro por un cinco y predice la nueva suma."
-    ]
+    [0, "Suma una tabla", "2 + 3 + 4 = 9", "Tenemos tres muestras consecutivas en memoria. Queremos sumarlas sin escribir una instrucción distinta para cada posición. Necesitamos saber dónde empieza la tabla, cuántas muestras quedan y dónde acumular el resultado.", "Teoría"],
+    [13.905, "Cómo se lee una instrucción", "MOV A,#30h   ·   destino ← origen", "En el ensamblador del 8051 leemos primero la operación, después el destino y finalmente el origen de esta transferencia. Imagina una orden de almacén. Copiar el número treinta de una etiqueta es diferente de abrir la caja que lleva esa etiqueta y sacar lo que hay dentro. Vamos a distinguir tres órdenes casi idénticas.", "Arquitectura"],
+    [34.0, "El signo importa", "#30h  /  30h  /  @R0", "Con almohadilla cargamos un literal. Sin almohadilla leemos el contenido de una dirección directa. Con arroba seguimos un puntero. Si el registro cero contiene treinta hexadecimal, la arroba permite leer la muestra que está allí.", "Teoría"],
+    [47.842, "Caso uno · inmediato", "74 30   →   A = 30h", "Pon en la posición treinta hexadecimal el valor siete. Si ejecutas la carga con almohadilla, el procesador toma el segundo byte de la instrucción. El acumulador recibe treinta hexadecimal, que equivale a cuarenta y ocho decimal. Aunque cambies la caja de sitio o modifiques lo que contiene, el literal seguirá siendo el mismo.", "Arquitectura"],
+    [67.169, "Caso dos · directo", "E5 30   →   A = 07h", "Quita la almohadilla. El ensamblador genera otro código de operación. La posición treinta ahora es una dirección. La unidad de control ordena una lectura de memoria interna y el acumulador recibe siete. Si en lugar de siete escribes cuatro en esa posición, el mismo programa leerá cuatro.", "Arquitectura"],
+    [84.618, "Caso tres · indirecto", "R0 = 30h   ·   MOV A,@R0", "En la tercera variante guardamos la dirección en el registro cero. La arroba ordena utilizar ese registro como puntero. El programa lee siete otra vez. La ventaja aparece al avanzar al siguiente elemento. Basta incrementar el registro, mientras el código que lee el dato permanece exactamente igual.", "Arquitectura"],
+    [102.921, "Cuando la tabla es constante", "MOVC A,@A+DPTR", "Si las muestras son constantes grabadas en el programa, el método cambia. Coloca la base de la tabla en el puntero de datos y el índice en el acumulador. La lectura de código suma ambos para localizar el byte. Si la base es cien hexadecimal y el índice dos, recuperas el tercer elemento. Al leer, el dato sustituye al índice.", "Arquitectura"],
+    [121.864, "Un bucle con salida", "ADD → INC → DJNZ", "En cada vuelta sumamos una muestra, avanzamos el puntero y decrementamos el contador. La última instrucción vuelve a la etiqueta solo si el contador aún no es cero. Un contador de ocho bits que empieza en cero pasa primero a doscientos cincuenta y cinco.", "Teoría"],
+    [137.113, "Traza antes de ejecutar", "R0 = 30h   ·   R7 = 3   ·   A = 0", "Hagamos la traza a mano. Reserva una columna para el puntero, otra para el número de muestras pendientes y otra para la suma parcial. En la primera vuelta leemos dos, por lo que la suma pasa a dos. El puntero queda en treinta y uno y aún nos faltan dos muestras.", "Ejemplo"],
+    [152.472, "Segunda y tercera vuelta", "02h → 05h → 09h", "En la segunda vuelta sumamos tres al dos anterior. El acumulador vale cinco. Avanzamos a treinta y dos hexadecimal y queda una muestra. En la última vuelta sumamos cuatro y obtenemos nueve. El puntero ya está en treinta y tres, pero nunca llegamos a leer allí porque el contador acaba de llegar a cero.", "Ejemplo"],
+    [170.497, "Encapsula la suma", "LCALL suma   →   RET", "Si necesitas sumar varias tablas, convierte el cuerpo en subrutina. La llamada guarda en la pila la dirección de la instrucción siguiente y salta a la rutina. El retorno recupera esa dirección. Documenta el contrato. El llamador prepara el puntero y la longitud. La rutina devuelve la suma y modifica ambos registros de entrada.", "Arquitectura"],
+    [190.123, "Carga las muestras", "R0 = 30h  ·  R7 = 03h", "En el programa de la práctica pulsa Ensamblar. Avanza seis veces con Paso. Hemos escrito dos, tres y cuatro en memoria, preparado el puntero y el contador, y limpiado el acumulador. La línea marcada es la próxima instrucción.", "Práctica"],
+    [204.114, "Sigue una vuelta", "A = 02h  ·  R0 = 31h", "Avanza tres veces. La primera suma toma el dos de memoria. El puntero avanza y el contador baja a dos. El salto nos deja otra vez sobre la suma. Si el puntero no avanzara, sumaríamos tres veces la primera muestra.", "Práctica"],
+    [217.208, "Depura con una pausa", "A = 09h  ·  R7 = 00h", "Haz clic en la línea del salto final en el listado para poner un punto de ruptura. Pulsa Ejecutar. Al detenerse, comprueba que el acumulador vale nueve. Prueba a sustituir el cuatro por un cinco y predice la nueva suma.", "Práctica"],
+    [230.495, "Una suma que ya no cabe", "FAh + 0Ah = 0104h", "Cambia las muestras por doscientos cincuenta, diez y cero. El total esperado es doscientos sesenta. Sin embargo, al final verás cuatro. El byte inferior es correcto. Hemos perdido el superior. Mirar el acarreo al final tampoco basta, porque la suma posterior de cero vuelve a calcular ese indicador.", "Arquitectura"],
+    [248.776, "Conserva el byte superior", "ADD A,@R0  ·  JNC sigue  ·  INC R6", "Inicializa el registro seis a cero antes del bucle. Después de cada suma, salta sobre el incremento si no hubo acarreo. Si lo hubo, incrementa el registro seis una vez. Al final tendremos un uno en la parte alta y cuatro en la baja. Multiplica uno por doscientos cincuenta y seis y añade cuatro para reconstruir el total.", "Ejemplo"],
+    [267.826, "La lista vacía", "00h − 1 → FFh", "Hay otro fallo menos evidente. Si la longitud inicial es cero, el cuerpo se ejecuta antes de comprobarla. El primer decremento da doscientos cincuenta y cinco y recorremos doscientas cincuenta y seis posiciones. Comprueba la longitud antes de entrar. Para probar un bucle, usa siempre listas vacías, de un elemento y del tamaño máximo permitido.", "Ejemplo"],
+    [288.219, "Lo que no ejecuta la CPU", "Directivas frente a instrucciones", "Una trampa al leer el listado es contar todas las líneas como instrucciones. La directiva de origen coloca el código a partir de una dirección. La definición de bytes deposita valores en memoria y fin marca el cierre del fuente. Ninguna ordena detener el procesador. Coloca las tablas fuera del camino de ejecución, o la máquina intentará interpretarlas como instrucciones.", "Ejemplo", "ORG 0000h   ·   origen\nDB 03h,06h   ·   datos\nEND   ·   fin del fuente"],
+    [309.742, "Del editor al circuito", "Tres archivos, tres funciones", "El archivo de texto es el que editas. El listado permite asociar cada línea con sus direcciones y códigos. El archivo hexadecimal transporta los bytes que necesita el simulador de circuito. Si el programa del circuito parece ignorar los cambios, vuelve a ensamblar y comprueba qué archivo está cargado. Cambiar el texto por sí solo no reemplaza la imagen anterior.", "Ejemplo", "Fuente .asm → Ensamblar\nListado → dirección y bytes\nDescargar .hex → Program File"],
+    [331.478, "Resumen de instrucciones", "Operando · estado · salida", "Para depurar, identifica de dónde sale el dato, anota qué registros modifica cada instrucción y comprueba cuándo se abandona el bucle. Repite la suma quitando el incremento del puntero. Si la primera muestra vale dos y haces tres vueltas, obtener seis te permite localizar el error sin inspeccionar el programa entero.", "Resumen"]
   ],
   [
-    [
-      0,
-      "Un cero enciende el LED",
-      "+5 V → R → LED → P1.0",
-      "¿Cómo puede encenderse un diodo al escribir un cero? En este montaje el pin cierra el camino hacia masa. El ánodo mira hacia la alimentación a través de una resistencia. El cátodo va al bit cero del puerto uno."
-    ],
-    [
-      12.391,
-      "Limita la corriente",
-      "(5 V − 2 V) / 1 kΩ ≈ 3 mA",
-      "La resistencia absorbe la tensión sobrante. Con cinco voltios y una caída de dos en el diodo, un kiloohmio limita la corriente a unos tres miliamperios, suponiendo un cero ideal. Para hardware físico comprueba los límites por pin y por puerto de tu variante."
-    ],
-    [
-      27.939,
-      "Prepara Proteus 8",
-      "New Project → P → 80C51",
-      "En Proteus ocho, crea un proyecto con esquema, sin placa. Pulsa la tecla pe y busca un ochenta ce cincuenta y uno con modelo de simulación, una resistencia y un led. Colócalos y añade los terminales de alimentación y tierra."
-    ],
-    [
-      41.844,
-      "Prueba el nivel bajo",
-      "CLR P1.0 → FEh",
-      "Antes de cablear, abre el ejemplo en el simulador web. Pulsa Paso una vez. En Puertos, el bit de la derecha de la fila uno pasa a cero. El indicador muestra el nivel lógico. Nuestro diodo externo encendería precisamente ahora."
-    ],
-    [
-      55.387,
-      "Invierte la salida",
-      "SETB P1.0 → FFh",
-      "Pulsa Paso de nuevo. Al subir el pin, desaparece la diferencia de potencial que mantenía el diodo encendido. Pulsa Descargar punto hex para llevar el programa a Proteus. El último salto mantiene este segundo estado."
-    ],
-    [
-      68.737,
-      "Comprueba en el esquema",
-      "Program File → Debug → Paso",
-      "Une el circuito como indica el dibujo. Para usar memoria interna lleva el pin de acceso externo a positivo. En las propiedades del micro carga el archivo en Program File y fija doce megahercios. Depura paso a paso. A velocidad normal el destello es demasiado breve para verlo."
-    ]
+    [0, "Un cero enciende el LED", "+5 V → R → LED → P1.0", "¿Cómo puede encenderse un diodo al escribir un cero? En este montaje el pin cierra el camino hacia masa. El ánodo mira hacia la alimentación a través de una resistencia. El cátodo va al bit cero del puerto uno.", "Teoría"],
+    [12.391, "Del registro al mundo exterior", "P1 = 1111 1110₂ = FEh", "Pensemos en una fila de ocho interruptores. Cada uno conserva la última orden que le diste. Al escribir un byte en el puerto uno, envías ocho órdenes simultáneas. El bit cero está a la derecha y tiene peso uno. Bajar solo ese bit transforma doscientos cincuenta y cinco en doscientos cincuenta y cuatro.", "Arquitectura"],
+    [30.736, "Dos formas de conectar el diodo", "Activo alto  /  activo bajo", "Dibuja el recorrido de la corriente convencional antes de programar. Si sale del pin, atraviesa la resistencia y el diodo hacia masa, necesitas un uno y capacidad de entregar corriente. En nuestro montaje sale del positivo y entra al pin. El puerto absorbe corriente y la orden de encendido queda invertida.", "Teoría"],
+    [49.21, "Limita la corriente", "(5 V − 2 V) / 1 kΩ ≈ 3 mA", "La resistencia absorbe la tensión sobrante. Con cinco voltios y una caída de dos en el diodo, un kiloohmio limita la corriente a unos tres miliamperios, suponiendo un cero ideal. Para hardware físico comprueba los límites por pin y por puerto de tu variante.", "Teoría"],
+    [64.758, "Diseña la resistencia", "Vcc = 5 V  ·  Vf = 1,9 V  ·  VOL = 0,2 V", "Ahora diseña para dos miliamperios. Supón una caída de uno coma nueve voltios en el diodo y dos décimas en la salida baja. A la resistencia le quedan dos coma nueve voltios. Dividimos por dos milésimas de amperio. El mínimo calculado es mil cuatrocientos cincuenta ohmios. Con uno coma cinco kiloohmios circulan aproximadamente uno coma noventa y tres miliamperios.", "Ejemplo", "5 − 1,9 − 0,2 = 2,9 V\n2,9 V / 0,002 A = 1450 Ω\n1,5 kΩ → 1,93 mA"],
+    [86.431, "¿Leo el pin o la orden?", "Latch = 1  ·  pulsador cerrado  ·  pin = 0", "Hay dos valores que pueden diferir. El registro de salida recuerda la última escritura. El terminal físico responde también al circuito externo. En el puerto uno clásico escribimos un uno para liberar la línea. Si un pulsador la conecta a masa, la lectura del pin dará cero aunque la orden almacenada siga siendo uno.", "Arquitectura"],
+    [105.652, "Lee un pulsador sin tocar el LED", "P1.2  ·  máscara 0000 0100", "Conecta el pulsador al bit dos. Primero libera ese bit. Lee el puerto completo en el acumulador y combina el dato con la máscara cuatro mediante una operación lógica AND. Todos los bits salvo el dos quedan a cero. Un resultado cero significa botón pulsado. Un cuatro significa botón suelto.", "Ejemplo", "SETB P1.2\nMOV A,P1\nANL A,#04h"],
+    [123.187, "Un detalle del puerto cero", "P0  ·  drenador abierto como E/S", "El puerto cero clásico tiene una diferencia importante cuando se utiliza como puerto ordinario. Escribir uno deja la salida en alta impedancia. Para obtener un nivel alto definido se necesita una resistencia externa hacia positivo si nadie más conduce la línea. El simulador lógico puede ocultar esta diferencia eléctrica.", "Arquitectura"],
+    [142.855, "Prepara Proteus 8", "New Project → P → 80C51", "En Proteus ocho, crea un proyecto con esquema, sin placa. Pulsa la tecla pe y busca un 80C51 con modelo de simulación, una resistencia y un led. Colócalos y añade los terminales de alimentación y tierra.", "Teoría"],
+    [156.76, "Comprueba el sistema mínimo", "80C51  ·  memoria interna", "Antes de conectar el indicador revisa la alimentación del modelo, incluso si sus terminales están ocultos. Selecciona memoria interna con el pin de acceso externo en alto. Configura el reloj en las propiedades del componente. El reinicio del modelo clásico es activo en alto. Si permanece alto el programa nunca avanza. Comprueba qué señales gestiona el propio modelo.", "Ejemplo", "VCC → +5 V   ·   GND → 0 V\nEA → +5 V   ·   reloj 12 MHz\nRST alto al inicio → bajo al ejecutar"],
+    [178.433, "Prueba el nivel bajo", "CLR P1.0 → FEh", "Antes de cablear, abre el ejemplo en el simulador web. Pulsa Paso una vez. En Puertos, el bit de la derecha de la fila uno pasa a cero. El indicador muestra el nivel lógico. Nuestro diodo externo encendería precisamente ahora.", "Práctica"],
+    [191.976, "Invierte la salida", "SETB P1.0 → FFh", "Pulsa Paso de nuevo. Al subir el pin, desaparece la diferencia de potencial que mantenía el diodo encendido. Pulsa Descargar punto hex para llevar el programa a Proteus. El último salto mantiene este segundo estado.", "Práctica"],
+    [205.326, "Comprueba en el esquema", "Program File → Debug → Paso", "Une el circuito como indica el dibujo. Para usar memoria interna lleva el pin de acceso externo a positivo. En las propiedades del micro carga el archivo en Program File y fija doce megahercios. Depura paso a paso. A velocidad normal el destello es demasiado breve para verlo.", "Práctica"],
+    [222.133, "Una prueba que sí puedes ver", "Mantén el estado antes de alternar", "Si quieres verificar el montaje sin depender de la velocidad de depuración, crea una variante con dos instrucciones. Borra el bit y salta sobre el propio salto. Ensambla, descarga el archivo actualizado y vuelve a cargarlo en el componente. El diodo debería permanecer encendido. Sustituye el borrado por una puesta a uno para comprobar el apagado.", "Ejemplo", "CLR P1.0\nSJMP $\nP1 = FEh  ·  LED encendido"],
+    [242.292, "Diagnóstico de una salida", "Pin → polaridad → corriente", "Si no se ilumina, mide primero el nivel lógico con una sonda en el esquema. Si el nivel no cambia, revisa el archivo de programa, el reinicio y la frecuencia. Si sí cambia, sigue la corriente. Comprueba la polaridad del diodo, el valor de la resistencia y que la alimentación tenga una referencia de masa común.", "Teoría"],
+    [260.317, "Evita alterar otra salida", "La prueba del patrón inicial", "Considera que otros dispositivos comparten el puerto. Partimos de a de hexadecimal. Borrar solo el bit cero produce a ce. Escribir efe e también enciende nuestro indicador, pero cambia otras líneas. Este error pasa inadvertido si solo pruebas desde el reinicio. El truco consiste en comenzar con un patrón mezclado y comprobar todos los bits después de la operación.", "Ejemplo", "P1 inicial = 1010 1101\nCLR P1.0  →  1010 1100\nMOV P1,#0FEh  →  1111 1110"],
+    [281.904, "Enciende al pulsar", "Sondeo de entrada activa en cero", "Añade una condición a la práctica. Escribe estas líneas y deja un salto sobre sí mismo al final. Mientras el botón esté suelto, el salto condicional vuelve a comprobar el bit. Al cerrar el interruptor dos del puerto uno, la condición deja de cumplirse y encendemos el indicador. Abrir el interruptor no lo apaga. Para seguir al botón haría falta repetir también la escritura.", "Ejemplo", "SETB P1.2\nespera: JB P1.2,espera\nCLR P1.0"],
+    [303.64, "Resumen de puertos", "Dirección de corriente · máscara · tiempo", "Quédate con tres preguntas. ¿Hacia dónde debe circular la corriente? ¿Qué bit puedo cambiar sin afectar al resto? ¿Cuánto tiempo permanecerá el estado? Con ellas puedes distinguir un error de conexión, una escritura equivocada y un pulso demasiado breve. En el siguiente montaje leeremos ocho líneas a la vez para medir una tensión.", "Resumen"]
   ],
   [
-    [
-      0,
-      "De un byte a voltios",
-      "0…5 V → 0…255",
-      "Un conversor de ocho bits entrega uno de doscientos cincuenta y seis códigos. Si el rango ideal va de cero a cinco voltios, cada escalón mide unos diecinueve milivoltios y medio. Vamos a presentar la lectura en décimas de voltio."
-    ],
-    [
-      13.905,
-      "No leas antes de tiempo",
-      "/WR → /INTR → /RD",
-      "Con el conversor seleccionado, un pulso de escritura inicia la conversión. Espera a que la señal de fin baje y habilita la lectura. Conecta las ocho salidas al puerto cero y libera sus líneas escribiendo unos antes de leer. Comparte la masa."
-    ],
-    [
-      28.493,
-      "Escala sin decimales",
-      "d = ⌊código × 50 / 256⌋",
-      "Cinco voltios son cincuenta décimas. Multiplica el código por cincuenta y divide entre doscientos cincuenta y seis. Como el producto ocupa dos bytes, basta con tomar el superior. Descartamos el resto, así que estamos truncando."
-    ],
-    [
-      42.463,
-      "Simula media escala",
-      "P0 = 80h = 128",
-      "El simulador nos permite inyectar el dato ya convertido. En Byte externo en puerto cero, escribe ocho cero y sal del campo. Es hexadecimal. Avanza dos pasos para liberar el puerto y leerlo. El acumulador contiene ciento veintiocho."
-    ],
-    [
-      56.987,
-      "Separa el producto",
-      "128 × 50 = 1900h",
-      "Avanza otros dos pasos. La multiplicación deja el byte bajo en el acumulador y el alto en el registro be. El producto es seis mil cuatrocientos. En hexadecimal, diecinueve, cero cero. El byte alto equivale a veinticinco en decimal."
-    ],
-    [
-      71.148,
-      "Interpreta la medida",
-      "25 décimas = 2,5 V",
-      "Con un paso más recuperas el resultado en el acumulador. Veinticinco décimas representan dos voltios y medio. Repite con el código máximo. Obtendrás cuarenta y nueve décimas, porque el último código está un escalón por debajo del extremo superior."
-    ]
+    [0, "De un byte a voltios", "0…5 V → 0…255", "Un conversor de ocho bits entrega uno de doscientos cincuenta y seis códigos. Si el rango ideal va de cero a cinco voltios, cada escalón mide unos diecinueve milivoltios y medio. Vamos a presentar la lectura en décimas de voltio.", "Teoría"],
+    [13.905, "Una escalera de medida", "2⁸ niveles  ·  0 ≤ código ≤ 255", "Piensa en una escalera de doscientos cincuenta y seis peldaños numerados desde cero. El último lleva el número doscientos cincuenta y cinco. Cuando una tensión cae dentro de un peldaño, el conversor solo puede informar del número de ese peldaño. Hemos perdido la posición exacta dentro del intervalo.", "Teoría"],
+    [31.76, "Predice el código", "Entrada ideal de 1,25 V", "Tomemos un cuarto de la escala. Divide cinco voltios entre doscientos cincuenta y seis. Cada paso vale diecinueve coma cinco tres milivoltios aproximadamente. Divide ahora uno coma veinticinco voltios entre el tamaño exacto del paso. Obtenemos sesenta y cuatro, que en binario activa únicamente el bit seis.", "Ejemplo", "5 V / 256 = 19,53125 mV\n1,25 V / 0,01953125 V = 64\n64 = 0100 0000₂"],
+    [50.617, "No leas antes de tiempo", "/WR → /INTR → /RD", "Con el conversor seleccionado, un pulso de escritura inicia la conversión. Espera a que la señal de fin baje y habilita la lectura. Conecta las ocho salidas al puerto cero y libera sus líneas escribiendo unos antes de leer. Comparte la masa.", "Teoría"],
+    [65.205, "Cablea el ADC0801", "Bus de 8 bits y control activo en bajo", "En el esquema simulado alimenta el conversor y proporciona el reloj de conversión previsto por su modelo. Conecta cada salida de datos al bit del mismo peso. Usaremos una señal positiva respecto a masa. Para un solo dispositivo podemos mantener activa su selección. Deja lectura y escritura inactivas antes de comenzar.", "Ejemplo", "D0…D7 → P0.0…P0.7\n/CS = 0   ·   /WR = 1   ·   /RD = 1\nVIN− → GND   ·   VIN+ → señal"],
+    [84.938, "Una conversación ordenada", "Inicio → ocupado → listo → lectura", "Con el chip seleccionado lleva escritura a cero y luego a uno para iniciar. Espera a que la señal de fin pase a cero. Activa lectura, da tiempo a que los datos se estabilicen, copia el puerto y desactiva lectura. Las salidas quedan en alta impedancia para liberar el bus. Si consultas antes de tiempo puedes recoger el dato anterior.", "Teoría"],
+    [104.392, "Escala sin decimales", "d = ⌊código × 50 / 256⌋", "Cinco voltios son cincuenta décimas. Multiplica el código por cincuenta y divide entre doscientos cincuenta y seis. Como el producto ocupa dos bytes, basta con tomar el superior. Descartamos el resto, así que estamos truncando.", "Teoría"],
+    [118.362, "El extremo de la escala", "A × B → B:A", "Resolvamos el caso mayor para saber si cabe. Doscientos cincuenta y cinco por cincuenta da doce mil setecientos cincuenta. No cabe en ocho bits, pero sí en dieciséis. Tras multiplicar, el registro superior contiene cuarenta y nueve y el inferior doscientos seis. El inferior representa la fracción que descartamos.", "Ejemplo", "255 × 50 = 12 750\n12 750 = 31CEh\nB = 31h = 49 décimas"],
+    [137.433, "Truncar o redondear", "Suma media unidad antes de dividir", "¿Y si prefieres el valor más cercano? Para el código sesenta y cuatro, doce coma cinco décimas se truncan a doce. Si sumamos ciento veintiocho al producto completo antes de dividir, obtenemos trece. Hay que propagar el acarreo del byte inferior al superior. Esta decisión cambia la presentación de la medida, pero no mejora la resolución física del conversor.", "Ejemplo", "64 × 50 = 3200\n3200 / 256 = 12,5\n⌊(3200 + 128) / 256⌋ = 13"],
+    [158.531, "Simula media escala", "P0 = 80h = 128", "El simulador nos permite inyectar el dato ya convertido. En Byte externo en puerto cero, escribe ocho cero y sal del campo. Es hexadecimal. Avanza dos pasos para liberar el puerto y leerlo. El acumulador contiene ciento veintiocho.", "Práctica"],
+    [173.055, "Separa el producto", "128 × 50 = 1900h", "Avanza otros dos pasos. La multiplicación deja el byte bajo en el acumulador y el alto en el registro B. El producto es seis mil cuatrocientos. En hexadecimal, diecinueve, cero cero. El byte alto equivale a veinticinco en decimal.", "Práctica"],
+    [187.216, "Interpreta la medida", "25 décimas = 2,5 V", "Con un paso más recuperas el resultado en el acumulador. Veinticinco décimas representan dos voltios y medio. Repite con el código máximo. Obtendrás cuarenta y nueve décimas, porque el último código está un escalón por debajo del extremo superior.", "Práctica"],
+    [202.529, "Prepara dos cifras", "25 décimas → 2,5 V", "Queremos mostrar el resultado en dos dígitos. Partimos de veinticinco en el acumulador. Carga diez en el registro B y ejecuta la división. El cociente dos queda en el acumulador y el resto cinco en be. Enciende el punto decimal del primer dígito y ya tienes dos coma cinco voltios.", "Ejemplo", "MOV B,#10\nDIV AB\nA = 02h   ·   B = 05h"],
+    [219.381, "Prueba de cableado", "01h → 02h → 04h → … → 80h", "Si la medida salta de forma extraña, inyecta un único uno y muévelo por el byte. El valor numérico debe duplicarse en cada posición antes de aplicar la escala. Así detectas bits intercambiados. La práctica del navegador reproduce el bus digital; el tiempo de conversión y la referencia analógica deben comprobarse por separado.", "Teoría"],
+    [239.241, "De tensión a temperatura", "Sensor ideal de 10 mV por grado", "Supón un sensor lineal ideal con cero voltios a cero grados y diez milivoltios por grado. El código sesenta y cuatro representa mil doscientos cincuenta milivoltios con nuestra escala. Dividir por diez da ciento veinticinco grados. El producto por cinco mil ya supera los dieciséis bits. Amplía la aritmética o simplifica la fracción antes de programar.", "Ejemplo", "ADC = 40h   →   64\n64 × 5000 / 256 = 1250 mV\n1250 mV / 10 mV por °C = 125 °C"],
+    [260.636, "¿Sirve para medir décimas?", "Resolución frente a cifras mostradas", "Cada escalón mide algo más de diecinueve milivoltios. Si el sensor cambia diez milivoltios por grado, dos códigos vecinos quedan separados por casi dos grados. Mostrar una décima en la pantalla no permite distinguirla físicamente. Para mejorar este diseño habría que adaptar el rango de entrada o utilizar más bits efectivos.", "Ejemplo", "19,53125 mV por código\nSensibilidad de 10 mV por °C\n1,953125 °C por código"],
+    [280.516, "Un fallo que bloquea la medida", "Tiempo límite de conversión", "Piensa qué pasaría si el conversor perdiera su reloj. La bandera de fin nunca llegaría y una espera infinita paralizaría todo el equipo. Inicia un temporizador junto con la conversión. Si vence antes de recibir la señal, libera el bus y marca la muestra como inválida. El límite se elige a partir del tiempo máximo del dispositivo real.", "Teoría"],
+    [300.609, "Resumen de conversión", "Escala · protocolo · presentación", "Recuerda la escalera, el diálogo de control y la posición del punto decimal. Primero calcula el tamaño de un paso. Espera un dato válido y conserva los dos bytes del producto. Decide si deseas redondear o truncar. Prueba siempre cero, media escala y el último código, porque revelan fallos diferentes.", "Resumen"]
   ],
   [
-    [
-      0,
-      "De la tecla al dígito",
-      "Fila 0 × Columna 0",
-      "Una matriz de cuatro filas y cuatro columnas permite leer dieciséis teclas con ocho pines. Vamos a detectar la tecla uno. Para saber qué fila tocamos, solo activamos una a la vez y observamos las columnas."
-    ],
-    [
-      12.711,
-      "Una fila a cero",
-      "P1 = 1111 1110",
-      "Conecta las filas a los cuatro bits inferiores del puerto uno y las columnas a los superiores. Escribe unos en las columnas para poder leerlas. Si la fila cero está a nivel bajo, la primera tecla lleva la columna del bit cuatro a cero."
-    ],
-    [
-      26.787,
-      "Dibuja el uno",
-      "a…g → bits 0…6",
-      "En un visualizador de ánodo común encendemos segmentos con ceros. Conecta el común al positivo y cada segmento a su salida mediante su propia resistencia. El uno necesita los segmentos be y ce. El punto decimal debe quedar apagado."
-    ],
-    [
-      41.268,
-      "Activa la primera fila",
-      "P1.0 = 0",
-      "Abre el ejemplo y pulsa Paso dos veces. El primer envío apaga el visualizador y el segundo activa la fila. El simulador no cablea la matriz automáticamente. Vamos a reproducir el efecto eléctrico de una tecla cerrada."
-    ],
-    [
-      54.875,
-      "Simula la columna",
-      "P1.4 = 0",
-      "En Puertos, pulsa el interruptor del bit cuatro del puerto uno. Cuando la columna está alta, el salto condicional repite la consulta. Con el interruptor cerrado, pulsa Paso y comprueba que ahora conseguimos salir de la espera."
-    ],
-    [
-      68.567,
-      "Muestra el resultado",
-      "P2 = F9h → 1",
-      "Pulsa Paso para enviar el patrón al puerto dos. Mira el uno en el visualizador. Para completar el teclado tendrías que recorrer las otras filas, confirmar la pulsación tras el rebote y esperar a que se suelte antes de contar otra."
-    ]
+    [0, "De la tecla al dígito", "Fila 0 × Columna 0", "Una matriz de cuatro filas y cuatro columnas permite leer dieciséis teclas con ocho pines. Vamos a detectar la tecla uno. Para saber qué fila tocamos, solo activamos una a la vez y observamos las columnas.", "Teoría"],
+    [12.711, "Busca una intersección", "4 filas × 4 columnas = 16 teclas", "Imagina que buscas un asiento en el cine. La fila no identifica por sí sola una butaca. Necesitas también el número de columna. El teclado utiliza el mismo principio. Cada pulsador une dos pistas que normalmente están separadas. Al decidir qué fila activamos, la columna que cambia termina de identificar la posición.", "Teoría"],
+    [32.337, "Una fila a cero", "P1 = 1111 1110", "Conecta las filas a los cuatro bits inferiores del puerto uno y las columnas a los superiores. Escribe unos en las columnas para poder leerlas. Si la fila cero está a nivel bajo, la primera tecla lleva la columna del bit cuatro a cero.", "Teoría"],
+    [46.413, "Sigue una pulsación", "Fila 0, columna 0", "Si nadie pulsa, las cuatro entradas de columna permanecen altas. Al presionar la tecla uno, el bit cuatro baja junto con el bit cero que ya habíamos activado. La lectura completa pasa de efe e a e e hexadecimal. Para conservar solo las columnas aplicamos una máscara con los cuatro bits superiores a uno.", "Ejemplo", "1111 1110₂ = FEh\n1110 1110₂ = EEh\nEEh AND F0h = E0h"],
+    [65.014, "Explora las demás filas", "FEh → FDh → FBh → F7h", "Suelta la tecla y desplaza el cero a la fila siguiente. Escribe cada patrón, deja estabilizar los niveles y lee las columnas. Si todas siguen altas, avanza. Cuando encuentres una baja, guarda también el índice de la fila. Para esta práctica suponemos una sola tecla a la vez. Varias pulsaciones pueden crear caminos eléctricos ambiguos.", "Teoría"],
+    [85.344, "Convierte posición en símbolo", "Índices a partir de cero", "Probemos con la tercera fila y la segunda columna. Como contamos desde cero, sus índices son dos y uno. Cada fila completa añade cuatro lugares. Saltamos ocho y avanzamos uno más. Llegamos al índice nueve de la tabla. El símbolo impreso allí depende de cómo se haya diseñado el teclado. No tiene por qué ser el número nueve.", "Ejemplo", "fila = 2   ·   columna = 1\níndice = 4 × 2 + 1 = 9\ntabla[9] → símbolo de la tecla"],
+    [105.524, "Una pulsación, un evento", "Detectar → confirmar → esperar liberación", "Un contacto mecánico puede cerrar y abrir varias veces en unos milisegundos. El programa rápido ve muchas pulsaciones. Guarda una candidata y vuelve a leerla tras un intervalo de prueba, por ejemplo diez milisegundos. Si coincide, registra el evento una sola vez. Espera a que se suelte de forma estable antes de admitir otro.", "Teoría"],
+    [125.341, "Dibuja el uno", "a…g → bits 0…6", "En un visualizador de ánodo común encendemos segmentos con ceros. Conecta el común al positivo y cada segmento a su salida mediante su propia resistencia. El uno necesita los segmentos be y ce. El punto decimal debe quedar apagado.", "Teoría"],
+    [139.822, "Construye el patrón a mano", "FFh − 02h − 04h = F9h", "Partimos de ocho unos, con todo apagado. Para iluminar el segmento be hay que borrar el bit uno, de peso dos. Para el segmento ce borramos el bit dos, de peso cuatro. Al restar seis de doscientos cincuenta y cinco quedan doscientos cuarenta y nueve. Ese es el patrón que vamos a enviar.", "Teoría"],
+    [156.824, "Cambia la polaridad", "Ánodo F9h   ↔   cátodo 06h", "Si sustituyes el visualizador por uno de cátodo común con la misma asignación de cables, ahora los segmentos se encienden en alto. Invierte los ocho bits. Obtienes seis hexadecimal. Si se enciende todo salvo lo esperado, revisa primero la polaridad. Si aparecen trazos intercambiados, revisa el orden del cableado.", "Teoría"],
+    [175.937, "Activa la primera fila", "P1.0 = 0", "Abre el ejemplo y pulsa Paso dos veces. El primer envío apaga el visualizador y el segundo activa la fila. El simulador no cablea la matriz automáticamente. Vamos a reproducir el efecto eléctrico de una tecla cerrada.", "Práctica"],
+    [189.544, "Simula la columna", "P1.4 = 0", "En Puertos, pulsa el interruptor del bit cuatro del puerto uno. Cuando la columna está alta, el salto condicional repite la consulta. Con el interruptor cerrado, pulsa Paso y comprueba que ahora conseguimos salir de la espera.", "Práctica"],
+    [203.236, "Muestra el resultado", "P2 = F9h → 1", "Pulsa Paso para enviar el patrón al puerto dos. Mira el uno en el visualizador. Para completar el teclado tendrías que recorrer las otras filas, confirmar la pulsación tras el rebote y esperar a que se suelte antes de contar otra.", "Práctica"],
+    [217.269, "Multiplexa dos dígitos", "Un bus común y dos habilitaciones", "Para mostrar veinticinco con líneas compartidas, apaga ambos dígitos antes de cambiar el patrón. Carga el dos y habilita solo las decenas durante dos milisegundos. Repite con el cinco en las unidades. Cada cuatro milisegundos vuelve el mismo dígito. Son doscientas cincuenta actualizaciones por segundo. El apagado intermedio evita que aparezcan segmentos fantasma.", "Ejemplo", "Apagar ambos dígitos\nActualizar segmentos → habilitar uno\n2 × 2 ms = 4 ms   →   250 Hz"],
+    [239.284, "Segundo ejemplo resuelto", "Dibuja el cero", "Pausa e intenta deducir el patrón del cero. Necesitamos todo el contorno encendido y la barra del centro apagada. Dejamos a uno los bits del centro y del punto decimal. Los seis inferiores van a cero. Aparece ce cero hexadecimal. Sustituye en el programa el patrón del uno por este valor y vuelve a pulsar la tecla simulada.", "Ejemplo", "Segmentos de 0 = a b c d e f\ng = 1   ·   punto = 1\n1100 0000₂ = C0h"],
+    [258.823, "Añade el punto decimal", "Punto activo en bajo", "El punto decimal comparte el mismo byte. Para encenderlo conserva los siete bits inferiores y fuerza el superior a cero. La máscara siete efe hace exactamente eso. Para el uno con punto obtenemos siete nueve hexadecimal. Esta técnica ahorra duplicar la tabla de símbolos para las versiones con punto y sin punto.", "Ejemplo", "F9h = 1111 1001₂\nMáscara = 0111 1111₂\nF9h AND 7Fh = 79h"],
+    [277.529, "Depura por mitades", "Primero el display, luego el teclado", "Si el sistema no responde, desconecta el problema lógico en dos partes. Escribe directamente un patrón fijo en el puerto dos. Si aparece el dígito correcto, el fallo probablemente está antes de la visualización. Observa entonces el puerto uno con una sola fila seleccionada y comprueba que el bit de columna baja al cerrar el contacto.", "Teoría"],
+    [297.751, "Resumen de teclado y display", "Explorar · validar · traducir · mostrar", "Sigue la cadena completa. La tecla une fila y columna. El programa confirma el contacto y busca un símbolo. Una segunda tabla traduce ese símbolo al patrón del visualizador. Para depurar, inspecciona primero el byte del puerto de entrada y luego el de salida. Así sabrás en qué mitad se perdió la información.", "Resumen"]
   ],
   [
-    [
-      0,
-      "¿Cuánto gira un paso?",
-      "360° / 3,6° = 100",
-      "El motor avanza porque cambiamos la dirección del campo magnético que produce el estator. Si cada paso equivale a tres coma seis grados, una vuelta requiere cien cambios de posición. La tabla de excitación tiene solo cuatro patrones y se repite."
-    ],
-    [
-      14.929,
-      "Separa lógica y potencia",
-      "P1 → ULN2003 → Motor",
-      "Para un motor unipolar usamos una etapa de potencia. Conecta cuatro bits del puerto uno a cuatro entradas del controlador y las salidas a las bobinas. El común del motor y el terminal de los diodos de protección van al positivo del motor. Une las masas."
-    ],
-    [
-      30.243,
-      "Dos fases activas",
-      "0011 → 0110 → 1100 → 1001",
-      "En paso completo con dos fases activas, cada patrón comparte una bobina con el siguiente. Una fase se desconecta y otra se incorpora. Si inviertes el orden de la tabla, inviertes el giro. El orden físico de los cables también importa."
-    ],
-    [
-      44.681,
-      "Lee el primer patrón",
-      "P1 = 03h",
-      "En la práctica hemos quitado las demoras para inspeccionar la secuencia a mano. Pulsa Paso y mira los cuatro bits de la derecha del puerto uno. Los dos primeros están altos. Aquí observamos las señales que entrarían al controlador."
-    ],
-    [
-      58.288,
-      "Sigue el campo",
-      "P1 = 06h → 0Ch",
-      "Avanza una vez. El bit uno sigue activo y el dos sustituye al cero. Avanza otra vez. Ahora quedan activos el dos y el tres. Si el motor vibra en vez de girar, comprueba la correspondencia de las fases y la cadencia."
-    ],
-    [
-      71.276,
-      "Cierra el ciclo",
-      "100 × 10 ms = 1 s",
-      "El cuarto paso completa la tabla. El salto permite repetirla. Para una vuelta por segundo, deja diez milisegundos entre pasos. Prueba el ejemplo de motor de la conferencia ocho en el selector del simulador. Ese programa sí incluye la tabla y la demora."
-    ]
+    [0, "¿Cuánto gira un paso?", "360° / 3,6° = 100", "El motor avanza porque cambiamos la dirección del campo magnético que produce el estator. Si cada paso equivale a tres coma seis grados, una vuelta requiere cien cambios de posición. La tabla de excitación tiene solo cuatro patrones y se repite.", "Teoría"],
+    [14.929, "El rotor sigue al campo", "Estator fijo  ·  rotor móvil", "Imagina una aguja magnética rodeada por electroimanes. Al cambiar las corrientes, cambia la orientación que atrae a la aguja. El rotor intenta seguir esa nueva posición de equilibrio. La animación representa la secuencia eléctrica ampliada. En un motor real el número de dientes y la construcción determinan cuánto gira el eje por cada cambio.", "Teoría"],
+    [35.514, "Separa lógica y potencia", "P1 → ULN2003 → Motor", "Para un motor unipolar usamos una etapa de potencia. Conecta cuatro bits del puerto uno a cuatro entradas del controlador y las salidas a las bobinas. El común del motor y el terminal de los diodos de protección van al positivo del motor. Une las masas.", "Teoría"],
+    [50.828, "La corriente al desconectar", "Motor unipolar con ULN2003", "Una bobina almacena energía en un campo magnético. Cortar la corriente de golpe puede producir un pico de tensión. Los diodos del controlador ofrecen un camino para descargar esa energía al conectar su terminal común al positivo del motor. Los transistores cierran cada circuito hacia masa. Verifica la corriente y la disipación admisibles para el conjunto de canales.", "Ejemplo", "P1.0…P1.3 → IN1…IN4\nOUT1…OUT4 → bobinas A…D\nCOM → +Vmotor   ·   GND común"],
+    [72.438, "Dos fases activas", "0011 → 0110 → 1100 → 1001", "En paso completo con dos fases activas, cada patrón comparte una bobina con el siguiente. Una fase se desconecta y otra se incorpora. Si inviertes el orden de la tabla, inviertes el giro. El orden físico de los cables también importa.", "Teoría"],
+    [86.876, "Dos devanados a la vez", "A+B → B+C → C+D → D+A", "Dibuja las bobinas en círculo y numéralas en su orden eléctrico. El primer patrón selecciona las dos primeras. El segundo conserva la segunda y activa la tercera. Cada transición mueve el campo un lugar en la secuencia. Si permutas dos conexiones, el campo puede avanzar y retroceder en lugar de girar uniformemente.", "Teoría"],
+    [106.352, "Compara tres estrategias", "Excitación por fases", "En una fase activamos una sola bobina por estado. Con dos fases circula corriente por dos devanados simultáneamente. Para medio paso intercalamos estados de una y dos fases, con lo que duplicamos las posiciones de la secuencia. En el modelo ideal pasamos de tres coma seis grados a uno coma ocho. El par puede variar entre estados.", "Ejemplo", "Una fase   ·   01 02 04 08\nDos fases   ·   03 06 0C 09\nMedio paso   ·   01 03 02 06 04 0C 08 09"],
+    [126.383, "Diseña un cuarto de vuelta", "90° en 0,25 s", "Resolvamos un movimiento. Suponiendo una posición inicial conocida, divide noventa grados entre tres coma seis. Necesitas veinticinco pasos. Si asignas diez milisegundos por paso, el recorrido tarda un cuarto de segundo. Si mantienes esa cadencia durante un minuto, completarías sesenta vueltas, siempre que el rotor siga las órdenes.", "Ejemplo", "90° / 3,6° = 25 pasos\n25 × 10 ms = 250 ms\n60 / (100 × 0,01 s) = 60 rpm"],
+    [146.926, "Recorre la tabla en memoria", "índice = (índice + 1) AND 03h", "En vez de escribir cuatro instrucciones distintas, guarda los patrones en la memoria de programa. Usa el puntero de datos como base. Después de cada lectura incrementa el índice y conserva solo sus dos bits inferiores. Así, cuatro vuelve a cero. Este truco funciona porque la longitud es una potencia de dos. Para seis entradas necesitas otro criterio.", "Arquitectura"],
+    [167.426, "Lee el primer patrón", "P1 = 03h", "En la práctica hemos quitado las demoras para inspeccionar la secuencia a mano. Pulsa Paso y mira los cuatro bits de la derecha del puerto uno. Los dos primeros están altos. Aquí observamos las señales que entrarían al controlador.", "Práctica"],
+    [181.033, "Sigue el campo", "P1 = 06h → 0Ch", "Avanza una vez. El bit uno sigue activo y el dos sustituye al cero. Avanza otra vez. Ahora quedan activos el dos y el tres. Si el motor vibra en vez de girar, comprueba la correspondencia de las fases y la cadencia.", "Práctica"],
+    [194.021, "Cierra el ciclo", "100 × 10 ms = 1 s", "El cuarto paso completa la tabla. El salto permite repetirla. Para una vuelta por segundo, deja diez milisegundos entre pasos. Prueba el ejemplo de motor de la conferencia ocho en el selector del simulador. Ese programa sí incluye la tabla y la demora.", "Práctica"],
+    [209.633, "Arranca sin perder pasos", "Intervalos de 30, 25, 20, 15 y 10 ms", "Si pasas directamente del reposo a una cadencia exigente, la inercia puede impedir que el rotor alcance la primera posición. Prueba una rampa, empezando con intervalos largos y reduciéndolos progresivamente. Los valores de pantalla son ilustrativos. El límite depende de la carga. Una salida perfectamente ordenada no garantiza que el eje se haya movido.", "Teoría"],
+    [231.072, "Evita un salto al regresar", "Conserva la fase actual", "Veinticinco avances desde el índice cero terminan en el índice uno. Para regresar, el siguiente patrón debe ser el del índice cero y después el del tres. Reiniciar siempre la tabla al cambiar de sentido puede repetir una posición o saltarse otra. Guarda el índice entre movimientos y cambia solamente el sentido de avance.", "Ejemplo", "25 pasos = 6 tablas + 1 estado\níndice final = (0 + 25) mod 4 = 1\nRegreso → 25 avances inversos"],
+    [250.399, "Calcula la demora desde las rpm", "Motor de 1,8 grados por paso", "Cambiamos ahora de motor. Si cada paso es de uno coma ocho grados, necesitamos doscientos pasos por vuelta. Treinta revoluciones por minuto equivalen a media vuelta por segundo. Multiplica por doscientos. Hay que emitir cien pasos cada segundo, es decir, uno cada diez milisegundos. La misma demora da una velocidad angular distinta con otro motor.", "Ejemplo", "200 pasos/vuelta  ·  30 rpm\n200 × 30 / 60 = 100 pasos/s\n1 / 100 = 10 ms"],
+    [271.708, "Par de mantenimiento", "Mantener el patrón o desactivar", "Al terminar el movimiento tenemos dos opciones. Mantener las fases excitadas conserva par para resistir una carga, pero sigue consumiendo energía y produce calor. Desactivar las salidas reduce ese consumo, aunque el eje podría desplazarse. Decide qué hacer según la carga y el controlador. El último salto del programa no desconecta por sí mismo las bobinas.", "Teoría"],
+    [293.039, "Resumen del movimiento", "Ángulo · fase · tiempo · carga", "Convierte el ángulo a pasos, determina el orden de las bobinas y fija el intervalo. Separa la etapa de potencia del programa de control. El simulador demuestra qué patrones emitimos. Para verificar el desplazamiento físico hace falta observar el eje, o medirlo con un sensor si el sistema necesita confirmación.", "Resumen"]
   ],
   [
-    [
-      0,
-      "¿Quién atiende el botón?",
-      "INT0 → 0003h",
-      "Consultar un botón continuamente consume tiempo aunque nadie lo toque. Con una interrupción, la unidad central puede ejecutar su programa y atender el evento al recibir una solicitud. Vamos a cambiar un indicador por cada flanco de bajada."
-    ],
-    [
-      14.737,
-      "Tres permisos distintos",
-      "IT0 = 1 · EX0 = 1 · EA = 1",
-      "Conecta el pulsador entre el bit dos del puerto tres y masa, con la entrada en alto al soltarlo. Selecciona detección por flanco. Habilita la fuente externa cero y el permiso global. Los bits de prioridad deciden qué servicio puede interrumpir a otro."
-    ],
-    [
-      29.56,
-      "Vuelve al lugar correcto",
-      "PC → Pila → RETI",
-      "El procesador guarda la dirección de retorno en la pila y salta al vector. Si tu rutina modifica registros que el programa necesita, debes preservarlos. Al final usa el retorno de interrupción. También informa al hardware de que terminó el servicio."
-    ],
-    [
-      44.361,
-      "Prepara el flanco",
-      "IE = 81h",
-      "En la práctica, pulsa Paso tres veces. El salto inicial evita ejecutar el vector por accidente. Después seleccionamos flanco y habilitamos la fuente junto al permiso global. El programa principal queda esperando en un salto sobre sí mismo."
-    ],
-    [
-      59.099,
-      "Pulsa el interruptor",
-      "P3.2 ↓ → INT0",
-      "En la fila del puerto tres cierra el interruptor dos. Avanza con Paso hasta ver el contador en la dirección tres. Comprueba el puntero de pila. Ha crecido dos posiciones para guardar la dirección de retorno."
-    ],
-    [
-      71.425,
-      "Regresa al bucle",
-      "P1.0 cambia una vez",
-      "Ejecuta la inversión del bit y el retorno. El puntero recupera su valor inicial. Mantener pulsado el botón no genera otro flanco. Abre y vuelve a cerrar para repetir. Un botón físico puede rebotar y requerir filtrado."
-    ]
+    [0, "¿Quién atiende el botón?", "INT0 → 0003h", "Consultar un botón continuamente consume tiempo aunque nadie lo toque. Con una interrupción, la unidad central puede ejecutar su programa y atender el evento al recibir una solicitud. Vamos a cambiar un indicador por cada flanco de bajada.", "Teoría"],
+    [14.737, "Consulta frente a interrupción", "¿Qué pasa entre dos lecturas?", "Imagina que revisas la puerta cada cierto tiempo. Un visitante que llega y se marcha entre dos revisiones puede pasar inadvertido. El timbre permite avisar cuando ocurre la visita. Al consultar un pin cada diez milisegundos, un pulso de dos puede pasar entre muestras. Una entrada de interrupción puede registrar el flanco si se cumplen sus tiempos de muestreo.", "Teoría"],
+    [36.048, "Tres permisos distintos", "IT0 = 1 · EX0 = 1 · EA = 1", "Conecta el pulsador entre el bit dos del puerto tres y masa, con la entrada en alto al soltarlo. Selecciona detección por flanco. Habilita la fuente externa cero y el permiso global. Los bits de prioridad deciden qué servicio puede interrumpir a otro.", "Teoría"],
+    [50.871, "¿Cambio o condición sostenida?", "Flanco frente a nivel", "En modo flanco nos interesa el instante en que el pin baja. Mantenerlo abajo no crea otra transición. En modo nivel la solicitud persiste mientras el pin permanezca a cero. Si sales del servicio y el dispositivo sigue activo puedes volver a entrar. Decide qué modo usar según cómo avise el periférico y cómo se reconozca el evento.", "Ejemplo", "IT0 = 1   ·   transición 1 → 0\nIT0 = 0   ·   nivel bajo\nP3.2 en reposo = 1"],
+    [71.158, "Construye la máscara", "IE = 1000 0001₂", "Escribir ochenta y uno hexadecimal en el registro de permisos habilita el control global y la fuente externa cero. Los demás bits se escriben a cero. Esto es adecuado durante la inicialización de nuestro ejemplo. En un sistema que ya atiende un temporizador, esa misma instrucción podría deshabilitarlo. Cambia solo los bits necesarios.", "Ejemplo", "IE.7 = EA  →  80h\nIE.0 = EX0  →  01h\n80h OR 01h = 81h"],
+    [91.167, "La tabla de vectores", "Reset 0000h   ·   INT0 0003h", "Al reiniciar empezamos en cero. Colocamos allí un salto largo de tres bytes a la inicialización. La primera interrupción externa comienza justo después, en la dirección tres. Como los vectores tienen poco espacio entre sí, una rutina larga suele comenzar con otro salto a una zona libre donde sí quepa todo el código.", "Arquitectura"],
+    [110.174, "Vuelve al lugar correcto", "PC → Pila → RETI", "El procesador guarda la dirección de retorno en la pila y salta al vector. Si tu rutina modifica registros que el programa necesita, debes preservarlos. Al final usa el retorno de interrupción. También informa al hardware de que terminó el servicio.", "Teoría"],
+    [124.975, "Protege el contexto", "¿Qué cambia además de los registros?", "Supón que el programa principal acaba de calcular un acarreo para usarlo en la suma siguiente. Si la interrupción compara dos números y modifica ese acarreo, el cálculo quedará mal de forma intermitente. Guarda la palabra de estado antes de alterar las banderas. Salva también los registros que vayas a modificar y restáuralos en orden inverso.", "Ejemplo", "PUSH ACC  →  PUSH PSW\nServicio breve\nPOP PSW  →  POP ACC  →  RETI"],
+    [145.262, "Dos niveles de prioridad", "IP  ·  alta y baja", "En el modelo clásico una interrupción de prioridad alta puede interrumpir un servicio de prioridad baja. Otra del mismo nivel debe esperar. Si dos peticiones del mismo nivel están listas a la vez, el orden interno de consulta decide cuál se atiende primero. No confundas ese desempate con la capacidad de interrumpir una rutina en curso.", "Teoría"],
+    [165.357, "Resuelve un anidamiento", "Dos retornos pendientes", "El temporizador está siendo atendido y llega una solicitud externa de prioridad alta. Primero se conserva la dirección donde debe continuar el servicio del temporizador. Al terminar la rutina externa, regresamos al temporizador. Solo su propio retorno nos devuelve al programa principal. Tenemos dos direcciones en la pila, cuatro bytes antes de guardar registros adicionales.", "Ejemplo", "Principal  →  Timer 0\nTimer 0  →  INT0 de prioridad alta\nRETI  →  Timer 0  →  principal"],
+    [187.756, "Prepara el flanco", "IE = 81h", "En la práctica, pulsa Paso tres veces. El salto inicial evita ejecutar el vector por accidente. Después seleccionamos flanco y habilitamos la fuente junto al permiso global. El programa principal queda esperando en un salto sobre sí mismo.", "Práctica"],
+    [202.494, "Pulsa el interruptor", "P3.2 ↓ → INT0", "En la fila del puerto tres cierra el interruptor dos. Avanza con Paso hasta ver el contador en la dirección tres. Comprueba el puntero de pila. Ha crecido dos posiciones para guardar la dirección de retorno.", "Práctica"],
+    [214.82, "Regresa al bucle", "P1.0 cambia una vez", "Ejecuta la inversión del bit y el retorno. El puntero recupera su valor inicial. Mantener pulsado el botón no genera otro flanco. Abre y vuelve a cerrar para repetir. Un botón físico puede rebotar y requerir filtrado.", "Práctica"],
+    [228.384, "Distingue rebote y repetición", "Un contacto genera varios flancos", "Si una sola pulsación cambia el indicador dos veces, puede parecer que no ocurrió nada. Inspecciona la entrada. Con un botón real hay rebotes. Registra una marca de evento y valida después la entrada mediante un temporizador. Evita una espera larga dentro del servicio, porque retrasaría otras peticiones del mismo nivel.", "Teoría"],
+    [247.433, "Pasa el trabajo al programa", "Una bandera en RAM direccionable por bits", "En una segunda versión, la interrupción solo marca el primer bit de la zona de banderas y retorna. El programa principal puede probar ese bit, borrarlo y saltar a la tarea con una única instrucción. Inicialízalo antes de habilitar la fuente. Así el trabajo lento se hace fuera del servicio y el programa puede seguir respondiendo.", "Ejemplo", "Entrada INT0   →   SETB 00h\nPrincipal   →   JBC 00h,tarea\nAtención   →   volver al bucle"],
+    [267.014, "¿Marca o contador?", "Tres avisos antes de la lectura", "Si se producen tres eventos antes de que el programa consulte el bit, la marca seguirá valiendo uno. Hemos conservado que ocurrió algo, pero perdido cuántas veces. Para contar pulsos, incrementa un contador en el servicio o utiliza un contador físico. Antes de elegir, distingue entre necesidad de respuesta y necesidad de recuento exacto.", "Teoría"],
+    [287.257, "Resumen de interrupciones", "Fuente · permiso · vector · retorno", "Cuando una interrupción no se ejecuta, revisa el nivel eléctrico, el modo de detección, los permisos y la dirección del vector, en ese orden. Si entra pero rompe otro cálculo, inspecciona el contexto. Si vuelve sin parar, comprueba quién debe retirar la solicitud y que hayas usado el retorno correcto.", "Resumen"]
   ],
   [
-    [
-      0,
-      "Mide sin bloquear",
-      "12 MHz / 12 = 1 MHz",
-      "En el ochenta cincuenta y uno clásico, doce pulsos de reloj forman un ciclo de máquina. Con un cristal de doce megahercios, el temporizador avanza una vez por microsegundo. Como contador, en cambio, registra transiciones externas."
-    ],
-    [
-      14.311,
-      "Elige el modo",
-      "Modo 1 · 16 bits",
-      "El modo cero usa trece bits. El uno utiliza dieciséis. El dos recarga automáticamente un byte. El tres permite dividir el temporizador cero. Vamos a usar el modo uno para observar qué pasa al alcanzar el límite de dieciséis bits."
-    ],
-    [
-      28.621,
-      "Cuenta lo que falta",
-      "65 536 − 4 = FFFCh",
-      "Para esperar cuatro incrementos cargamos cuatro unidades menos que el módulo. El siguiente valor tras el máximo vuelve a cero y activa la bandera de desbordamiento. Para un milisegundo restaríamos mil en vez de cuatro."
-    ],
-    [
-      41.375,
-      "Configura sin arrancar",
-      "TMOD = 01h",
-      "Pulsa Paso tres veces. Hemos elegido temporizador cero en modo uno y cargado sus dos mitades. Busca los registros del temporizador. El bit de marcha todavía está a cero, así que puedes detenerte sin alterar la cuenta."
-    ],
-    [
-      54.917,
-      "Observa el avance",
-      "TR0 = 1",
-      "Pulsa Paso para arrancar. Avanza por las instrucciones vacías. Mira cómo cambia la mitad baja del contador. Cuenta ciclos de máquina, porque distintas instrucciones pueden consumir tiempos distintos. La velocidad de tus clics no interviene."
-    ],
-    [
-      69.591,
-      "Detecta el retorno a cero",
-      "TF0 = 1",
-      "Al llegar al desbordamiento, comprueba la bandera. Para repetir por consulta, detenemos el contador, borramos la bandera y recargamos. Para un reloj preciso considera también los ciclos de esa rutina o usa recarga automática y cuenta varios desbordamientos."
-    ]
+    [0, "Mide sin bloquear", "12 MHz / 12 = 1 MHz", "En el 8051 clásico, doce pulsos de reloj forman un ciclo de máquina. Con un cristal de doce megahercios, el temporizador avanza una vez por microsegundo. Como contador, en cambio, registra transiciones externas.", "Teoría"],
+    [14.311, "Un contador que da la vuelta", "Cuenta inicial + incrementos = módulo", "Imagina el cuentakilómetros de una bicicleta que vuelve a cero después de novecientos noventa y nueve. Si lo colocas en novecientos noventa, faltan diez avances para dar la vuelta. Un temporizador hace lo mismo en binario. El valor inicial determina cuánto falta, y la frecuencia de los incrementos convierte esa distancia en tiempo.", "Teoría"],
+    [33.83, "Elige el modo", "Modo 1 · 16 bits", "El modo cero usa trece bits. El uno utiliza dieciséis. El dos recarga automáticamente un byte. El tres permite dividir el temporizador cero. Vamos a usar el modo uno para observar qué pasa al alcanzar el límite de dieciséis bits.", "Teoría"],
+    [48.14, "Lee TMOD por mitades", "T1 arriba  ·  T0 abajo", "El registro de modo reparte cuatro bits para cada temporizador. En la mitad inferior elegimos reloj interno, sin condición externa de puerta, y modo uno. El resultado es uno hexadecimal si el temporizador uno no se usa. Para conservar su configuración lee el valor previo, borra solo la mitad inferior y combina la nueva selección.", "Ejemplo", "GATE = 0   ·   C/T = 0\nM1 M0 = 01\nTMOD = 0000 0001₂"],
+    [68.064, "Cuenta lo que falta", "65 536 − 4 = FFFCh", "Para esperar cuatro incrementos cargamos cuatro unidades menos que el módulo. El siguiente valor tras el máximo vuelve a cero y activa la bandera de desbordamiento. Para un milisegundo restaríamos mil en vez de cuatro.", "Teoría"],
+    [80.818, "Ejemplo resuelto de 1 ms", "TH0 = FCh   ·   TL0 = 18h", "Pasemos a una medida útil. Un milisegundo contiene mil microsegundos. A un microsegundo por incremento necesitamos mil cuentas. Restamos mil a sesenta y cinco mil quinientos treinta y seis y obtenemos sesenta y cuatro mil quinientos treinta y seis. En hexadecimal es FC18h. Separa los dos primeros dígitos para el registro alto y los otros dos para el bajo.", "Ejemplo", "1 ms / 1 µs = 1000\n65 536 − 1000 = 64 536\n64 536 = FC18h"],
+    [102.876, "Cuando el intervalo no cabe", "Máximo en modo 1 = 65,536 ms", "¿Y si necesitamos cien milisegundos? La precarga resultaría negativa. El problema es que el intervalo supera la capacidad del contador. Divide en dos tramos de cincuenta mil cuentas. Para cada tramo, la resta da quince mil quinientos treinta y seis. Tras dos desbordamientos tendremos cien milisegundos de cuenta, sin incluir lo que tarde nuestro programa en recargar.", "Ejemplo", "100 ms = 100 000 cuentas\n50 000 cuentas → 3CB0h\n2 desbordamientos × 50 ms"],
+    [124.08, "Recarga automática", "Modo 2   ·   TH0 = TL0 = 06h", "En el modo dos, el registro bajo cuenta y el alto guarda la recarga. Para doscientos cincuenta incrementos restamos doscientos cincuenta de doscientos cincuenta y seis. Escribimos seis en ambos registros, también en el bajo para que el primer periodo sea idéntico a los siguientes. Al desbordarse, el hardware repone el valor sin detener la cuenta.", "Ejemplo", "TL0 avanza: 06h → … → FFh\nDesbordamiento: TF0 = 1\nRecarga automática: TL0 ← TH0 = 06h"],
+    [143.876, "Construye una base de tiempo", "Cuatro mil eventos por segundo", "Cuenta cuatro eventos para formar un milisegundo. Después cuenta cien milisegundos y repite ese grupo diez veces. Así puedes construir un segundo con contadores de un byte. El coste es atender cuatro mil eventos por segundo. Si un servicio tarda más que el intervalo, una sola bandera no conserva cuántos desbordamientos ocurrieron.", "Ejemplo", "250 µs × 4 = 1 ms\n1 ms × 100 = 100 ms\n100 ms × 10 = 1 s"],
+    [163.523, "Configura sin arrancar", "TMOD = 01h", "Pulsa Paso tres veces. Hemos elegido temporizador cero en modo uno y cargado sus dos mitades. Busca los registros del temporizador. El bit de marcha todavía está a cero, así que puedes detenerte sin alterar la cuenta.", "Práctica"],
+    [177.065, "Observa el avance", "TR0 = 1", "Pulsa Paso para arrancar. Avanza por las instrucciones vacías. Mira cómo cambia la mitad baja del contador. Cuenta ciclos de máquina, porque distintas instrucciones pueden consumir tiempos distintos. La velocidad de tus clics no interviene.", "Práctica"],
+    [191.739, "Detecta el retorno a cero", "TF0 = 1", "Al llegar al desbordamiento, comprueba la bandera. Para repetir por consulta, detenemos el contador, borramos la bandera y recargamos. Para un reloj preciso considera también los ciclos de esa rutina o usa recarga automática y cuenta varios desbordamientos.", "Práctica"],
+    [207.564, "Una onda de 1 kHz", "Periodo = 1 ms  ·  cambio cada 500 µs", "Para generar una onda cuadrada de un kilohercio necesitamos un milisegundo por ciclo completo. Hay dos cambios por ciclo. Por tanto, invierte el pin cada medio milisegundo. Utiliza dos desbordamientos de doscientos cincuenta microsegundos por inversión. Si inviertes una sola vez por milisegundo, medirás quinientos hercios. Este factor de dos es un error muy común.", "Teoría"],
+    [229.258, "De temporizador a contador", "Cuenta una señal externa", "Selecciona la función de contador para registrar flancos descendentes en la entrada externa. Utiliza otra base de tiempo para delimitar la ventana de medida. Si contamos treinta y siete pulsos en una décima de segundo estimamos trescientos setenta hercios. Alargar la ventana mejora la resolución, pero tardamos más en actualizar la lectura.", "Ejemplo", "Entrada externa → T0 en P3.4\nVentana = 100 ms\n37 pulsos / 0,1 s = 370 Hz"],
+    [249.609, "Cambia el cristal", "Cuando el tiempo no es entero", "El cristal que facilita el puerto serie cambia también la temporización del resto del sistema. Con 11,0592 megahercios, un milisegundo necesita novecientas veintiuna coma seis cuentas. No puedes cargar una fracción. Para reducir el error medio puedes alternar intervalos de novecientas veintiuna y novecientas veintidós cuentas.", "Ejemplo", "12 MHz / 12 = 1 MHz\n11,0592 MHz / 12 = 921 600 Hz\n1 ms → 921,6 cuentas"],
+    [270.62, "Compensa el redondeo", "Cinco periodos consecutivos", "Comprueba la proporción. Tres intervalos largos y dos cortos suman cuatro mil seiscientas ocho cuentas. A esa frecuencia corresponden a cinco milisegundos exactos en el modelo ideal. Cada intervalo individual sigue siendo ligeramente distinto. Este método corrige el promedio, no la variación instantánea ni los retardos de una recarga por software.", "Ejemplo", "3 × 922 + 2 × 921 = 4608\n4608 / 921 600 Hz = 5 ms\nMedia = 1 ms por intervalo"],
+    [291.609, "Resumen de temporización", "Reloj · módulo · precarga · error", "Empieza siempre por escribir cuánto dura una cuenta. Divide el tiempo solicitado por esa unidad, comprueba si cabe y resta del módulo. Distingue tiempo contado de tiempo total. Para validar un sistema periódico mide muchas repeticiones con el frecuencímetro y compara con el valor calculado. Así verás si estás acumulando retrasos.", "Resumen"]
   ],
   [
-    [
-      0,
-      "Una letra por un hilo",
-      "TXD → RXD",
-      "Vamos a transmitir la letra A. En una comunicación asíncrona no hay línea de reloj compartida. Cruza la salida de transmisión con la entrada de recepción del otro equipo y comparte masa. Verifica niveles compatibles. Una interfaz de tipo erre ese doscientos treinta y dos necesita adaptación."
-    ],
-    [
-      17.703,
-      "Desmonta la trama",
-      "0  ·  10000010  ·  1",
-      "La línea reposa en alto. Un cero marca el inicio. La letra A tiene código hexadecimal cuarenta y uno. Enviamos primero el bit menos significativo y terminamos con un uno de parada. Con ocho datos sin paridad empleamos diez tiempos de bit por letra."
-    ],
-    [
-      32.845,
-      "Ajusta la velocidad",
-      "1 MHz / (32 × 26) ≈ 1202",
-      "Con doce megahercios, temporizador uno en recarga automática y sin duplicación, dividimos el millón de ciclos por treinta y dos y por el número de cuentas. Con veintiséis cuentas obtenemos unos mil doscientos dos bits por segundo, cerca de mil doscientos."
-    ],
-    [
-      48.415,
-      "Configura el reloj",
-      "TH1 = TL1 = E6h",
-      "En la práctica, pulsa Paso cinco veces. Cargamos doscientos cincuenta y seis menos veintiséis en ambos registros, seleccionamos el puerto serie en modo uno con recepción habilitada y arrancamos el temporizador. El primer intervalo ya tiene la longitud prevista."
-    ],
-    [
-      64.368,
-      "Escribe en el búfer",
-      "SBUF ← 41h",
-      "Pulsa Paso una vez más. Escribir en el registro de datos inicia la transmisión. La línea siguiente consulta la bandera de envío. Con el temporizador parado el programa quedaría esperando. No intentes recorrer a mano miles de ciclos."
-    ],
-    [
-      78.465,
-      "Comprueba el terminal",
-      "TX → A",
-      "Pulsa Ejecutar y después Pausa. En el terminal debe aparecer una sola A. El programa borra la bandera por software y se queda en el salto final. Cambia el código por cuarenta y dos hexadecimal, ensambla de nuevo y comprueba qué letra llega."
-    ]
+    [0, "Una letra por un hilo", "TXD → RXD", "Vamos a transmitir la letra A. En una comunicación asíncrona no hay línea de reloj compartida. Cruza la salida de transmisión con la entrada de recepción del otro equipo y comparte masa. Verifica niveles compatibles. Una interfaz de tipo erre ese doscientos treinta y dos necesita adaptación.", "Teoría"],
+    [17.703, "¿Cómo sabe cuándo leer?", "Reposo alto · inicio bajo · reloj local", "Imagina dos músicos que acuerdan el tempo antes de tocar. El receptor no recibe el metrónomo del emisor. Detecta el comienzo de una trama con la transición de alto a bajo y utiliza su propio reloj para estimar el centro de cada bit. Si los relojes difieren demasiado, el punto de muestreo se desplaza hasta caer en otro bit.", "Teoría"],
+    [37.179, "Desmonta la trama", "0  ·  10000010  ·  1", "La línea reposa en alto. Un cero marca el inicio. La letra A tiene código hexadecimal cuarenta y uno. Enviamos primero el bit menos significativo y terminamos con un uno de parada. Con ocho datos sin paridad empleamos diez tiempos de bit por letra.", "Teoría"],
+    [52.321, "Lee la trama como un analizador", "41h = 0100 0001₂", "Escribe el byte con el bit más significativo a la izquierda. Lee ahora desde la derecha. Primero un uno, luego cinco ceros, otro uno y finalmente un cero. Rodea esos ocho datos con un cero de inicio y un uno de parada. Son diez intervalos. Dos bits consecutivos iguales no producen un cambio de nivel en la línea.", "Teoría"],
+    [71.285, "De velocidad a rendimiento", "1200 bit/s   ·   8N1", "¿Cuántas letras caben en un segundo? A mil doscientos bits por segundo cada intervalo dura algo más de ochocientos treinta y tres microsegundos. Multiplica por diez y cada carácter ocupa ocho coma treinta y tres milisegundos. Sin pausas transmitimos ciento veinte bytes por segundo. Dividir por ocho ignoraría el coste del inicio y la parada.", "Ejemplo", "1 / 1200 = 833,33 µs\n10 × 833,33 µs = 8,33 ms\n1200 / 10 = 120 bytes/s"],
+    [91.786, "Elige el modo de trabajo", "SCON   ·   SM0 y SM1", "El modo cero utiliza un reloj de desplazamiento. En modo uno enviamos ocho bits de datos de forma asíncrona. Los modos dos y tres añaden un noveno bit que podemos usar para distinguir direcciones de datos. Para conversar con un terminal convencional de ocho bits usaremos el modo uno y el temporizador uno como generador de velocidad.", "Ejemplo", "Modo 0   ·   síncrono\nModos 1 y 3   ·   velocidad variable\nModo 2   ·   noveno bit y tasa fija"],
+    [111.944, "Ajusta la velocidad", "1 MHz / (32 × 26) ≈ 1202", "Con doce megahercios, temporizador uno en recarga automática y sin duplicación, dividimos el millón de ciclos por treinta y dos y por el número de cuentas. Con veintiséis cuentas obtenemos unos mil doscientos dos bits por segundo, cerca de mil doscientos.", "Teoría"],
+    [127.514, "Elige la recarga entera", "SMOD = 0   ·   modo 2 de Timer 1", "Trabajemos al revés. Divide un millón entre treinta y dos y entre la velocidad deseada. Salen veintiséis coma cero cuatro cuentas. El contador no admite fracciones. Redondeamos a veintiséis y restamos a doscientos cincuenta y seis. La recarga es doscientos treinta. Al sustituirla, la diferencia relativa respecto al objetivo es positiva y ronda el cero coma dieciséis por ciento.", "Ejemplo", "1 000 000 / (32 × 1200) = 26,042\n256 − 26 = 230 = E6h\n1201,92 bit/s   ·   error +0,16 %"],
+    [150.532, "¿Y para 9600 bits por segundo?", "TH1 = FDh   ·   SMOD = 0", "Ahora pide nueve mil seiscientos con el mismo reloj. Con tres cuentas obtienes más de diez mil cuatrocientos, un error de aproximadamente ocho y medio por ciento. Redondear aquí es problemático. Un cristal de 11,0592 megahercios produce novecientos veintiún mil seiscientos ciclos por segundo. Divididos por treinta y dos y entre tres dan exactamente nueve mil seiscientos.", "Ejemplo", "12 MHz   →   3,255 cuentas\n3 cuentas → 10 416,67 bit/s\n11,0592 MHz → 9600 bit/s exactos"],
+    [174.211, "Prepara el puerto", "Modo 1 con recepción habilitada", "Lee el registro de control desde los bits superiores. El modo uno aporta cuarenta hexadecimal. El permiso de recepción añade diez hexadecimal. El resultado es cincuenta hexadecimal. Inicialmente las banderas están a cero. En nuestra práctica iniciamos la primera transmisión escribiendo directamente. Esperar primero una bandera que nadie ha activado bloquearía el envío.", "Ejemplo", "SM0 SM1 = 01   →   40h\nREN = 1   →   10h\nSCON = 50h   ·   TI = RI = 0"],
+    [195.799, "Configura el reloj", "TH1 = TL1 = E6h", "En la práctica, pulsa Paso cinco veces. Cargamos doscientos cincuenta y seis menos veintiséis en ambos registros, seleccionamos el puerto serie en modo uno con recepción habilitada y arrancamos el temporizador. El primer intervalo ya tiene la longitud prevista.", "Práctica"],
+    [211.752, "Escribe en el búfer", "SBUF ← 41h", "Pulsa Paso una vez más. Escribir en el registro de datos inicia la transmisión. La línea siguiente consulta la bandera de envío. Con el temporizador parado el programa quedaría esperando. No intentes recorrer a mano miles de ciclos.", "Práctica"],
+    [225.849, "Comprueba el terminal", "TX → A", "Pulsa Ejecutar y después Pausa. En el terminal debe aparecer una sola A. El programa borra la bandera por software y se queda en el salto final. Cambia el código por cuarenta y dos hexadecimal, ensambla de nuevo y comprueba qué letra llega.", "Práctica"],
+    [240.437, "El terminal muestra basura", "Mismo formato y velocidad en ambos extremos", "Para repetirlo con un terminal virtual en Proteus, cruza transmisión y recepción. Ajusta ambos extremos a mil doscientos, ocho bits de datos, sin paridad y una parada. Si ves caracteres ilegibles, comprueba la frecuencia del modelo y la recarga. Si la línea nunca cambia, inspecciona la escritura del registro de datos y el arranque del temporizador.", "Teoría"],
+    [260.98, "Descifra una trama desconocida", "Inicio 0   ·   01000010   ·   parada 1", "Ahora recibes los bits de pantalla. Descarta el inicio y la parada. Los unos ocupan las posiciones uno y seis contando desde cero en orden de llegada. Sus pesos son dos y sesenta y cuatro. El resultado es sesenta y seis decimal, cuarenta y dos hexadecimal. Es la letra be mayúscula. Cambia el ejemplo y compruébalo en el terminal.", "Teoría"],
+    [281.329, "Calcula el tiempo de un mensaje", "¿Cuántos envíos caben por segundo?", "Doce caracteres necesitan ciento veinte intervalos. A mil doscientos bits por segundo eso ocupa una décima de segundo. Si generas un nuevo mensaje cada cincuenta milisegundos, producen datos el doble de rápido de lo que puedes enviarlos. Ninguna cola finita resolverá esa diferencia sostenida. Reduce la frecuencia, acorta el texto o aumenta la velocidad.", "Ejemplo", "Mensaje de 12 caracteres\n12 × 10 = 120 bits\n120 bits / 1200 bit/s = 100 ms"],
+    [302.959, "Resumen de UART", "Trama · reloj · búfer · bandera", "Dibuja primero una trama. Calcula la velocidad real después de redondear. Escribe el byte de transmisión, espera su bandera y límpiala por software. En la siguiente clase añadiremos el camino de vuelta. La recepción y el envío compartirán un vector y tendremos que distinguir por qué nos ha llamado el periférico.", "Resumen"]
   ],
   [
-    [
-      0,
-      "Un mando por serie",
-      "Terminal → UART → P1",
-      "Ya sabemos enviar una letra. Ahora construiremos un sistema que recibe una orden, enciende el indicador y devuelve la orden como confirmación. Usaremos el carácter uno. Su código es cuarenta y nueve decimal, no el número uno."
-    ],
-    [
-      13.841,
-      "Dos causas y un vector",
-      "RI · TI → 0023h",
-      "Recepción y transmisión comparten el vector serie. Al entrar hay que averiguar qué bandera está activa. Leer el registro de datos obtiene el byte recibido. Escribir en la misma dirección carga un búfer distinto, el de transmisión."
-    ],
-    [
-      27.619,
-      "Diseña el protocolo",
-      "31h → LED + eco",
-      "Nuestro protocolo acepta únicamente el carácter uno. La rutina borra la bandera de recepción, compara el dato y solo entonces pone el pin a cero y responde. El acumulador y el estado se reservan para esta rutina porque el programa principal solo espera."
-    ],
-    [
-      43.188,
-      "Arranca el receptor",
-      "SCON = 50h · IE = 90h",
-      "Abre la práctica. Pulsa Ejecutar. El temporizador genera la velocidad de la clase anterior. Hemos habilitado la interrupción serie y la recepción. Busca la entrada del terminal. El puerto uno empieza con todos sus bits altos."
-    ],
-    [
-      56.581,
-      "Prueba una orden inválida",
-      "0 → sin respuesta",
-      "Escribe el carácter cero y pulsa el botón de envío al micro. No debe aparecer un eco transmitido ni cambiar el pin. Al terminar el servicio, la bandera queda limpia y el programa espera una nueva orden."
-    ],
-    [
-      68.759,
-      "Confirma la respuesta",
-      "1 → P1.0 = 0 → 1",
-      "Envía ahora el carácter uno y pulsa Pausa tras recibir el eco. Comprueba el bit cero del puerto uno. Cuando termina de enviar, el mismo vector atiende la bandera de transmisión y la borra. Sin esa limpieza entraríamos una y otra vez en la rutina."
-    ]
+    [0, "Un mando por serie", "Terminal → UART → P1", "Ya sabemos enviar una letra. Ahora construiremos un sistema que recibe una orden, enciende el indicador y devuelve la orden como confirmación. Usaremos el carácter uno. Su código es cuarenta y nueve decimal, no el número uno.", "Teoría"],
+    [13.841, "Distingue texto y número", "Tres formas de escribir una orden", "Piensa en una cerradura que compara el dibujo de una llave, no el nombre que le damos. El carácter uno viaja como 31h. El valor numérico uno es un byte distinto. Escribir los caracteres tres y uno envía dos bytes. Decide con precisión qué secuencia reconoce el receptor antes de programarlo.", "Ejemplo", "Tecla 1  →  ASCII 31h\nNúmero 1  →  byte 01h\nTexto 31  →  33h y 31h"],
+    [32.336, "Dos causas y un vector", "RI · TI → 0023h", "Recepción y transmisión comparten el vector serie. Al entrar hay que averiguar qué bandera está activa. Leer el registro de datos obtiene el byte recibido. Escribir en la misma dirección carga un búfer distinto, el de transmisión.", "Teoría"],
+    [46.114, "Un nombre, dos caminos", "Leer SBUF = RX  ·  escribir SBUF = TX", "Imagina dos bandejas de correo en la misma ventanilla. Cuando retiras una carta te dan la que acaba de llegar. Cuando entregas una carta va a la bandeja de salida. El sentido del acceso al registro selecciona cuál de los dos circuitos interviene. Leer el registro no inicia una nueva transmisión.", "Arquitectura"],
+    [63.521, "Separa el arranque del servicio", "Vector y programa principal", "El programa arranca en cero y salta por encima de los vectores. Colocamos el servicio serie en veintitrés hexadecimal y la inicialización en cuarenta hexadecimal. Configura el reloj y la recepción antes de habilitar interrupciones. El permiso global combinado con el permiso serie produce noventa hexadecimal. Si inviertes el orden podrías recibir una solicitud durante la configuración.", "Ejemplo", "EA = 1   ·   ES = 1   →   IE = 90h\nVector serie = 0023h\nLJMP inicio   →   ORG 0040h"],
+    [86.816, "Diseña el protocolo", "31h → LED + eco", "Nuestro protocolo acepta únicamente el carácter uno. La rutina borra la bandera de recepción, compara el dato y solo entonces pone el pin a cero y responde. El acumulador y el estado se reservan para esta rutina porque el programa principal solo espera.", "Teoría"],
+    [102.385, "Una orden que se descarta", "Entrada 30h   ·   salida sin cambios", "Recibimos el carácter cero. Al entrar, la bandera de recepción está activa. La limpiamos y recuperamos el byte. La comparación encuentra treinta hexadecimal en lugar de treinta y uno. El salto nos lleva al retorno. Ninguna instrucción de esta ruta cambia el indicador ni escribe en el registro de transmisión.", "Ejemplo", "RI = 1 → CLR RI\nMOV A,SBUF\nCJNE A,#31h,salir"],
+    [121.071, "Una orden que se acepta", "Entrada 31h   ·   indicador activo", "Si la comparación encuentra el uno, la ejecución continúa. Bajamos el primer pin del puerto uno para activar el indicador y escribimos el mismo byte en la salida serie. Podemos regresar al programa principal mientras los bits salen por el cable. Cuando el transmisor indique que podemos continuar, habrá una segunda solicitud.", "Ejemplo", "RI = 1   ·   A = 31h\nCLR P1.0\nMOV SBUF,A   →   eco 31h"],
+    [140.313, "¿Qué ocurre si llegan juntas?", "RI = 1   y   TI = 1", "Supón que ambas banderas están activas al entrar. Nuestro ejemplo prueba primero recepción y retorna tras atenderla. Como la de transmisión sigue activa, se solicitará otra entrada al servicio. Otra estrategia es comprobar ambas por separado antes de salir. Si varios módulos usan el acumulador o el acarreo, protege también esos registros.", "Ejemplo", "Entrada: RI = 1 y TI = 1\nAtender recepción → RI = 0\nSiguiente entrada → CLR TI"],
+    [161.154, "Arranca el receptor", "SCON = 50h · IE = 90h", "Abre la práctica. Pulsa Ejecutar. El temporizador genera la velocidad de la clase anterior. Hemos habilitado la interrupción serie y la recepción. Busca la entrada del terminal. El puerto uno empieza con todos sus bits altos.", "Práctica"],
+    [174.547, "Prueba una orden inválida", "0 → sin respuesta", "Escribe el carácter cero y pulsa el botón de envío al micro. No debe aparecer un eco transmitido ni cambiar el pin. Al terminar el servicio, la bandera queda limpia y el programa espera una nueva orden.", "Práctica"],
+    [186.725, "Confirma la respuesta", "1 → P1.0 = 0 → 1", "Envía ahora el carácter uno y pulsa Pausa tras recibir el eco. Comprueba el bit cero del puerto uno. Cuando termina de enviar, el mismo vector atiende la bandera de transmisión y la borra. Sin esa limpieza entraríamos una y otra vez en la rutina.", "Práctica"],
+    [201.612, "Extiende el protocolo", "Añade una orden de apagado", "Para que el cero apague el indicador, cambia la comparación actual. Si el dato difiere de uno, salta a una segunda comparación con el carácter cero. Solo cuando coincida, pon el pin a uno. Haz converger las dos rutas válidas en la instrucción de eco. Prueba la secuencia uno, letra equis y cero. La letra intermedia no debe responder.", "Ejemplo", "Orden 31h → CLR P1.0\nOrden 30h → SETB P1.0\nOtro byte → ignorar"],
+    [221.002, "¿Y si el programa está ocupado?", "Dimensiona el almacenamiento", "Si el programa principal deja de procesar mensajes durante cincuenta milisegundos, a ciento veinte bytes por segundo podrían llegar seis bytes. Un único registro no basta. Un servicio corto puede ir guardando datos en una cola circular. Dimensiona la capacidad útil con margen y define qué harás si se llena. Evita esperar una transmisión completa dentro de la interrupción.", "Ejemplo", "120 bytes/s × 0,05 s = 6 bytes\nRecepción → cola circular → aplicación\nCola llena → registrar pérdida"],
+    [243.103, "Detecta una orden dañada", "Una comprobación sencilla", "Una extensión didáctica consiste en transmitir la orden y su complemento. Para 31h, el complemento es ce e. Una operación exclusiva entre ambos debe dar ocho unos. Si cambia un único bit de cualquiera de los dos bytes, la prueba falla. Dos cambios coincidentes pueden pasar inadvertidos. Es una comprobación de errores limitada.", "Ejemplo", "Primer byte   ·   orden 31h\nSegundo byte   ·   complemento CEh\n31h XOR CEh = FFh"],
+    [263.922, "Recibe dos bytes sin bloquear", "Una máquina de estados", "El primer byte se guarda y cambia el estado del receptor. El segundo se compara con la orden almacenada. Solo si ambos concuerdan se modifica la salida. Si nunca llega el segundo, un tiempo límite permite descartar el mensaje incompleto. Así cada entrada al servicio hace poco trabajo y el programa principal puede seguir atendiendo otras tareas.", "Ejemplo", "Esperar orden → guardar\nEsperar complemento → validar\nTiempo agotado → volver al inicio"],
+    [285.316, "Resumen del sistema serie", "Orden · causa · respuesta · prueba", "Un eco confirma que el programa reconoció la orden y respondió. No demuestra que el diodo físico esté funcionando. Para verificarlo tendrías que medir la salida o incorporar realimentación. Distingue siempre el dato recibido, la decisión lógica y su efecto físico. Esa separación nos ayudará a trasladar el programa al lenguaje C.", "Resumen"]
   ],
   [
-    [
-      0,
-      "Del código C al pin",
-      "C → SDCC → 8051",
-      "Vamos a repetir la práctica del diodo en lenguaje ce. El compilador debe conocer qué bit físico representa la variable que escribimos. Por eso incluimos la cabecera del dispositivo. Una variable ordinaria en memoria no cambiaría el puerto."
-    ],
-    [
-      14.289,
-      "Elige dónde guardar",
-      "__data · __xdata · __code",
-      "En este compilador podemos distinguir datos internos, datos externos y constantes de programa. Una tabla fija de segmentos puede vivir en memoria de código. Si una interrupción cambia una variable que consulta el programa principal, declara esa variable como volátil."
-    ],
-    [
-      30.307,
-      "No pierdas un evento",
-      "volatile ≠ operación atómica",
-      "Volátil obliga a respetar los accesos, pero no evita que una interrupción llegue entre dos lecturas de un contador de dieciséis bits. Protege la copia compartida cuando sea necesario y restaura el estado previo de las interrupciones."
-    ],
-    [
-      44.468,
-      "Escribe el programa",
-      "led.c",
-      "Guarda este archivo como led punto ce. Dentro de la función principal asignamos cero y después uno al mismo bit del puerto. El bucle infinito mantiene la última salida. Observa el guion bajo en el nombre que define la cabecera."
-    ],
-    [
-      58.181,
-      "Compila y compara",
-      "sdcc -mmcs51 led.c",
-      "En una terminal, dentro de la carpeta del archivo, ejecuta el comando de pantalla. Abre el archivo de ensamblador generado y busca la función principal. Encontramos las instrucciones que borran y activan el bit, seguidas de un salto sobre sí mismo."
-    ],
-    [
-      73.089,
-      "Verifica en el IDE",
-      "CLR → SETB → SJMP",
-      "La práctica web contiene el cuerpo equivalente en ensamblador, sin el arranque del compilador. Avanza dos pasos y observa el puerto uno. Para ver el destello a simple vista, intercala una espera con temporizador entre las dos escrituras. Ya puedes combinar los módulos del curso."
-    ]
+    [0, "Del código C al pin", "C → SDCC → 8051", "Vamos a repetir la práctica del diodo en lenguaje C. El compilador debe conocer qué bit físico representa la variable que escribimos. Por eso incluimos la cabecera del dispositivo. Una variable ordinaria en memoria no cambiaría el puerto.", "Teoría"],
+    [14.289, "Sigue la cadena de herramientas", "Fuente → instrucciones → memoria", "El compilador se parece a un traductor que conoce la máquina de destino. El ensamblador transforma las instrucciones en código objeto y el enlazador coloca las distintas piezas en memoria. La imagen final incluye también instrucciones de arranque. Por eso es normal que el código de tu función principal no aparezca en la dirección cero.", "Ejemplo", "led.c   →   led.asm\nEnsamblado   →   objeto reubicable\nEnlace   →   led.ihx"],
+    [34.341, "Elige dónde guardar", "__data · __xdata · __code", "En este compilador podemos distinguir datos internos, datos externos y constantes de programa. Una tabla fija de segmentos puede vivir en memoria de código. Si una interrupción cambia una variable que consulta el programa principal, declara esa variable como volátil.", "Teoría"],
+    [50.359, "Elige el ancho del cálculo", "SDCC para MCS-51", "Recuperemos el ejemplo del conversor. La entrada cabe en un entero sin signo de ocho bits. El producto por cincuenta necesita más espacio. Para este destino podemos almacenarlo en un entero sin signo de dieciséis bits. Usa una constante sin signo y evita guardar el resultado intermedio en un byte antes de aplicar la escala.", "Ejemplo", "unsigned char   ·   0…255\nunsigned int   ·   0…65 535\n255 × 50 = 12 750"],
+    [70.198, "Extrae el byte alto en C", "Desplazamiento de un valor sin signo", "Con la muestra ciento veintiocho, el producto vale seis mil cuatrocientos. Desplazar un entero sin signo ocho posiciones a la derecha descarta el byte inferior. Equivale a tomar la parte entera del cociente entre doscientos cincuenta y seis. Si primero recortaras el producto a ocho bits, en este ejemplo solo quedaría cero.", "Ejemplo", "unsigned int p = 128u * 50u;\nunsigned char d = p / 256u;\n6400 / 256 = 25   ·   byte alto"],
+    [89.248, "¿Un bit o el puerto completo?", "Observa los efectos secundarios", "Asignar el patrón completo cambia las ocho salidas. Si en el mismo puerto hay otras señales, preferimos manejar solo el bit del indicador. La cabecera declara ese nombre en la dirección de bit adecuada. Dentro del simulador prueba ambas versiones partiendo de un puerto con varios ceros. La diferencia no se aprecia si comienzas con todo a uno.", "Ejemplo", "P1 = 0xFE;\nP1_0 = 0;\nP1_0 = 1;"],
+    [109.321, "No pierdas un evento", "volatile ≠ operación atómica", "Volátil obliga a respetar los accesos, pero no evita que una interrupción llegue entre dos lecturas de un contador de dieciséis bits. Protege la copia compartida cuando sea necesario y restaura el estado previo de las interrupciones.", "Teoría"],
+    [123.482, "Un error que dura un instante", "255 → 256   ·   lectura falsa de 511", "Imagina que el programa lee primero el byte inferior, que vale doscientos cincuenta y cinco. Irrumpe el temporizador y aumenta el contador hasta doscientos cincuenta y seis. Al regresar leemos el nuevo byte superior, que vale uno. Al unir ambos aparece quinientos once. Ninguna de esas dos lecturas por separado estaba equivocada. La combinación es incoherente.", "Ejemplo", "contador = 00FFh\nInterrupción → 0100h\nLectura mezclada → 01FFh"],
+    [144.217, "Haz una copia coherente", "Sección crítica mínima", "Guarda el permiso global anterior. Inhibe las interrupciones solo durante la copia y después restaura el permiso original. No fuerces siempre un uno al salir, porque la función podría haberse llamado con las interrupciones deshabilitadas. Realiza las conversiones lentas fuera de esta pequeña sección para reducir el tiempo de bloqueo.", "Ejemplo", "unsigned char previo = EA;\nEA = 0;   copia = contador;\nEA = previo;"],
+    [163.864, "Escribe el programa", "led.c", "Guarda este archivo como led.c. Dentro de la función principal asignamos cero y después uno al mismo bit del puerto. El bucle infinito mantiene la última salida. Observa el guion bajo en el nombre que define la cabecera.", "Práctica"],
+    [177.577, "Compila y compara", "sdcc -mmcs51 led.c", "En una terminal, dentro de la carpeta del archivo, ejecuta el comando de pantalla. Abre el archivo de ensamblador generado y busca la función principal. Encontramos las instrucciones que borran y activan el bit, seguidas de un salto sobre sí mismo.", "Práctica"],
+    [192.485, "Verifica en el IDE", "CLR → SETB → SJMP", "La práctica web contiene el cuerpo equivalente en ensamblador, sin el arranque del compilador. Avanza dos pasos y observa el puerto uno. Para ver el destello a simple vista, intercala una espera con temporizador entre las dos escrituras. Ya puedes combinar los módulos del curso.", "Práctica"],
+    [208.865, "Relaciona C con los vectores", "SDCC   ·   Timer 0 → vector 000Bh", "En este compilador, el número uno en la declaración de interrupción corresponde al temporizador cero. Es el índice de la fuente, no su dirección de memoria. La rutina podría incrementar un contador global volátil llamado pulsos. Aún tendrías que configurar el modo, la recarga, los permisos y el arranque. Declarar la función no inicia el periférico.", "Ejemplo", "void tick(void) __interrupt (1) {\n    ++pulsos;\n}"],
+    [229.472, "Proyecto final de integración", "De la medida al terminal", "Te propongo unir todo el recorrido. Usa el temporizador cero para solicitar una medida periódica. En el bucle principal inicia la conversión y comprueba cuándo termina. Escala el dato, separa decenas y unidades y suma el código del carácter cero a cada cifra para enviarla por la línea serie. Reserva el temporizador uno para los baudios.", "Ejemplo", "Entrada P0  →  escala en décimas\nTimer 0  →  marcar muestra pendiente\nUART  →  enviar ambas cifras"],
+    [249.801, "Comprueba de extremo a extremo", "Prueba de aceptación", "Para la entrada de media escala esperamos veinticinco décimas. La cifra dos se transforma en treinta y dos hexadecimal. La cifra cinco en treinta y cinco. Entre ellas envía una coma. Si el terminal muestra dos coma cinco, has unido correctamente la conversión numérica y la representación textual. Repite el ensayo en ambos extremos del rango.", "Ejemplo", "Entrada 80h   →   25 décimas\nDígitos 2 y 5   →   32h y 35h\n32h 2Ch 35h   →   2,5"],
+    [270.493, "Decide la ubicación", "Tres objetos con necesidades distintas", "Para terminar, distribuye los datos del proyecto. Una tabla de segmentos que no cambia es candidata a memoria de programa. Un pequeño contador de acceso frecuente puede ir en memoria interna. Un búfer grande puede requerir datos externos si el dispositivo ofrece ese espacio. Verifica el mapa generado por el enlazador y reserva margen para la pila.", "Ejemplo", "__code → tabla constante\n__data → contador pequeño\n__xdata → búfer de muestras"],
+    [291.12, "Resumen del curso", "Hardware · programa · medida", "Hemos pasado de seguir un byte entre memoria y acumulador a diseñar un sistema que mide, calcula y comunica. Cuando algo falle, formula una predicción pequeña y observable. Qué byte debería haber en memoria, qué nivel debería tener el pin, cuánto debería tardar. Elige un punto de medida y contrasta el resultado antes de cambiar el programa.", "Resumen"]
   ]
 ];

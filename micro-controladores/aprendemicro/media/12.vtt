@@ -1,73 +1,342 @@
 WEBVTT
 
-00:00:00.150 --> 00:00:04.362
-Vamos a repetir la práctica del diodo en lenguaje ce. El compilador debe
+00:00:00.140 --> 00:00:03.966
+Vamos a repetir la práctica del
+diodo en lenguaje ce. El compilador
 
-00:00:04.362 --> 00:00:08.400
-conocer qué bit físico representa la variable que escribimos. Por eso
+00:00:03.966 --> 00:00:07.107
+debe conocer qué bit físico
+representa la variable que
 
-00:00:08.400 --> 00:00:11.977
-incluimos la cabecera del dispositivo. Una variable ordinaria
+00:00:07.107 --> 00:00:10.705
+escribimos. Por eso incluimos la
+cabecera del dispositivo. Una
 
-00:00:11.977 --> 00:00:13.939
-en memoria no cambiaría el puerto.
+00:00:10.705 --> 00:00:13.789
+variable ordinaria en memoria no
+cambiaría el puerto.
 
-00:00:14.439 --> 00:00:18.566
-En este compilador podemos distinguir datos internos, datos externos y
+00:00:14.429 --> 00:00:18.058
+El compilador se parece a un
+traductor que conoce la máquina de
 
-00:00:18.566 --> 00:00:22.460
-constantes de programa. Una tabla fija de segmentos puede vivir en
+00:00:18.058 --> 00:00:22.090
+destino. El ensamblador transforma
+las instrucciones en código objeto
 
-00:00:22.460 --> 00:00:26.121
-memoria de código. Si una interrupción cambia una variable que
+00:00:22.090 --> 00:00:26.180
+y el enlazador coloca las distintas
+piezas en memoria. La imagen final
 
-00:00:26.121 --> 00:00:29.957
-consulta el programa principal, declara esa variable como volátil.
+00:00:26.180 --> 00:00:30.097
+incluye también instrucciones de
+arranque. Por eso es normal que el
 
-00:00:30.457 --> 00:00:34.033
-Volátil obliga a respetar los accesos, pero no evita que una
+00:00:30.097 --> 00:00:33.841
+código de tu función principal no
+aparezca en la dirección cero.
 
-00:00:34.033 --> 00:00:37.962
-interrupción llegue entre dos lecturas de un contador de dieciséis
+00:00:34.481 --> 00:00:37.879
+En este compilador podemos
+distinguir datos internos, datos
 
-00:00:37.962 --> 00:00:42.007
-bits. Protege la copia compartida cuando sea necesario y restaura el
+00:00:37.879 --> 00:00:41.853
+externos y constantes de programa.
+Una tabla fija de segmentos puede
 
-00:00:42.007 --> 00:00:44.118
-estado previo de las interrupciones.
+00:00:41.853 --> 00:00:45.770
+vivir en memoria de código. Si una
+interrupción cambia una variable
 
-00:00:44.618 --> 00:00:48.692
-Guarda este archivo como led punto ce. Dentro de la función principal
+00:00:45.770 --> 00:00:49.859
+que consulta el programa principal,
+declara esa variable como volátil.
 
-00:00:48.692 --> 00:00:52.883
-asignamos cero y después uno al mismo bit del puerto. El bucle infinito
+00:00:50.499 --> 00:00:53.984
+Recuperemos el ejemplo del
+conversor. La entrada cabe en un
 
-00:00:52.883 --> 00:00:57.307
-mantiene la última salida. Observa el guion bajo en el nombre que define la
+00:00:53.984 --> 00:00:58.120
+entero sin signo de ocho bits. El
+producto por cincuenta necesita más
 
-00:00:57.307 --> 00:00:57.831
-cabecera.
+00:00:58.120 --> 00:01:02.255
+espacio. Para este destino podemos
+almacenarlo en un entero sin signo
 
-00:00:58.331 --> 00:01:02.572
-En una terminal, dentro de la carpeta del archivo, ejecuta el comando de
+00:01:02.255 --> 00:01:05.976
+de dieciséis bits. Usa una
+constante sin signo y evita guardar
 
-00:01:02.572 --> 00:01:06.116
-pantalla. Abre el archivo de ensamblador generado y busca la
+00:01:05.976 --> 00:01:09.698
+el resultado intermedio en un byte
+antes de aplicar la escala.
 
-00:01:06.116 --> 00:01:10.357
-función principal. Encontramos las instrucciones que borran y activan el
+00:01:10.338 --> 00:01:13.690
+Con la muestra ciento veintiocho,
+el producto vale seis mil
 
-00:01:10.357 --> 00:01:12.739
-bit, seguidas de un salto sobre sí mismo.
+00:01:13.690 --> 00:01:17.441
+cuatrocientos. Desplazar un entero
+sin signo ocho posiciones a la
 
-00:01:13.239 --> 00:01:17.223
-La práctica web contiene el cuerpo equivalente en ensamblador, sin el
+00:01:17.441 --> 00:01:21.304
+derecha descarta el byte inferior.
+Equivale a tomar la parte entera
 
-00:01:17.223 --> 00:01:21.321
-arranque del compilador. Avanza dos pasos y observa el puerto uno. Para
+00:01:21.304 --> 00:01:24.657
+del cociente entre doscientos
+cincuenta y seis. Si primero
 
-00:01:21.321 --> 00:01:25.306
-ver el destello a simple vista, intercala una espera con temporizador
+00:01:24.657 --> 00:01:28.748
+recortaras el producto a ocho bits,
+en este ejemplo solo quedaría cero.
 
-00:01:25.306 --> 00:01:29.119
-entre las dos escrituras. Ya puedes combinar los módulos del curso.
+00:01:29.388 --> 00:01:33.116
+Asignar el patrón completo cambia
+las ocho salidas. Si en el mismo
+
+00:01:33.116 --> 00:01:36.562
+puerto hay otras señales,
+preferimos manejar solo el bit del
+
+00:01:36.562 --> 00:01:40.234
+indicador. La cabecera declara ese
+nombre en la dirección de bit
+
+00:01:40.234 --> 00:01:44.019
+adecuada. Dentro del simulador
+prueba ambas versiones partiendo de
+
+00:01:44.019 --> 00:01:47.352
+un puerto con varios ceros. La
+diferencia no se aprecia si
+
+00:01:47.352 --> 00:01:48.821
+comienzas con todo a uno.
+
+00:01:49.461 --> 00:01:52.943
+Volátil obliga a respetar los
+accesos, pero no evita que una
+
+00:01:52.943 --> 00:01:56.251
+interrupción llegue entre dos
+lecturas de un contador de
+
+00:01:56.251 --> 00:02:00.139
+dieciséis bits. Protege la copia
+compartida cuando sea necesario y
+
+00:02:00.139 --> 00:02:02.982
+restaura el estado previo de las
+interrupciones.
+
+00:02:03.622 --> 00:02:07.073
+Imagina que el programa lee primero
+el byte inferior, que vale
+
+00:02:07.073 --> 00:02:10.636
+doscientos cincuenta y cinco.
+Irrumpe el temporizador y aumenta
+
+00:02:10.636 --> 00:02:13.920
+el contador hasta doscientos
+cincuenta y seis. Al regresar
+
+00:02:13.920 --> 00:02:17.650
+leemos el nuevo byte superior, que
+vale uno. Al unir ambos aparece
+
+00:02:17.650 --> 00:02:21.323
+quinientos once. Ninguna de esas
+dos lecturas por separado estaba
+
+00:02:21.323 --> 00:02:23.717
+equivocada. La combinación es
+incoherente.
+
+00:02:24.357 --> 00:02:28.045
+Guarda el permiso global anterior.
+Inhibe las interrupciones solo
+
+00:02:28.045 --> 00:02:31.903
+durante la copia y después restaura
+el permiso original. No fuerces
+
+00:02:31.903 --> 00:02:35.875
+siempre un uno al salir, porque la
+función podría haberse llamado con
+
+00:02:35.875 --> 00:02:39.676
+las interrupciones deshabilitadas.
+Realiza las conversiones lentas
+
+00:02:39.676 --> 00:02:43.364
+fuera de esta pequeña sección para
+reducir el tiempo de bloqueo.
+
+00:02:44.004 --> 00:02:47.978
+Guarda este archivo como led punto
+ce. Dentro de la función principal
+
+00:02:47.978 --> 00:02:51.606
+asignamos cero y después uno al
+mismo bit del puerto. El bucle
+
+00:02:51.606 --> 00:02:55.695
+infinito mantiene la última salida.
+Observa el guion bajo en el nombre
+
+00:02:55.695 --> 00:02:57.077
+que define la cabecera.
+
+00:02:57.717 --> 00:03:01.226
+En una terminal, dentro de la
+carpeta del archivo, ejecuta el
+
+00:03:01.226 --> 00:03:04.851
+comando de pantalla. Abre el
+archivo de ensamblador generado y
+
+00:03:04.851 --> 00:03:08.418
+busca la función principal.
+Encontramos las instrucciones que
+
+00:03:08.418 --> 00:03:11.985
+borran y activan el bit, seguidas
+de un salto sobre sí mismo.
+
+00:03:12.625 --> 00:03:16.518
+La práctica web contiene el cuerpo
+equivalente en ensamblador, sin el
+
+00:03:16.518 --> 00:03:20.580
+arranque del compilador. Avanza dos
+pasos y observa el puerto uno. Para
+
+00:03:20.580 --> 00:03:23.795
+ver el destello a simple vista,
+intercala una espera con
+
+00:03:23.795 --> 00:03:27.293
+temporizador entre las dos
+escrituras. Ya puedes combinar los
+
+00:03:27.293 --> 00:03:28.365
+módulos del curso.
+
+00:03:29.005 --> 00:03:32.827
+En este compilador, el número uno
+en la declaración de interrupción
+
+00:03:32.827 --> 00:03:36.650
+corresponde al temporizador cero.
+Es el índice de la fuente, no su
+
+00:03:36.650 --> 00:03:40.244
+dirección de memoria. La rutina
+podría incrementar un contador
+
+00:03:40.244 --> 00:03:44.294
+global volátil llamado pulsos. Aún
+tendrías que configurar el modo, la
+
+00:03:44.294 --> 00:03:47.717
+recarga, los permisos y el
+arranque. Declarar la función no
+
+00:03:47.717 --> 00:03:48.972
+inicia el periférico.
+
+00:03:49.612 --> 00:03:53.398
+Te propongo unir todo el recorrido.
+Usa el temporizador cero para
+
+00:03:53.398 --> 00:03:57.126
+solicitar una medida periódica. En
+el bucle principal inicia la
+
+00:03:57.126 --> 00:04:00.738
+conversión y comprueba cuándo
+termina. Escala el dato, separa
+
+00:04:00.738 --> 00:04:04.932
+decenas y unidades y suma el código
+del carácter cero a cada cifra para
+
+00:04:04.932 --> 00:04:08.544
+enviarla por la línea serie.
+Reserva el temporizador uno para
+
+00:04:08.544 --> 00:04:09.301
+los baudios.
+
+00:04:09.941 --> 00:04:13.741
+Para la entrada de media escala
+esperamos veinticinco décimas. La
+
+00:04:13.741 --> 00:04:17.775
+cifra dos se transforma en treinta
+y dos hexadecimal. La cifra cinco
+
+00:04:17.775 --> 00:04:21.458
+en treinta y cinco. Entre ellas
+envía una coma. Si el terminal
+
+00:04:21.458 --> 00:04:25.082
+muestra dos coma cinco, has unido
+correctamente la conversión
+
+00:04:25.082 --> 00:04:28.824
+numérica y la representación
+textual. Repite el ensayo en ambos
+
+00:04:28.824 --> 00:04:29.993
+extremos del rango.
+
+00:04:30.633 --> 00:04:34.184
+Para terminar, distribuye los datos
+del proyecto. Una tabla de
+
+00:04:34.184 --> 00:04:37.792
+segmentos que no cambia es
+candidata a memoria de programa. Un
+
+00:04:37.792 --> 00:04:41.056
+pequeño contador de acceso
+frecuente puede ir en memoria
+
+00:04:41.056 --> 00:04:44.549
+interna. Un búfer grande puede
+requerir datos externos si el
+
+00:04:44.549 --> 00:04:48.272
+dispositivo ofrece ese espacio.
+Verifica el mapa generado por el
+
+00:04:48.272 --> 00:04:50.620
+enlazador y reserva margen para la
+pila.
+
+00:04:51.260 --> 00:04:54.539
+Hemos pasado de seguir un byte
+entre memoria y acumulador a
+
+00:04:54.539 --> 00:04:57.929
+diseñar un sistema que mide,
+calcula y comunica. Cuando algo
+
+00:04:57.929 --> 00:05:01.319
+falle, formula una predicción
+pequeña y observable. Qué byte
+
+00:05:01.319 --> 00:05:04.932
+debería haber en memoria, qué nivel
+debería tener el pin, cuánto
+
+00:05:04.932 --> 00:05:08.600
+debería tardar. Elige un punto de
+medida y contrasta el resultado
+
+00:05:08.600 --> 00:05:10.267
+antes de cambiar el programa.

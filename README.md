@@ -1,6 +1,6 @@
-# Telecomunicaciones · 4to año, 1er semestre
+# Telecomunicaciones
 
-Sitio de estudio interactivo con las asignaturas del semestre: teoría explicada, animaciones,
+Sitio de estudio interactivo con las asignaturas de Telecomunicaciones: teoría explicada, animaciones,
 ejemplos resueltos, guías de clases prácticas y laboratorios, bibliografía con capítulo y página,
 software complementario y preguntas frecuentes.
 
@@ -15,6 +15,10 @@ software complementario y preguntas frecuentes.
 | Cálculo diferencial e integral | [`calculo-diferencial-e-integral/`](calculo-diferencial-e-integral/) |
 | Matemáticas para Telecom (10 cursos) | [`matematicas-para-telecom/`](matematicas-para-telecom/) |
 | Repaso de prerrequisitos | [`repaso/`](repaso/) |
+
+El portal organiza los módulos por área. Para incorporar una asignatura, añade su carpeta
+y enlázala desde la sección correspondiente de `index.html`. Conserva las rutas de los módulos
+existentes para que sigan funcionando los enlaces compartidos.
 
 ## Ver en local
 

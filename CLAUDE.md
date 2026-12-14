@@ -1,4 +1,4 @@
-# Telecomunicaciones 4to año · 1er semestre — Monorepo web
+# Telecomunicaciones — Monorepo web
 
 > Este archivo es el **contrato general** del proyecto. Cada asignatura tiene además su propio
 > `CLAUDE.md` con el contexto, el inventario de materiales y el **estado de avance**.
@@ -8,7 +8,7 @@
 ## 1. Objetivo
 
 Convertir las conferencias, clases prácticas, laboratorios, evaluaciones y bibliografía de las
-asignaturas del semestre en **sitios web didácticos** publicados en GitHub Pages.
+asignaturas de Telecomunicaciones en **sitios web didácticos** publicados en GitHub Pages.
 
 No se trata de "subir" los materiales: hay que **estudiarlos como un profesor experimentado** y
 producir algo mejor que el original para un estudiante universitario de Telecomunicaciones:
@@ -180,7 +180,7 @@ El repo es **público**. Los materiales fuente están **fuera** del repo a prop�
 | Asignatura | Estado | Notas |
 |---|---|---|
 | Líneas de Transmisión y Antenas | 🟡 Parte 1 completa | 5 temas (líneas, Smith, guías, planares, acoplamiento) + 17 widgets + `software/ltx`; Parte 2 (antenas) sin materiales |
-| Microcontroladores | 🟡 casi completa | 8 temas + AprendeMicro (12 videoclases, 3 exámenes) + simulador 8051 web + `software/mcs51calc`; faltan programas completos de CP3–CP8 |
+| Microcontroladores | 🟡 casi completa | 8 temas + AprendeMicro (12 clases, 3 exámenes, proyecto final) + simulador 8051 web + `software/mcs51calc`; faltan programas completos de CP3–CP8 |
 | Fundamentos de las Comunicaciones I | 🟡 casi completa | Temas I–III con 20 simuladores + `software/fc1`; faltan Conf. 14, más variantes de PP |
 | Redes 3 | ⬜ pendiente | solo estructura |
 | Gestión y Seguridad de Redes | ⬜ pendiente | solo estructura |
@@ -188,11 +188,15 @@ El repo es **público**. Los materiales fuente están **fuera** del repo a prop�
 | Cálculo diferencial e integral | ✅ completo | curso complementario propio: límites, derivadas e integrales + 3 simuladores |
 | Matemáticas para Telecom | ✅ completo | itinerario de 10 cursos con teoría, ejemplos, ejercicios y 5 interactivos compartidos en `assets/js/mate.js` |
 | Repaso de prerrequisitos | 🟡 iniciada | matemática, probabilidad, circuitos, electrónica digital y analógica, física EM |
-| Portal raíz + CI/CD | ✅ hecho | `index.html`, `assets/css/base.css`, workflow |
+| Portal raíz + CI/CD | ✅ hecho | Módulos por área en `index.html`, `assets/css/portal.css` y workflow de Pages |
 
 Leyenda: ✅ completo · 🟡 en progreso · ⬜ pendiente · ⛔ bloqueado.
 
 ## 12. Bitácora global
+
+- **2026-12-14** — El portal de Telecomunicaciones agrupa módulos por área y admite asignaturas
+  de cualquier año. Se mantienen las rutas existentes y las ubicaciones históricas de los
+  materiales internos. AprendeMicro pasa a 12 clases de más de cinco minutos cada una.
 
 - **2026-12-14** — Portal renovado con acceso a AprendeMicro, estilos aislados en
   `assets/css/portal.css`. La excepción de `.gitignore` se limita a los MP4 originales

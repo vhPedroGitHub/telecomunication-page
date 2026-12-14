@@ -1,70 +1,330 @@
 WEBVTT
 
-00:00:00.150 --> 00:00:04.360
-Ya sabemos enviar una letra. Ahora construiremos un sistema que recibe
+00:00:00.140 --> 00:00:04.247
+Ya sabemos enviar una letra. Ahora
+construiremos un sistema que recibe
 
-00:00:04.360 --> 00:00:08.629
-una orden, enciende el indicador y devuelve la orden como confirmación.
+00:00:04.247 --> 00:00:07.650
+una orden, enciende el indicador y
+devuelve la orden como
 
-00:00:08.629 --> 00:00:12.839
-Usaremos el carácter uno. Su código es cuarenta y nueve decimal, no el
+00:00:07.650 --> 00:00:11.757
+confirmación. Usaremos el carácter
+uno. Su código es cuarenta y nueve
 
-00:00:12.839 --> 00:00:13.491
-número uno.
+00:00:11.757 --> 00:00:13.341
+decimal, no el número uno.
 
-00:00:13.991 --> 00:00:17.974
-Recepción y transmisión comparten el vector serie. Al entrar hay que
+00:00:13.981 --> 00:00:17.689
+Piensa en una cerradura que compara
+el dibujo de una llave, no el
 
-00:00:17.974 --> 00:00:22.131
-averiguar qué bandera está activa. Leer el registro de datos obtiene el
+00:00:17.689 --> 00:00:21.226
+nombre que le damos. El carácter
+uno viaja como treinta y uno
 
-00:00:22.131 --> 00:00:26.403
-byte recibido. Escribir en la misma dirección carga un búfer distinto, el
+00:00:21.226 --> 00:00:25.162
+hexadecimal. El valor numérico uno
+es un byte distinto. Escribir los
 
-00:00:26.403 --> 00:00:27.269
+00:00:25.162 --> 00:00:28.813
+caracteres tres y uno envía dos
+bytes. Decide con precisión qué
+
+00:00:28.813 --> 00:00:31.836
+secuencia reconoce el receptor
+antes de programarlo.
+
+00:00:32.476 --> 00:00:36.360
+Recepción y transmisión comparten
+el vector serie. Al entrar hay que
+
+00:00:36.360 --> 00:00:40.302
+averiguar qué bandera está activa.
+Leer el registro de datos obtiene
+
+00:00:40.302 --> 00:00:43.957
+el byte recibido. Escribir en la
+misma dirección carga un búfer
+
+00:00:43.957 --> 00:00:45.614
+distinto, el de transmisión.
+
+00:00:46.254 --> 00:00:50.163
+Imagina dos bandejas de correo en
+la misma ventanilla. Cuando retiras
+
+00:00:50.163 --> 00:00:53.958
+una carta te dan la que acaba de
+llegar. Cuando entregas una carta
+
+00:00:53.958 --> 00:00:57.413
+va a la bandeja de salida. El
+sentido del acceso al registro
+
+00:00:57.413 --> 00:01:00.642
+selecciona cuál de los dos
+circuitos interviene. Leer el
+
+00:01:00.642 --> 00:01:03.021
+registro no inicia una nueva
+transmisión.
+
+00:01:03.661 --> 00:01:07.349
+El programa arranca en cero y salta
+por encima de los vectores.
+
+00:01:07.349 --> 00:01:10.803
+Colocamos el servicio serie en
+veintitrés hexadecimal y la
+
+00:01:10.803 --> 00:01:14.374
+inicialización en cuarenta
+hexadecimal. Configura el reloj y
+
+00:01:14.374 --> 00:01:18.237
+la recepción antes de habilitar
+interrupciones. El permiso global
+
+00:01:18.237 --> 00:01:21.925
+combinado con el permiso serie
+produce noventa hexadecimal. Si
+
+00:01:21.925 --> 00:01:25.438
+inviertes el orden podrías recibir
+una solicitud durante la
+
+00:01:25.438 --> 00:01:26.316
+configuración.
+
+00:01:26.956 --> 00:01:31.146
+Nuestro protocolo acepta únicamente
+el carácter uno. La rutina borra la
+
+00:01:31.146 --> 00:01:35.158
+bandera de recepción, compara el
+dato y solo entonces pone el pin a
+
+00:01:35.158 --> 00:01:39.407
+cero y responde. El acumulador y el
+estado se reservan para esta rutina
+
+00:01:39.407 --> 00:01:41.885
+porque el programa principal solo
+espera.
+
+00:01:42.525 --> 00:01:46.146
+Recibimos el carácter cero. Al
+entrar, la bandera de recepción
+
+00:01:46.146 --> 00:01:49.884
+está activa. La limpiamos y
+recuperamos el byte. La comparación
+
+00:01:49.884 --> 00:01:53.738
+encuentra treinta hexadecimal en
+lugar de treinta y uno. El salto
+
+00:01:53.738 --> 00:01:57.534
+nos lleva al retorno. Ninguna
+instrucción de esta ruta cambia el
+
+00:01:57.534 --> 00:02:00.571
+indicador ni escribe en el registro
 de transmisión.
 
-00:00:27.769 --> 00:00:32.057
-Nuestro protocolo acepta únicamente el carácter uno. La rutina borra la
+00:02:01.211 --> 00:02:05.148
+Si la comparación encuentra el uno,
+la ejecución continúa. Bajamos el
 
-00:00:32.057 --> 00:00:36.525
-bandera de recepción, compara el dato y solo entonces pone el pin a cero y
+00:02:05.148 --> 00:02:08.857
+primer pin del puerto uno para
+activar el indicador y escribimos
 
-00:00:36.525 --> 00:00:40.813
-responde. El acumulador y el estado se reservan para esta rutina porque
+00:02:08.857 --> 00:02:12.452
+el mismo byte en la salida serie.
+Podemos regresar al programa
 
-00:00:40.813 --> 00:00:42.838
-el programa principal solo espera.
+00:02:12.452 --> 00:02:16.389
+principal mientras los bits salen
+por el cable. Cuando el transmisor
 
-00:00:43.338 --> 00:00:47.521
-Abre la práctica. Pulsa Ejecutar. El temporizador genera la velocidad de
+00:02:16.389 --> 00:02:19.813
+indique que podemos continuar,
+habrá una segunda solicitud.
 
-00:00:47.521 --> 00:00:51.761
-la clase anterior. Hemos habilitado la interrupción serie y la recepción.
+00:02:20.453 --> 00:02:24.315
+Supón que ambas banderas están
+activas al entrar. Nuestro ejemplo
 
-00:00:51.761 --> 00:00:55.887
-Busca la entrada del terminal. El puerto uno empieza con todos sus bits
+00:02:24.315 --> 00:02:27.999
+prueba primero recepción y retorna
+tras atenderla. Como la de
 
-00:00:55.887 --> 00:00:56.231
-altos.
+00:02:27.999 --> 00:02:31.326
+transmisión sigue activa, se
+solicitará otra entrada al
 
-00:00:56.731 --> 00:01:00.720
-Escribe el carácter cero y pulsa el botón de envío al micro. No debe
+00:02:31.326 --> 00:02:35.128
+servicio. Otra estrategia es
+comprobar ambas por separado antes
 
-00:01:00.720 --> 00:01:04.304
-aparecer un eco transmitido ni cambiar el pin. Al terminar el
+00:02:35.128 --> 00:02:39.228
+de salir. Si varios módulos usan el
+acumulador o el acarreo, protege
 
-00:01:04.304 --> 00:01:08.409
-servicio, la bandera queda limpia y el programa espera una nueva orden.
+00:02:39.228 --> 00:02:40.654
+también esos registros.
 
-00:01:08.909 --> 00:01:13.178
-Envía ahora el carácter uno y pulsa Pausa tras recibir el eco. Comprueba
+00:02:41.294 --> 00:02:45.205
+Abre la práctica. Pulsa Ejecutar.
+El temporizador genera la velocidad
 
-00:01:13.178 --> 00:01:17.272
-el bit cero del puerto uno. Cuando termina de enviar, el mismo vector
+00:02:45.205 --> 00:02:48.776
+de la clase anterior. Hemos
+habilitado la interrupción serie y
 
-00:01:17.272 --> 00:01:20.956
-atiende la bandera de transmisión y la borra. Sin esa limpieza
+00:02:48.776 --> 00:02:52.800
+la recepción. Busca la entrada del
+terminal. El puerto uno empieza con
 
-00:01:20.956 --> 00:01:23.295
-entraríamos una y otra vez en la rutina.
+00:02:52.800 --> 00:02:54.047
+todos sus bits altos.
+
+00:02:54.687 --> 00:02:58.571
+Escribe el carácter cero y pulsa el
+botón de envío al micro. No debe
+
+00:02:58.571 --> 00:03:02.112
+aparecer un eco transmitido ni
+cambiar el pin. Al terminar el
+
+00:03:02.112 --> 00:03:06.225
+servicio, la bandera queda limpia y
+el programa espera una nueva orden.
+
+00:03:06.865 --> 00:03:10.456
+Envía ahora el carácter uno y pulsa
+Pausa tras recibir el eco.
+
+00:03:10.456 --> 00:03:14.336
+Comprueba el bit cero del puerto
+uno. Cuando termina de enviar, el
+
+00:03:14.336 --> 00:03:18.216
+mismo vector atiende la bandera de
+transmisión y la borra. Sin esa
+
+00:03:18.216 --> 00:03:21.112
+limpieza entraríamos una y otra vez
+en la rutina.
+
+00:03:21.752 --> 00:03:25.064
+Para que el cero apague el
+indicador, cambia la comparación
+
+00:03:25.064 --> 00:03:29.050
+actual. Si el dato difiere de uno,
+salta a una segunda comparación con
+
+00:03:29.050 --> 00:03:32.530
+el carácter cero. Solo cuando
+coincida, pon el pin a uno. Haz
+
+00:03:32.530 --> 00:03:36.348
+converger las dos rutas válidas en
+la instrucción de eco. Prueba la
+
+00:03:36.348 --> 00:03:40.502
+secuencia uno, letra equis y cero.
+La letra intermedia no debe responder.
+
+00:03:41.142 --> 00:03:45.044
+Si el programa principal deja de
+procesar mensajes durante cincuenta
+
+00:03:45.044 --> 00:03:48.946
+milisegundos, a ciento veinte bytes
+por segundo podrían llegar seis
+
+00:03:48.946 --> 00:03:52.504
+bytes. Un único registro no basta.
+Un servicio corto puede ir
+
+00:03:52.504 --> 00:03:56.061
+guardando datos en una cola
+circular. Dimensiona la capacidad
+
+00:03:56.061 --> 00:03:59.849
+útil con margen y define qué harás
+si se llena. Evita esperar una
+
+00:03:59.849 --> 00:04:02.603
+transmisión completa dentro de la
+interrupción.
+
+00:04:03.243 --> 00:04:06.702
+Una extensión didáctica consiste en
+transmitir la orden y su
+
+00:04:06.702 --> 00:04:10.507
+complemento. Para treinta y uno
+hexadecimal, el complemento es ce
+
+00:04:10.507 --> 00:04:14.486
+e. Una operación exclusiva entre
+ambos debe dar ocho unos. Si cambia
+
+00:04:14.486 --> 00:04:18.291
+un único bit de cualquiera de los
+dos bytes, la prueba falla. Dos
+
+00:04:18.291 --> 00:04:22.211
+cambios coincidentes pueden pasar
+inadvertidos. Es una comprobación
+
+00:04:22.211 --> 00:04:23.422
+de errores limitada.
+
+00:04:24.062 --> 00:04:28.141
+El primer byte se guarda y cambia
+el estado del receptor. El segundo
+
+00:04:28.141 --> 00:04:31.980
+se compara con la orden almacenada.
+Solo si ambos concuerdan se
+
+00:04:31.980 --> 00:04:35.819
+modifica la salida. Si nunca llega
+el segundo, un tiempo límite
+
+00:04:35.819 --> 00:04:39.478
+permite descartar el mensaje
+incompleto. Así cada entrada al
+
+00:04:39.478 --> 00:04:43.316
+servicio hace poco trabajo y el
+programa principal puede seguir
+
+00:04:43.316 --> 00:04:44.816
+atendiendo otras tareas.
+
+00:04:45.456 --> 00:04:49.314
+Un eco confirma que el programa
+reconoció la orden y respondió. No
+
+00:04:49.314 --> 00:04:53.113
+demuestra que el diodo físico esté
+funcionando. Para verificarlo
+
+00:04:53.113 --> 00:04:56.504
+tendrías que medir la salida o
+incorporar realimentación.
+
+00:04:56.504 --> 00:05:00.420
+Distingue siempre el dato recibido,
+la decisión lógica y su efecto
+
+00:05:00.420 --> 00:05:04.804
+físico. Esa separación nos ayudará
+a trasladar el programa al lenguaje ce.
