@@ -1,370 +1,123 @@
 WEBVTT
 
-00:00:00.140 --> 00:00:03.571
-¿Por qué el contador de programa
-salta de cero a dos si solo
+00:00:00.140 --> 00:00:03.604
+Bienvenido a Aprende Micro. Soy
+Bit. En este curso vamos a
 
-00:00:03.571 --> 00:00:07.289
-ejecutamos una instrucción? Para
-verlo por dentro, vamos a sumar
+00:00:03.604 --> 00:00:07.486
+descubrir cómo programar pequeños
+dispositivos electrónicos. Hoy
 
-00:00:07.289 --> 00:00:10.891
-cinco y tres con el ochenta
-cincuenta y uno. Antes de tocar el
+00:00:07.486 --> 00:00:11.428
+empezamos desde cero. Imagina una
+lámpara que se enciende sola al
 
-00:00:10.891 --> 00:00:12.893
-teclado, distingue tres funciones.
-
-00:00:13.533 --> 00:00:17.406
-Imagina que quieres encender un
-indicador cuando una medida supera
-
-00:00:17.406 --> 00:00:21.572
-un límite. Hacen falta tres cosas.
-Una entrada para recibir la medida,
-
-00:00:21.572 --> 00:00:24.800
-una operación para tomar la
-decisión y una salida para
-
-00:00:24.800 --> 00:00:28.907
-comunicarla. Acabamos de describir
-un sistema completo. ¿Qué parte de
-
-00:00:28.907 --> 00:00:31.196
-ese trabajo corresponde al
-procesador?
-
-00:00:31.836 --> 00:00:35.245
-Vamos a retirar la cubierta del
-chip. Este modelo en tres
-
-00:00:35.245 --> 00:00:39.490
-dimensiones representa funciones y
-conexiones lógicas. La distribución
-
-00:00:39.490 --> 00:00:43.258
-física del silicio puede ser
-distinta. En el centro tenemos el
-
-00:00:43.258 --> 00:00:46.846
-procesador. A su alrededor,
-memorias y circuitos que pueden
-
-00:00:46.846 --> 00:00:50.733
-trabajar mientras el procesador
-ejecuta otras instrucciones. Eso
-
-00:00:50.733 --> 00:00:53.723
-permite reunir todo el sistema en
-una sola pieza.
-
-00:00:54.363 --> 00:00:58.358
-En el modelo clásico, la memoria
-interna de programa contiene cuatro
-
-00:00:58.358 --> 00:01:01.941
-mil noventa y seis bytes. Allí
-residen las instrucciones. Al
-
-00:01:01.941 --> 00:01:05.818
-quitar la alimentación queremos
-conservarlas. Piensa en la receta
-
-00:01:05.818 --> 00:01:09.637
-de un cálculo. Si cada vez que
-apagas el equipo desapareciera la
+00:00:11.428 --> 00:00:15.430
+anochecer. Si nadie toca el
+interruptor, ¿quién toma esa decisión?
 
-00:01:09.637 --> 00:01:13.220
-receta, el aparato no podría volver
-a funcionar por sí solo.
+00:00:16.070 --> 00:00:19.515
+Un sensor detecta la luz del
+ambiente. Un pequeño circuito
 
-00:01:13.860 --> 00:01:17.105
-En cambio, una lectura de
-temperatura puede cambiar cada
-
-00:01:17.105 --> 00:01:20.814
-segundo. Guardamos la muestra en
-memoria de trabajo. La versión
-
-00:01:20.814 --> 00:01:24.755
-original tiene ciento veintiocho
-bytes de memoria interna de datos.
-
-00:01:24.755 --> 00:01:28.695
-Tras un reinicio, inicializa las
-variables antes de utilizarlas. No
-
-00:01:28.695 --> 00:01:32.462
-deduzcas que todas valen cero al
-mirar un ejemplo del simulador.
-
-00:01:33.102 --> 00:01:36.709
-Los puertos son el punto de
-contacto con el exterior. Supón que
-
-00:01:36.709 --> 00:01:40.717
-llegan ocho niveles lógicos por el
-puerto uno. Leerlos juntos produce
-
-00:01:40.717 --> 00:01:44.381
-un byte. El procesador puede
-transformarlo y escribir otro byte
-
-00:01:44.381 --> 00:01:48.045
-en el puerto dos. Cada bit de esa
-escritura puede controlar una
-
-00:01:48.045 --> 00:01:51.767
-salida diferente. Volveremos a esto
-al conectar un visualizador.
-
-00:01:52.407 --> 00:01:56.346
-La dirección indica qué posición de
-memoria interesa. Por el bus de
-
-00:01:56.346 --> 00:02:00.108
-datos viaja su contenido. Las
-señales de control indican cuándo
-
-00:02:00.108 --> 00:02:03.753
-leer o escribir. La unidad de
-control interpreta el código de
-
-00:02:03.753 --> 00:02:06.163
-operación y organiza cada
-transferencia.
-
-00:02:06.803 --> 00:02:10.579
-Sigamos la primera instrucción del
-programa. Tras el reinicio, el
-
-00:02:10.579 --> 00:02:14.064
-contador apunta a la dirección
-cero. Fíjate en el recorrido
-
-00:02:14.064 --> 00:02:18.015
-iluminado. El contador aporta la
-dirección y la memoria devuelve el
-
-00:02:18.015 --> 00:02:22.023
-byte setenta y cuatro hexadecimal.
-El número de la posición y lo que
-
-00:02:22.023 --> 00:02:24.637
-hay en esa posición son dos cosas
-distintas.
-
-00:02:25.277 --> 00:02:29.444
-La unidad de control interpreta ese
-byte. En el repertorio del ochenta
-
-00:02:29.444 --> 00:02:33.432
-cincuenta y uno, significa que
-debemos cargar el acumulador con un
-
-00:02:33.432 --> 00:02:37.182
-dato que viene a continuación.
-Todavía no sabemos qué dato es.
-
-00:02:37.182 --> 00:02:41.230
-Necesitamos consultar la posición
-uno. Este segundo acceso completa
-
-00:02:41.230 --> 00:02:42.897
-la información que faltaba.
-
-00:02:43.537 --> 00:02:47.305
-Ahora la memoria devuelve cinco. La
-unidad de control habilita la
-
-00:02:47.305 --> 00:02:51.072
-escritura en el acumulador y el
-valor queda almacenado. No se ha
-
-00:02:51.072 --> 00:02:55.071
-sumado nada. El cinco sustituye al
-contenido anterior. Como ya hemos
-
-00:02:55.071 --> 00:02:58.665
-consumido las posiciones cero y
-uno, la siguiente instrucción
-
-00:02:58.665 --> 00:03:00.346
-comienza en la posición dos.
-
-00:03:00.986 --> 00:03:05.016
-Los registros guardan valores cerca
-de la unidad aritmética y lógica.
-
-00:03:05.016 --> 00:03:08.870
-En nuestra suma, el acumulador
-aporta el primer operando y recibe
-
-00:03:08.870 --> 00:03:12.374
-el resultado. El contador de
-programa, en cambio, guarda la
-
-00:03:12.374 --> 00:03:14.593
-dirección del próximo byte de
-código.
-
-00:03:15.233 --> 00:03:18.987
-En la posición dos encontramos el
-código de suma inmediata. En la
-
-00:03:18.987 --> 00:03:22.683
-tres está el segundo operando.
-Sigue las dos rutas. Una trae el
-
-00:03:22.683 --> 00:03:26.668
-cinco del acumulador y la otra trae
-el tres desde la instrucción. Se
-
-00:03:26.668 --> 00:03:30.826
-encuentran en la unidad aritmética.
-El resultado vuelve al acumulador y
-
-00:03:30.826 --> 00:03:33.771
-los indicadores describen
-propiedades del cálculo.
-
-00:03:34.411 --> 00:03:38.253
-Veamos por qué aparece un ocho.
-Empezamos por la derecha. Uno más
-
-00:03:38.253 --> 00:03:42.450
-uno produce cero y llevamos uno. En
-la siguiente columna sumamos cero,
-
-00:03:42.450 --> 00:03:46.351
-uno y ese acarreo. Vuelve a salir
-cero con acarreo. En la tercera
-
-00:03:46.351 --> 00:03:50.666
-ocurre lo mismo. El uno termina en
-la cuarta columna, cuyo peso es ocho.
-
-00:03:51.306 --> 00:03:55.108
-Las flechas explican dependencias.
-No representan pulsos de reloj
-
-00:03:55.108 --> 00:03:58.911
-individuales. En el chip clásico a
-doce megahercios, un ciclo de
-
-00:03:58.911 --> 00:04:03.005
-máquina dura un microsegundo. Tanto
-la carga inmediata del acumulador
-
-00:04:03.005 --> 00:04:07.217
-como esta suma tardan un ciclo cada
-una, aunque ambas ocupan dos bytes.
-
-00:04:07.217 --> 00:04:10.142
-En otros modelos la relación con el
-reloj cambia.
-
-00:04:10.782 --> 00:04:14.446
-Abre la práctica en el simulador
-web. Pulsa Ensamblar y mira el
-
-00:04:14.446 --> 00:04:18.227
-listado. En la dirección cero, el
-primer byte indica que vamos a
-
-00:04:18.227 --> 00:04:22.124
-cargar el acumulador con un valor
-inmediato. El segundo byte es el
-
-00:04:22.124 --> 00:04:22.938
-propio cinco.
-
-00:04:23.578 --> 00:04:27.125
-Pulsa Paso una vez. Busca el
-registro A en Procesador. Ahora
-
-00:04:27.125 --> 00:04:31.203
-contiene cinco. El contador apunta
-a dos porque acabamos de consumir
-
-00:04:31.203 --> 00:04:34.927
-dos bytes. La longitud de la
-instrucción y el tiempo que tarda
-
-00:04:34.927 --> 00:04:36.523
-son dos medidas distintas.
-
-00:04:37.163 --> 00:04:41.013
-Pulsa Paso otra vez. El acumulador
-vale ocho y el contador llega a
-
-00:04:41.013 --> 00:04:44.922
-cuatro. Con Atrás recuperas el
-estado anterior. Cambia el tres por
-
-00:04:44.922 --> 00:04:48.656
-un cuatro, vuelve a ensamblar y
-comprueba qué registro cambia y
-
-00:04:48.656 --> 00:04:50.173
-cuál sigue la misma ruta.
-
-00:04:50.813 --> 00:04:54.875
-Prueba un tercer paso. El contador
-sigue en cuatro. ¿Se ha detenido el
-
-00:04:54.875 --> 00:04:58.880
-procesador? Mira los ciclos. Siguen
-aumentando. El salto corto ocupa
-
-00:04:58.880 --> 00:05:02.884
-dos bytes y suma un desplazamiento
-de menos dos a la dirección seis.
-
-00:05:02.884 --> 00:05:06.831
-El destino vuelve a ser cuatro. Es
-un bucle que se mantiene ocupado
-
-00:05:06.831 --> 00:05:07.643
-para siempre.
-
-00:05:08.283 --> 00:05:11.674
-Para terminar, cambia los dos
-operandos. Carga doscientos
-
-00:05:11.674 --> 00:05:15.958
-cincuenta y cinco y suma uno. Antes
-de avanzar, piensa dónde guardarías
-
-00:05:15.958 --> 00:05:19.528
-el noveno bit. En ocho posiciones
-solo caben los ocho ceros
-
-00:05:19.528 --> 00:05:23.633
-inferiores. Al ejecutar verás el
-acumulador a cero y el indicador de
-
-00:05:23.633 --> 00:05:27.738
-acarreo a uno. En la próxima clase
-veremos dónde vive ese indicador.
-
-00:05:28.378 --> 00:05:32.373
-Reconstruye nuestro recorrido sin
-mirar el código fuente. El contador
-
-00:05:32.373 --> 00:05:36.484
-selecciona los bytes. La unidad de
-control interpreta la operación. El
-
-00:05:36.484 --> 00:05:40.189
-acumulador conserva el cinco y
-recibe el ocho al regresar de la
-
-00:05:40.189 --> 00:05:44.184
-unidad aritmética. El salto final
-cambia el flujo. Si sabes predecir
-
-00:05:44.184 --> 00:05:48.237
-el próximo contador y el dato que
-cambiará, ya puedes leer una traza.
+00:00:19.515 --> 00:00:23.674
+recibe la medida y la compara con
+un límite que nosotros elegimos. Si
+
+00:00:23.674 --> 00:00:27.654
+hay poca luz, envía la orden de
+encender. Cuando amanece, vuelve a
+
+00:00:27.654 --> 00:00:31.396
+comparar y ordena apagar. Acabas de
+ver tres acciones. Recibir
+
+00:00:31.396 --> 00:00:33.238
+información, decidir y actuar.
+
+00:00:33.878 --> 00:00:37.788
+Hoy vamos a separar las tareas de
+la lámpara para entender qué hace
+
+00:00:37.788 --> 00:00:41.580
+un procesador. Es la parte que
+ejecuta las órdenes. Necesita una
+
+00:00:41.580 --> 00:00:45.723
+memoria donde buscar esas órdenes y
+una forma de recibir la medida del
+
+00:00:45.723 --> 00:00:49.400
+sensor y comunicar su decisión.
+Vamos a seguir el camino de la
+
+00:00:49.400 --> 00:00:51.792
+información sin escribir código
+todavía.
+
+00:00:52.432 --> 00:00:56.279
+Piensa en una receta. Cada paso
+pide una acción concreta. Para la
+
+00:00:56.279 --> 00:01:00.066
+máquina, un paso elemental se llama
+instrucción. El conjunto de
+
+00:01:00.066 --> 00:01:03.853
+instrucciones es el programa. La
+memoria conserva la receta, el
+
+00:01:03.853 --> 00:01:07.581
+procesador ejecuta los pasos y las
+entradas y salidas permiten
+
+00:01:07.581 --> 00:01:11.132
+comunicarse con el exterior. Al
+procesador también lo verás
+
+00:01:11.132 --> 00:01:13.440
+identificado con las letras ce, pe,
+u.
+
+00:01:14.080 --> 00:01:17.888
+Imagina que el sensor entrega un
+número entre cero y cien. Cuanto
+
+00:01:17.888 --> 00:01:21.638
+más oscuro está, menor es el
+número. Elige treinta como límite.
+
+00:01:21.638 --> 00:01:25.797
+Si llega veintinueve, enciendes. Si
+llega treinta y uno, apagas. ¿Y si
+
+00:01:25.797 --> 00:01:29.605
+llega exactamente treinta? Como la
+regla dice menor que treinta,
+
+00:01:29.605 --> 00:01:33.765
+también apagas. Probar justo en la
+frontera ayuda a encontrar errores.
+
+00:01:34.405 --> 00:01:37.882
+Hay un fallo en nuestra receta. Si
+solo se ejecuta una vez al
+
+00:01:37.882 --> 00:01:41.586
+anochecer, la luz seguirá encendida
+al amanecer. Para corregirlo
+
+00:01:41.586 --> 00:01:45.177
+volvemos al primer paso después de
+actuar. A esa repetición la
+
+00:01:45.177 --> 00:01:48.711
+llamamos bucle. Ya tenemos un
+sistema que recibe información,
+
+00:01:48.711 --> 00:01:52.415
+ejecuta un programa y responde al
+entorno. En el siguiente vídeo
+
+00:01:52.415 --> 00:01:54.410
+veremos cómo representa los datos.

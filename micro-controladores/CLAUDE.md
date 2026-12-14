@@ -84,7 +84,7 @@ Citar siempre capítulo + epígrafe + páginas verificadas con `pdftotext`.
 | `index.html` | portada: temas, plan por encuentros, mapa C/CP/LAB, evaluación, uso de IA (C0), bibliografía, software (MCU 8051 IDE, SDCC, Proteus, mcs51calc), prerrequisitos, FAQ |
 | `simulador.html` + `js/sim8051.js` + `js/simui.js` + `css/sim.css` | **simulador 8051**: ensamblador (ORG/EQU/DB/DW/END, HIGH/LOW, $, alias EQU de registros y bits; JMP/CALL → LJMP/LCALL), CPU completa (255 códigos, ciclos reales), timers 0/1 (modos 0–3), IT con 2 niveles y bits L/H, UART (temporización con TH1/SMOD), puertos latch AND externo, paso atrás, breakpoints, 7 seg, frecuencímetro, terminal, .hex. Ejemplos del curso (`?ej=N`) y 12 prácticas guiadas (`?lab=1` a `?lab=12`) y voltímetro serie (`?lab=proyecto`). |
 | `temas/t1…t8-*.html` + `js/micro.js` + `css/micro.css` | 8 temas con 15 widgets (fetch-execute, bits/bancos, codificador, demoras, LED, UC→UI, 7 seg, teclado, motor de paso, IE/IP/TMOD/SCON, prioridades, timers, baudios, trama UART) |
-| `aprendemicro/` + `js/labs.js` | Itinerario con Bit. 12 clases con 215 capítulos en total, 36 ejercicios, 3 exámenes de 4 preguntas, notas locales y prácticas en el IDE. |
+| `aprendemicro/` + `js/labs.js` | Itinerario con Bit. 12 clases con 15 vídeos y 231 capítulos en total, 36 ejercicios, 3 exámenes de 4 preguntas, notas locales y prácticas en el IDE. |
 | `software/mcs51calc/` | CLI Python (timer, baud, demora, seg7, ui, led) + pruebas |
 
 Pruebas del núcleo: en el scratchpad se ensamblaron los programas del curso y se compararon códigos
@@ -122,6 +122,11 @@ cap. 3 «3-n» = PDF 108+n · SDCC 3.2.1: +1 · el PDF «Mazidi» son **diaposit
 - Vídeos de clases (07-Videos) no revisados.
 
 ## Bitácora
+
+- **2026-12-14** — Primera clase en cuatro vídeos de unos 11 minutos en total con introducción narrada, ejemplo de la
+  lámpara, interruptores binarios y explicación de la memoria antes del programa. Las siete
+  clases que incluían el modelo tridimensional usan ahora diagramas animados 2D. Se mantiene
+  el progreso salvo la posición de la clase 1, cuyo montaje cambió.
 
 - **2026-12-14** — Ampliación de AprendeMicro a 64 min 22 s (215 capítulos). Kokoro ef_dora,
   modelo funcional de 9 bloques renderizado con OpenGL, diagramas, ejemplos resueltos,

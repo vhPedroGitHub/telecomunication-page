@@ -180,7 +180,7 @@ El repo es **público**. Los materiales fuente están **fuera** del repo a prop�
 | Asignatura | Estado | Notas |
 |---|---|---|
 | Líneas de Transmisión y Antenas | 🟡 Parte 1 completa | 5 temas (líneas, Smith, guías, planares, acoplamiento) + 17 widgets + `software/ltx`; Parte 2 (antenas) sin materiales |
-| Microcontroladores | 🟡 casi completa | 8 temas + AprendeMicro (12 clases, 3 exámenes, proyecto final) + simulador 8051 web + `software/mcs51calc`; faltan programas completos de CP3–CP8 |
+| Microcontroladores | 🟡 casi completa | 8 temas + AprendeMicro (12 clases en 2D, 3 exámenes, proyecto final) + simulador 8051 web + `software/mcs51calc`; faltan programas completos de CP3–CP8 |
 | Fundamentos de las Comunicaciones I | 🟡 casi completa | Temas I–III con 20 simuladores + `software/fc1`; faltan Conf. 14, más variantes de PP |
 | Redes 3 | ⬜ pendiente | solo estructura |
 | Gestión y Seguridad de Redes | ⬜ pendiente | solo estructura |
@@ -193,6 +193,9 @@ El repo es **público**. Los materiales fuente están **fuera** del repo a prop�
 Leyenda: ✅ completo · 🟡 en progreso · ⬜ pendiente · ⛔ bloqueado.
 
 ## 12. Bitácora global
+
+- **2026-12-14** — Actualizado el acceso del portal a AprendeMicro para presentar la nueva
+  introducción desde cero y la serie con animaciones en dos dimensiones.
 
 - **2026-12-14** — El portal de Telecomunicaciones agrupa módulos por área y admite asignaturas
   de cualquier año. Se mantienen las rutas existentes y las ubicaciones históricas de los

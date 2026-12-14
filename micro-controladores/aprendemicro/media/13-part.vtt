@@ -1,0 +1,239 @@
+WEBVTT
+
+00:00:00.140 --> 00:00:03.633
+Ya podemos leer nuestro primer
+programa. La primera línea pide
+
+00:00:03.633 --> 00:00:07.296
+guardar cinco en el acumulador. La
+segunda pide sumarle tres. La
+
+00:00:07.296 --> 00:00:11.071
+almohadilla indica que usamos el
+número que aparece justo después.
+
+00:00:11.071 --> 00:00:14.959
+Esta forma de escribir las órdenes
+se llama lenguaje ensamblador. El
+
+00:00:14.959 --> 00:00:18.396
+ensamblador las traduce a los bytes
+que entiende la máquina.
+
+00:00:19.036 --> 00:00:22.812
+Sigamos la primera instrucción del
+programa. Tras el reinicio, el
+
+00:00:22.812 --> 00:00:26.297
+contador apunta a la dirección
+cero. Fíjate en el recorrido
+
+00:00:26.297 --> 00:00:30.248
+iluminado. El contador aporta la
+dirección y la memoria devuelve el
+
+00:00:30.248 --> 00:00:34.256
+byte setenta y cuatro hexadecimal.
+El número de la posición y lo que
+
+00:00:34.256 --> 00:00:36.870
+hay en esa posición son dos cosas
+distintas.
+
+00:00:37.510 --> 00:00:41.677
+La unidad de control interpreta ese
+byte. En el repertorio del ochenta
+
+00:00:41.677 --> 00:00:45.665
+cincuenta y uno, significa que
+debemos cargar el acumulador con un
+
+00:00:45.665 --> 00:00:49.415
+dato que viene a continuación.
+Todavía no sabemos qué dato es.
+
+00:00:49.415 --> 00:00:53.463
+Necesitamos consultar la posición
+uno. Este segundo acceso completa
+
+00:00:53.463 --> 00:00:55.130
+la información que faltaba.
+
+00:00:55.770 --> 00:00:59.538
+Ahora la memoria devuelve cinco. La
+unidad de control habilita la
+
+00:00:59.538 --> 00:01:03.305
+escritura en el acumulador y el
+valor queda almacenado. No se ha
+
+00:01:03.305 --> 00:01:07.304
+sumado nada. El cinco sustituye al
+contenido anterior. Como ya hemos
+
+00:01:07.304 --> 00:01:10.898
+consumido las posiciones cero y
+uno, la siguiente instrucción
+
+00:01:10.898 --> 00:01:12.579
+comienza en la posición dos.
+
+00:01:13.219 --> 00:01:16.973
+En la posición dos encontramos el
+código de suma inmediata. En la
+
+00:01:16.973 --> 00:01:20.669
+tres está el segundo operando.
+Sigue las dos rutas. Una trae el
+
+00:01:20.669 --> 00:01:24.654
+cinco del acumulador y la otra trae
+el tres desde la instrucción. Se
+
+00:01:24.654 --> 00:01:28.812
+encuentran en la unidad aritmética.
+El resultado vuelve al acumulador y
+
+00:01:28.812 --> 00:01:31.757
+los indicadores describen
+propiedades del cálculo.
+
+00:01:32.397 --> 00:01:36.239
+Veamos por qué aparece un ocho.
+Empezamos por la derecha. Uno más
+
+00:01:36.239 --> 00:01:40.436
+uno produce cero y llevamos uno. En
+la siguiente columna sumamos cero,
+
+00:01:40.436 --> 00:01:44.337
+uno y ese acarreo. Vuelve a salir
+cero con acarreo. En la tercera
+
+00:01:44.337 --> 00:01:48.652
+ocurre lo mismo. El uno termina en
+la cuarta columna, cuyo peso es ocho.
+
+00:01:49.292 --> 00:01:53.094
+Las flechas explican dependencias.
+No representan pulsos de reloj
+
+00:01:53.094 --> 00:01:56.897
+individuales. En el chip clásico a
+doce megahercios, un ciclo de
+
+00:01:56.897 --> 00:02:00.991
+máquina dura un microsegundo. Tanto
+la carga inmediata del acumulador
+
+00:02:00.991 --> 00:02:05.203
+como esta suma tardan un ciclo cada
+una, aunque ambas ocupan dos bytes.
+
+00:02:05.203 --> 00:02:08.128
+En otros modelos la relación con el
+reloj cambia.
+
+00:02:08.768 --> 00:02:12.432
+Abre la práctica en el simulador
+web. Pulsa Ensamblar y mira el
+
+00:02:12.432 --> 00:02:16.213
+listado. En la dirección cero, el
+primer byte indica que vamos a
+
+00:02:16.213 --> 00:02:20.110
+cargar el acumulador con un valor
+inmediato. El segundo byte es el
+
+00:02:20.110 --> 00:02:20.924
+propio cinco.
+
+00:02:21.564 --> 00:02:25.111
+Pulsa Paso una vez. Busca el
+registro A en Procesador. Ahora
+
+00:02:25.111 --> 00:02:29.189
+contiene cinco. El contador apunta
+a dos porque acabamos de consumir
+
+00:02:29.189 --> 00:02:32.913
+dos bytes. La longitud de la
+instrucción y el tiempo que tarda
+
+00:02:32.913 --> 00:02:34.509
+son dos medidas distintas.
+
+00:02:35.149 --> 00:02:38.999
+Pulsa Paso otra vez. El acumulador
+vale ocho y el contador llega a
+
+00:02:38.999 --> 00:02:42.908
+cuatro. Con Atrás recuperas el
+estado anterior. Cambia el tres por
+
+00:02:42.908 --> 00:02:46.642
+un cuatro, vuelve a ensamblar y
+comprueba qué registro cambia y
+
+00:02:46.642 --> 00:02:48.159
+cuál sigue la misma ruta.
+
+00:02:48.799 --> 00:02:52.861
+Prueba un tercer paso. El contador
+sigue en cuatro. ¿Se ha detenido el
+
+00:02:52.861 --> 00:02:56.866
+procesador? Mira los ciclos. Siguen
+aumentando. El salto corto ocupa
+
+00:02:56.866 --> 00:03:00.870
+dos bytes y suma un desplazamiento
+de menos dos a la dirección seis.
+
+00:03:00.870 --> 00:03:04.817
+El destino vuelve a ser cuatro. Es
+un bucle que se mantiene ocupado
+
+00:03:04.817 --> 00:03:05.629
+para siempre.
+
+00:03:06.269 --> 00:03:09.660
+Para terminar, cambia los dos
+operandos. Carga doscientos
+
+00:03:09.660 --> 00:03:13.944
+cincuenta y cinco y suma uno. Antes
+de avanzar, piensa dónde guardarías
+
+00:03:13.944 --> 00:03:17.514
+el noveno bit. En ocho posiciones
+solo caben los ocho ceros
+
+00:03:17.514 --> 00:03:21.619
+inferiores. Al ejecutar verás el
+acumulador a cero y el indicador de
+
+00:03:21.619 --> 00:03:25.724
+acarreo a uno. En la próxima clase
+veremos dónde vive ese indicador.
+
+00:03:26.364 --> 00:03:30.359
+Reconstruye nuestro recorrido sin
+mirar el código fuente. El contador
+
+00:03:30.359 --> 00:03:34.470
+selecciona los bytes. La unidad de
+control interpreta la operación. El
+
+00:03:34.470 --> 00:03:38.175
+acumulador conserva el cinco y
+recibe el ocho al regresar de la
+
+00:03:38.175 --> 00:03:42.170
+unidad aritmética. El salto final
+cambia el flujo. Si sabes predecir
+
+00:03:42.170 --> 00:03:46.223
+el próximo contador y el dato que
+cambiará, ya puedes leer una traza.

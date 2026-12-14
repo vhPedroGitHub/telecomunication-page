@@ -1,0 +1,157 @@
+WEBVTT
+
+00:00:00.140 --> 00:00:04.052
+La lámpara tiene dos estados, pero
+el sensor nos entrega muchas
+
+00:00:04.052 --> 00:00:08.025
+medidas distintas. ¿Cómo podemos
+representar todas esas medidas
+
+00:00:08.025 --> 00:00:11.999
+usando solo señales con dos
+estados? Vamos a construir números,
+
+00:00:11.999 --> 00:00:16.966
+sumarlos y ver cómo se guardan. Ten
+a mano papel y lápiz para probar cada paso.
+
+00:00:17.606 --> 00:00:21.676
+¿Cómo guarda números una máquina?
+Imagina ocho interruptores en fila.
+
+00:00:21.676 --> 00:00:25.510
+Cada uno puede estar apagado o
+encendido. Representamos esas dos
+
+00:00:25.510 --> 00:00:29.521
+opciones con cero y uno. A cada
+posición la llamamos bit y al grupo
+
+00:00:29.521 --> 00:00:33.060
+de ocho, byte. En el sistema
+binario cada posición hacia la
+
+00:00:33.060 --> 00:00:35.478
+izquierda vale el doble que la
+anterior.
+
+00:00:36.118 --> 00:00:40.027
+Empezando por la derecha, los
+valores son uno, dos, cuatro, ocho
+
+00:00:40.027 --> 00:00:43.813
+y así sucesivamente. Para
+representar cinco, activa el cuatro
+
+00:00:43.813 --> 00:00:47.599
+y el uno. Para representar tres,
+activa el dos y el uno. Solo
+
+00:00:47.599 --> 00:00:51.447
+sumamos los valores de las
+posiciones encendidas. Si activamos
+
+00:00:51.447 --> 00:00:54.928
+las ocho, el total llega a
+doscientos cincuenta y cinco.
+
+00:00:55.568 --> 00:00:59.647
+Pausa el vídeo y prueba con trece.
+El ocho cabe y quedan cinco. El
+
+00:00:59.647 --> 00:01:03.602
+cuatro cabe y queda uno. El dos ya
+es demasiado grande, así que
+
+00:01:03.602 --> 00:01:07.372
+dejamos un cero en su posición.
+Finalmente usamos el uno. El
+
+00:01:07.372 --> 00:01:11.637
+resultado es uno, uno, cero, uno.
+Para verificarlo suma los pesos de
+
+00:01:11.637 --> 00:01:13.120
+las posiciones activas.
+
+00:01:13.760 --> 00:01:17.787
+Para evitar escribir tantos ceros y
+unos agrupamos los bits de cuatro
+
+00:01:17.787 --> 00:01:21.290
+en cuatro. Cada grupo admite
+dieciséis valores. Del cero al
+
+00:01:21.290 --> 00:01:25.434
+nueve usamos las cifras conocidas.
+Para los seis siguientes usamos las
+
+00:01:25.434 --> 00:01:29.228
+letras de la a a la efe. Esto se
+llama hexadecimal. Una hache al
+
+00:01:29.228 --> 00:01:33.722
+final identifica esa escritura. Por
+ejemplo, dos efes representan ocho unos.
+
+00:01:34.362 --> 00:01:38.060
+Antes de sumar en binario recuerda
+cómo sumas nueve más uno en
+
+00:01:38.060 --> 00:01:42.294
+decimal. Escribes un cero y llevas
+uno porque ya no hay otra cifra. En
+
+00:01:42.294 --> 00:01:46.052
+binario solo tenemos cero y uno.
+Por eso, al sumar uno más uno
+
+00:01:46.052 --> 00:01:50.167
+escribimos cero y llevamos uno a la
+siguiente columna. A ese uno que
+
+00:01:50.167 --> 00:01:51.956
+llevamos lo llamamos acarreo.
+
+00:01:52.596 --> 00:01:56.762
+La memoria funciona como una fila
+de casillas numeradas. El número de
+
+00:01:56.762 --> 00:02:01.049
+la casilla es su dirección. Lo que
+guardamos dentro es el dato. En las
+
+00:02:01.049 --> 00:02:05.336
+dos memorias que veremos ahora, una
+conserva el programa y la otra nos
+
+00:02:05.336 --> 00:02:09.562
+permite cambiar los datos mientras
+trabajamos. Sus nombres abreviados
+
+00:02:09.562 --> 00:02:10.468
+son rom y ram.
+
+00:02:11.108 --> 00:02:14.658
+Dibuja dos casillas. En la dos
+guarda trece y en la tres guarda
+
+00:02:14.658 --> 00:02:18.207
+cinco. Lee las dos, suma sus
+contenidos y escribe el resultado
+
+00:02:18.207 --> 00:02:21.757
+en la primera. ¿Qué ha cambiado? La
+casilla dos ahora contiene
+
+00:02:21.757 --> 00:02:24.799
+dieciocho y la tres sigue
+conteniendo cinco. Recuerda
+
+00:02:24.799 --> 00:02:28.461
+distinguir siempre dónde está un
+dato de cuánto vale. Ya podemos
+
+00:02:28.461 --> 00:02:29.982
+explorar un circuito real.

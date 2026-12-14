@@ -24,7 +24,7 @@ const numero = n => String(n).padStart(2, "0");
 const reloj = t => Math.floor(t/60) + ":" + numero(Math.floor(t%60));
 const bit = '<img src="bit.svg" alt="Bit">';
 const guia = texto => '<div class="guia">' + bit + '<div>' + texto + '</div></div>';
-const enlace = id => id.startsWith("clase") ? microLabs[Number(id.split("-")[1]) - 1][0] : "Autoevaluación";
+const enlace = id => id === "clase-1" ? "Del procesador al primer programa · 4 vídeos" : id.startsWith("clase") ? microLabs[Number(id.split("-")[1]) - 1][0] : "Autoevaluación";
 const barajar = lista => {
   const copia = [...lista];
   for (let i = copia.length - 1; i > 0; i--) {
@@ -40,10 +40,10 @@ function ruta() {
   const actual = pasos.includes(estado.actual) && !aprobado(estado.actual) ? estado.actual : siguiente;
   return `<section class="board cover">
     <div class="intro">
-      <div class="eyebrow">Taller de 8051 · 12 clases · ${Math.round(duraciones.reduce((a,b)=>a+b,0)/60)} min</div>
+      <div class="eyebrow">Taller de 8051 · 12 clases · 15 vídeos · ${Math.round(duraciones.reduce((a,b)=>a+b,0)/60)} min</div>
       <h1>Aprende<span>Micro</span></h1>
-      <p>Soy Bit. Sigue el recorrido de un dato en el 8051 en 3D, resuelve los ejemplos y prueba tu código en el simulador. Al final podrás enviar una orden por el puerto serie y controlar un indicador.</p>
-      <div class="actions"><a class="action" href="#${actual || 'clase-1'}">${!actual ? 'Repasar' : estado.actual ? 'Continuar' : 'Empezar'} →</a>
+      <p>Soy Bit. Empezaremos con una lámpara que se enciende al anochecer. Después aprenderás a escribir y probar tu primer programa en el 8051. Al final podrás enviar una orden por el puerto serie y controlar un indicador.</p>
+      <div class="actions"><a class="action" href="#${actual==="clase-1" && estado.intro ? "clase-1/" + estado.intro : actual || "clase-1"}">${!actual ? 'Repasar' : estado.actual ? 'Continuar' : 'Empezar'} →</a>
       <a class="alt action" href="../simulador.html">Abrir el IDE</a></div>
     </div>${bit}
   </section>
@@ -60,19 +60,22 @@ function ruta() {
   </section>`;
 }
 
-function leccion(n) {
+const inicio = ["El procesador", "Datos y memoria", "El 8051 por dentro", "Las primeras instrucciones"];
+const destino = i => i ? "#clase-1/" + (i+1) : "#clase-1";
+function leccion(n, parte, archivo) {
   const [titulo, tema, asm] = microLabs[n-1];
-  const escenas = clases[n-1];
+  const escenas = n === 1 ? videosInicio[parte] : clases[n-1];
   const atajos = ["Ejemplo", "Práctica", "Resumen"].map(tipo =>
     [tipo, escenas.findIndex(s => s[4] === tipo)]).filter(([,i]) => i >= 0);
-  return `<div class="eyebrow">Clase ${numero(n)} / 12 · Tema ${tema} · ${reloj(duraciones[n-1])} min</div>
-    <h1>${titulo}</h1>
+  return `<div class="eyebrow">Clase ${numero(n)} / 12 · Tema ${tema} · ${reloj(n===1 ? tiemposInicio[parte] : duraciones[n-1])} min</div>
+    <h1>${n===1 ? inicio[parte] : titulo}</h1>
+    ${n===1 ? `<nav class="actions" aria-label="Vídeos de introducción">${inicio.map((nombre,i)=>`<a class="action ${i===parte?'':'alt'}" href="${destino(i)}">${i+1}. ${nombre}</a>`).join('')}</nav>` : ''}
     <div class="estudio"><div>
       <video controls playsinline preload="metadata" aria-label="${titulo}">
-        <track kind="subtitles" src="media/${n}.vtt" srclang="es" label="Español">
+        <track kind="subtitles" src="media/${archivo}.vtt" srclang="es" label="Español">
       </video>
       <div class="ajustes"><label>Calidad <select id="calidad">${[720,480,360,240,144].map(h => `<option value="${h}">${h}p</option>`).join('')}</select></label>
-      <button id="cc" aria-pressed="false">CC · Español</button><a id="descarga" download>Descargar vídeo</a><a href="media/${n}.vtt" download>Subtítulos .vtt</a></div>
+      <button id="cc" aria-pressed="false">CC · Español</button><a id="descarga" download>Descargar vídeo</a><a href="media/${archivo}.vtt" download>Subtítulos .vtt</a></div>
       <p role="status" id="error"></p>
       <nav class="atajos" aria-label="Saltar a una sección">
         ${atajos.map(([tipo,i]) => `<button data-ir="${i}">${tipo} · ${reloj(escenas[i][0])}</button>`).join("")}
@@ -87,7 +90,7 @@ function leccion(n) {
       <pre id="desarrollo" hidden></pre>
       <div class="acciones-lectura"><button id="anterior">← Anterior</button><button id="avanzar"></button></div>
     </section>
-    <section class="banco">
+    ${n===1 && parte<3 ? `<a class="action" href="${destino(parte+1)}">Siguiente vídeo · ${inicio[parte+1]} →</a>` : `<section class="banco">
       <h2>Tu turno en el simulador</h2>
       <p>Abre el programa ya cargado. Sigue estos pasos y compara tus resultados con la clase.</p>
       <ol>${instruccionesLab[n-1].map(s=>`<li>${s}</li>`).join('')}</ol>
@@ -95,7 +98,7 @@ function leccion(n) {
       <div class="actions"><a class="action" href="../simulador.html?lab=${n}" target="_blank" rel="noopener">Abrir práctica ↗</a>
       <a href="../temas/t${tema}-${temas[tema-1]}.html">Tema completo →</a>
       ${n===12?'<a href="led.c" download>Descargar led.c</a>':''}</div>
-    </section>
+    </section>`}
     ${n===12 ? `<section class="banco">
       <h2>Proyecto final · Voltímetro serie</h2>
       <p>Usa Timer 0 para pedir una muestra cada 100 ms y Timer 1 para generar los baudios. El byte externo en P0 representa el dato ya convertido por el ADC. El programa envía la medida por UART.</p>
@@ -109,16 +112,17 @@ function leccion(n) {
 
 let liberarVideo;
 
-function reproductor(n) {
+function reproductor(n, indice, archivo) {
   const video = app.querySelector("video");
   const calidad = app.querySelector("#calidad");
   const cc = app.querySelector("#cc");
-  const escenas = clases[n-1];
+  const escenas = n===1 ? videosInicio[indice] : clases[n-1];
+  const siguienteVideo = n===1 && indice<3;
   const botones = [...app.querySelectorAll("[data-parte]")];
   const avanzar = app.querySelector("#avanzar");
   const anterior = app.querySelector("#anterior");
   const lista = app.querySelector(".capitulos");
-  const marca = "posicion-" + n;
+  const marca = n === 1 ? "intro-" + indice : "posicion-" + n;
   let parte = -1;
   const ultima = escenas.length - 1;
   function mostrar(i) {
@@ -138,7 +142,7 @@ function reproductor(n) {
     app.querySelector("#desarrollo").hidden = !desarrollo;
     app.querySelector("#desarrollo").textContent = desarrollo || "";
     anterior.disabled = i===0;
-    avanzar.textContent = i===ultima ? "Ir a los ejercicios ↓" : "Siguiente parte →";
+    avanzar.textContent = i===ultima ? (siguienteVideo ? "Siguiente vídeo →" : "Ir a los ejercicios ↓") : "Siguiente parte →";
   }
   function saltar(i) {
     mostrar(i);
@@ -149,6 +153,7 @@ function reproductor(n) {
   anterior.onclick = () => saltar(parte-1);
   avanzar.onclick = () => {
     if (parte<ultima) saltar(parte+1);
+    else if (siguienteVideo) location.hash = destino(indice+1);
     else app.querySelector("form").scrollIntoView();
   };
   function recordar() {
@@ -188,7 +193,7 @@ function reproductor(n) {
     solicitud?.abort();
     solicitud = new AbortController();
     const {signal} = solicitud;
-    const src = "media/" + n + "-" + calidad.value + ".mp4";
+    const src = "media/" + archivo + "-" + calidad.value + ".mp4";
     app.querySelector("#descarga").href = src;
     const mensaje = app.querySelector("#error");
     mensaje.textContent = "Cargando " + calidad.value + "p…";
@@ -275,20 +280,24 @@ function evaluar(id, preguntas) {
 function abrir() {
   liberarVideo?.();
   liberarVideo = null;
-  const id = location.hash.slice(1);
+  const [id, video] = location.hash.slice(1).split("/");
+  const parte = id==="clase-1" && /^[1-4]$/.test(video) ? Number(video)-1 : 0;
   if (!pasos.includes(id)) {
     document.title = "AprendeMicro · Taller de 8051";
     app.innerHTML = ruta();
   } else {
     const n = Number(id.split("-")[1]);
+    const archivo = parte ? `1${parte}-part` : n;
     const examen = id.startsWith("examen");
     estado.actual = id;
+    if (id==="clase-1") estado.intro = parte+1;
     guardar();
     document.title = enlace(id) + " · AprendeMicro";
     app.innerHTML = `<div class="aula"><a class="volver" href="#ruta">← Mi recorrido</a>
-      ${examen ? `<div class="eyebrow">Autoevaluación · Bloque 0${n}</div><h1>${bloques[n-1]}</h1><p>Resuelve al menos tres de los cuatro problemas para aprobar.</p>` : leccion(n)}
+      ${examen ? `<div class="eyebrow">Autoevaluación · Bloque 0${n}</div><h1>${bloques[n-1]}</h1><p>Resuelve al menos tres de los cuatro problemas para aprobar.</p>` : leccion(n, parte, archivo)}
       <form></form></div>`;
-    if (!examen) reproductor(n);
+    if (!examen) reproductor(n, parte, archivo);
+    if (n===1 && !examen && parte<3) { app.querySelector("form").remove(); app.focus({preventScroll:true}); window.scrollTo(0,0); return; }
     evaluar(id, examen ? retos.slice(4*n-4,4*n).map(r=>r[2]) : retos[n-1].slice(0,2));
   }
   app.focus({preventScroll:true});

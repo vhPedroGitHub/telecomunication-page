@@ -4,9 +4,9 @@ Sitio de la asignatura. Ver `CLAUDE.md` para el estado del contenido.
 
 ## AprendeMicro
 
-Doce clases (1 h 04 min 22 s) divididas en 215 capítulos. Puedes saltar al
-ejemplo, a la práctica o al resumen. El modelo 3D representa conexiones funcionales
-y no reproduce la geometría del silicio ni la temporización de cada bus.
+Doce clases con quince vídeos (aprox. 70 min) divididas en 231 capítulos. Puedes saltar al
+ejemplo, a la práctica o al resumen. La primera clase presenta una lámpara automática, los bits, la memoria y las instrucciones.
+Las animaciones 2D muestran las funciones de los componentes y el recorrido de los datos.
 
 Sirve la raíz del repositorio con `python3 -m http.server 8000` y abre
 [AprendeMicro](aprendemicro/). Se puede entrar a una clase con
