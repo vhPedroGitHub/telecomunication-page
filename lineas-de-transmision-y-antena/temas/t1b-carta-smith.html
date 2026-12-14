@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tema I · Carta de Smith — LTyA</title>
-  <meta name="description" content="Líneas de Transmisión y Antenas, Conferencia 2: conformación de la carta de Smith a partir de la transformación bilineal entre z y Γ, lectura de Γ, ROE y pérdidas de retorno, giro hacia el generador, admitancias, máximos y mínimos de tensión, problemas resueltos.">
+  <meta name="description" content="Líneas de Transmisión y Antenas, Conferencia 2: conformación de la carta de Smith a partir de la transformación bilineal entre z y Γ, lectura de Γ, ROE y pérdidas de retorno, giro hacia el generador, admitancias, máximos y mínimos de tensión, uso manual paso a paso y problemas resueltos.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -89,7 +89,58 @@ $$\Gamma(l)=\Gamma_Le^{-j2\beta l}\qquad\text{(moverse }l\text{ hacia el generad
 </div>
 <p>Para practicar con papel, imprime la carta oficial (en los materiales de la asignatura: «Carta Smith para imprimir»): los ejercicios de la evaluación se hacen a mano.</p>
 
-<h2 id="ejemplos">4. Problemas resueltos de la conferencia</h2>
+<h2 id="mano">4. Cómo usar la carta a mano, paso a paso</h2>
+<p>La carta impresa no es un adorno: con lápiz, compás y una regla se resuelven los mismos problemas que con las fórmulas. La clave es respetar el orden de las operaciones y no mezclar ohmios con valores normalizados. Este es el procedimiento que conviene repetir hasta que salga solo.</p>
+
+<div class="box idea"><span class="box-title">Qué necesitas</span>
+<ul>
+  <li>La carta impresa <strong>al 100 %</strong> (sin «ajustar a la página»): si el radio cambia, las escalas dejan de coincidir.</li>
+  <li>Lápiz, regla, compás o simplemente un trozo de papel para marcar el radio del centro al punto.</li>
+  <li>Calculadora solo para normalizar, pasar \(l/\lambda\) a metros y comprobar el resultado final.</li>
+  <li>La impedancia de la línea \(Z_0\), la carga \(Z_L\) y la longitud eléctrica \(l/\lambda\) <strong>en la línea</strong> (con su \(\varepsilon_r\) o su \(\lambda_g\), no la del vacío).</li>
+</ul></div>
+
+<h3 id="mano-pasos">Procedimiento en ocho pasos</h3>
+<div class="step"><span class="n">1</span><div><p><strong>Normaliza.</strong> Divide la carga entre \(Z_0\): \(z_L=R_L/Z_0+jX_L/Z_0=r+jx\). Ese par \((r,x)\) es lo único que se busca en la carta; los ohmios no se usan hasta el final.</p></div></div>
+<div class="step"><span class="n">2</span><div><p><strong>Sitúa \(z_L\).</strong> Busca la circunferencia de \(r\) constante y el arco de \(x\) constante: el punto es su intersección. \(x\gt 0\) queda en el semiplano superior (inductivo), \(x\lt 0\) en el inferior (capacitivo) y los ejes son \(x=0\). Si \(r=0\) el punto cae en el borde; si \(x=0\), sobre el eje real.</p></div></div>
+<div class="step"><span class="n">3</span><div><p><strong>Mide \(\Gamma_L\).</strong> Con el compás centrado en el origen, mide la distancia al punto y divídela entre el radio de la carta: eso es \(|\Gamma_L|\). El ángulo se lee en la escala exterior de ángulos, desde el semieje real derecho y en sentido antihorario si es positivo. La escala radial de la propia carta suele dar \(|\Gamma|\) directamente.</p></div></div>
+<div class="step"><span class="n">4</span><div><p><strong>Dibuja la circunferencia de ROE.</strong> Con centro en el origen y radio hasta \(z_L\), traza la circunferencia completa. Donde corta el eje real a la <strong>derecha</strong> del centro se lee directamente \(\text{ROE}=r\); donde corta a la <strong>izquierda</strong>, \(r=1/\text{ROE}\). Todos los puntos de esa circunferencia tienen el mismo \(|\Gamma|\) y la misma ROE.</p></div></div>
+<div class="step"><span class="n">5</span><div><p><strong>Gira hacia el generador.</strong> Para pasar de la carga a la entrada, avanza en sentido <strong>horario</strong>. Un giro completo son \(\lambda/2\), así que la fracción de vuelta es \(2l/\lambda\) y el ángulo girado es \(720°\cdot l/\lambda\). Puedes girar con el compás o contar la distancia en la escala «wavelengths toward generator» (WTG), que crece en sentido horario. Hacia la carga se gira en sentido antihorario (escala WTL).</p></div></div>
+<div class="step"><span class="n">6</span><div><p><strong>Lee \(z_{in}\).</strong> En el punto girado, identifica de nuevo su \(r\) y su \(x\) por las curvas que lo atraviesan. Desnormaliza: \(Z_{in}=Z_0(r+jx)\). La ROE no cambia (sin pérdidas), y el nuevo \(\Gamma\) se mide igual que en el paso 3.</p></div></div>
+<div class="step"><span class="n">7</span><div><p><strong>Pasa a admitancia si hay paralelos.</strong> \(y=1/z\) es el punto <strong>diametralmente opuesto</strong> (180° = \(\lambda/4\)): se lee \(y=g+jb\) con \(g=r/(r^2+x^2)\) y \(b=-x/(r^2+x^2)\). Se lee en la misma carta y sirve para sumar admitancias en paralelo.</p></div></div>
+<div class="step"><span class="n">8</span><div><p><strong>Localiza máximos y mínimos.</strong> Los cortes de la circunferencia de ROE con el eje real son los extremos de tensión: a la derecha, \(r=\text{ROE}\) (máximo, \(R_{\max}=\text{ROE}\cdot Z_0\)); a la izquierda, \(r=1/\text{ROE}\) (mínimo, \(R_{\min}=Z_0/\text{ROE}\)). La distancia entre un máximo y el siguiente mínimo es \(\lambda/4\).</p></div></div>
+
+<div class="example">
+<h4>Ejemplo guiado — \(Z_0=50\) Ω, \(Z_L=50+j50\) Ω, línea de \(0{,}1\lambda\)</h4>
+<div class="step"><span class="n">1</span><div><p>Normalizar: \(z_L=1+j1\). Es la intersección de la circunferencia \(r=1\) con el arco \(x=+1\), en el semiplano inductivo.</p></div></div>
+<div class="step"><span class="n">2</span><div><p>Medir: \(|\Gamma_L|=0{,}45\) (algo menos de la mitad del radio) y \(\theta_\Gamma\approx63°\). Analíticamente, \(\Gamma_L=j/(2+j)=0{,}2+j0{,}4=0{,}447\angle63{,}4°\).</p></div></div>
+<div class="step"><span class="n">3</span><div><p>ROE: la circunferencia corta el eje real derecho en \(r=2{,}62\), luego ROE = 2,62. El primer máximo de tensión está a \(63{,}4°/720°=0{,}088\lambda\) de la carga; el primer mínimo, \(\lambda/4\) más lejos, a \(0{,}338\lambda\).</p></div></div>
+<div class="step"><span class="n">4</span><div><p>Girar \(0{,}1\lambda\) hacia el generador: \(720°\cdot0{,}1=72°\) en sentido horario. El ángulo pasa de \(63{,}4°\) a \(-8{,}6°\) y el punto se acerca al eje real por el lado derecho: se lee \(z_{in}\approx2{,}5-j0{,}4\).</p></div></div>
+<div class="step"><span class="n">5</span><div><p>Desnormalizar: \(Z_{in}\approx50(2{,}5-j0{,}4)=125-j20\) Ω. El cálculo exacto da \(126{,}8-j21{,}1\) Ω; la diferencia es la precisión normal de una lectura gráfica. Comprueba el giro en la <a href="#sim-sm">carta interactiva</a>.</p></div></div>
+<div class="step"><span class="n">6</span><div><p>Admitancia de la carga: el punto opuesto es \(y_L=0{,}5-j0{,}5\) (o \(1/z_L=0{,}5-j0{,}5\)). Si hubiera un elemento en paralelo, se sumaría directamente a esta admitancia.</p></div></div>
+</div>
+
+<div class="box warn"><span class="box-title">Errores que se pagan caro</span>
+<ul>
+  <li><strong>Normalizar con 50 Ω</strong> cuando la línea es de 75, 300 o 550 Ω. La carta no sabe cuál es tu \(Z_0\).</li>
+  <li><strong>Usar la \(\lambda\) del vacío</strong> para calcular \(l/\lambda\): hay que usar la longitud de onda en la línea (\(\lambda=c/(f\sqrt{\varepsilon_r})\) o \(\lambda_g\) en guía).</li>
+  <li><strong>Girar al revés.</strong> \(Z_{in}\) se aleja de la carga: siempre horario. Leer una carga a partir de un mínimo exige ir hacia la carga: antihorario.</li>
+  <li><strong>Confundir \(2\beta l\) con \(\beta l\)</strong>: el ángulo de la carta es el doble, y una vuelta completa equivale a \(\lambda/2\), no a \(\lambda\).</li>
+  <li><strong>Leer la ROE a la izquierda</strong> del centro: allí está \(1/\text{ROE}\). La ROE (mayor que 1) se lee a la derecha.</li>
+  <li><strong>Confundir el signo de \(x\)</strong>: arriba inductivo, abajo capacitivo. Un punto en el semiplano equivocado da el conjugado.</li>
+  <li><strong>Olvidar desnormalizar</strong> al final; o desnormalizar una admitancia como si fuera una impedancia.</li>
+  <li><strong>Medir con una carta fotocopiada fuera de escala</strong>: si el círculo unidad no mide lo mismo en horizontal y en vertical, la lectura angular deja de ser fiable.</li>
+</ul></div>
+
+<div class="box idea"><span class="box-title">Trucos de papel y lápiz</span>
+<ul>
+  <li>Marca con el compás el radio de la ROE una sola vez y úsalo para todos los giros: evita acumular errores.</li>
+  <li>Para distancias, sitúa el «cero» de la escala WTG en la carga y cuenta hacia el generador; si te pasas de \(0{,}5\lambda\), resta \(0{,}5\) (periodicidad).</li>
+  <li>La carta da dos o tres cifras significativas: suficiente para decidir un diseño, insuficiente para una comprobación fina. Contrasta con la fórmula o con <a href="../#software">ltx</a>.</li>
+  <li>Si el punto cae justo sobre una curva, anota \(r\) y \(x\) antes de girar: al mover el compás es fácil perder la referencia.</li>
+</ul></div>
+
+<h2 id="ejemplos">5. Problemas resueltos de la conferencia</h2>
 <div class="example">
 <h4>Ejemplo de clase — \(Z_0=50\) Ω, \(Z_L=30+j100\) Ω: \(\Gamma_L\), RL y ROE</h4>
 <div class="step"><span class="n">1</span><div><p>Normalizar: \(z_L=0{,}6+j2\). Se sitúa en la intersección de la circunferencia \(r=0{,}6\) con el arco \(x=2\).</p></div></div>
@@ -122,7 +173,7 @@ $$\Gamma(l)=\Gamma_Le^{-j2\beta l}\qquad\text{(moverse }l\text{ hacia el generad
 <div class="step"><span class="n">4</span><div><p><strong>Mejor opción</strong>: en el mínimo (397 Ω): separación de 5,5 cm, fácil de construir; 1,14 m es impracticable. Con un dieléctrico \(\varepsilon_r=4\) las longitudes se reducen a la mitad (\(\lambda=6\) m, transformador de 1,5 m) pero, para la misma \(Z_T\), la separación crecería muchísimo (\(Z_0\) baja con \(\sqrt{\varepsilon_r}\)).</p></div></div>
 </div>
 
-<h2 id="ejercicios">5. Ejercicios propuestos</h2>
+<h2 id="ejercicios">6. Ejercicios propuestos</h2>
 <ol class="exercises">
   <li>(TI 2) \(Z_0=300\) Ω, \(Z_L=75+j42{,}5\) Ω. Halle \(\Gamma_L\), RL y ROE con la carta.
     <details class="sol"><summary>Solución</summary><div><p>\(z_L=0{,}25+j0{,}142\); \(\Gamma_L=0{,}607\angle162{,}8°\); RL = 4,34 dB; ROE = 4,09.</p></div></details></li>
@@ -136,7 +187,7 @@ $$\Gamma(l)=\Gamma_Le^{-j2\beta l}\qquad\text{(moverse }l\text{ hacia el generad
     <details class="sol"><summary>Solución</summary><div><p>ROE = 1,4612/0,5388 = 2,71 (coincide con la solución de la diapositiva). \(\Gamma_{in}=0{,}4612\angle(150°-216°)=0{,}4612\angle-66°\); \(z_{in}=(1+\Gamma_{in})/(1-\Gamma_{in})\approx0{,}94-j1{,}01\) (la carga era \(z_L\approx0{,}39+j0{,}23\)).</p></div></details></li>
 </ol>
 
-<h2 id="biblio">6. Dónde estudiarlo</h2>
+<h2 id="biblio">7. Dónde estudiarlo</h2>
 <div class="table-wrap"><table class="biblio">
   <thead><tr><th>Libro</th><th>Cap.</th><th>Epígrafe</th><th>Páginas</th><th>Temas</th></tr></thead>
   <tbody>
@@ -145,12 +196,12 @@ $$\Gamma(l)=\Gamma_Le^{-j2\beta l}\qquad\text{(moverse }l\text{ hacia el generad
   </tbody>
 </table></div>
 
-<h2 id="profundizar">7. Para profundizar</h2>
+<h2 id="profundizar">8. Para profundizar</h2>
 <ul>
   <li>Vídeo: <a href="https://www.youtube.com/watch?v=pQzEjFo3Sfg">«Lecture -- Impedance and Admittance on Smith Charts»</a> (EMPossible, en inglés). Construcción de la carta, impedancias y admitancias.</li>
 </ul>
 
-<h2 id="faq">8. Preguntas frecuentes</h2>
+<h2 id="faq">9. Preguntas frecuentes</h2>
 <div class="faq">
   <details><summary>¿Hacia qué lado giro?</summary><div><p>Hacia el generador (alejándose de la carga): horario. Truco: una carga inductiva vista desde un poco más lejos se vuelve menos inductiva y luego capacitiva, como una línea en corto corta se ve inductiva: el giro baja del semiplano superior al inferior pasando por el eje real derecho.</p></div></details>
   <details><summary>¿La carta sirve con pérdidas?</summary><div><p>Sí, pero el punto no gira en una circunferencia: describe una espiral hacia el centro porque \(|\Gamma(l)|=|\Gamma_L|e^{-2\alpha l}\). Por eso la ROE cerca del generador es menor.</p></div></details>

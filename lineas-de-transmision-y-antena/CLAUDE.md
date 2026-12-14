@@ -55,7 +55,7 @@
 |---|---|
 | `index.html` | portada: temas, Parte 2 (sin materiales), plan, evaluación, tarea final, profesor, bibliografía, software (web, `ltx`, Octave, PCAAD), prerrequisitos, FAQ |
 | `temas/t1-teoria-general.html` | C1 completa + TI 1–6 + 1.ª Evaluación (circuito interactivo) |
-| `temas/t1b-carta-smith.html` | C2: bilineal, lectura, problemas 1–5, TI 2 |
+| `temas/t1b-carta-smith.html` | C2: bilineal, lectura, uso manual paso a paso (procedimiento, ejemplo guiado, errores típicos), problemas 1–5, TI 2 |
 | `temas/t2-guias-de-onda.html` | clase GO + 1.ª Tarea resuelta (P1–P3), WR, atenuación |
 | `temas/t2b-lineas-planares.html` | microcinta (Pozar 3.8, Di Paolo cap. 2) y CPW (Simons 2.2.3) — sin conferencia aún |
 | `temas/t3-acoplamiento.html` | 2A, 2B, 2C y balun |
@@ -123,6 +123,11 @@ Simons (CPW) = **+20**: 2.2.3 pp.20–21. Tocci/Boylestad no aplican.
   T₄ de Chebyshev, caso 4 de la 1.ª Evaluación repetido.
 
 ## Bitácora
+
+- **2026-10-21** — Carta de Smith: nueva sección «Cómo usar la carta a mano, paso a paso»
+  (procedimiento en 8 pasos, ejemplo guiado 50+j50 Ω / 50 Ω / 0,1λ con comprobación numérica,
+  errores típicos y trucos de papel y lápiz); se renumeraron las secciones 4–9 y se actualizó la
+  tarjeta del tema en la portada. Sin cambios en widgets ni en `ltx`.
 
 - **2026-10-19** — Sitio reconstruido: el antiguo `index.html` (fórmulas con fracciones HTML hechas a mano)
   se sustituyó por portada + 5 temas con KaTeX, explicaciones ampliadas, problemas del curso recalculados,
